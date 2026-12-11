@@ -40,7 +40,7 @@ download, and a download that wrote a good file should not lose it to a decorati
 @module fidibo.epub
 ]]
 
-local logger = require("_core.log")
+local logger = require("fidibo.log")
 
 local M = {}
 

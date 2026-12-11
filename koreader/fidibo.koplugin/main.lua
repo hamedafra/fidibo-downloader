@@ -6,9 +6,9 @@ Each user brings their own account; nothing is baked in.
 
     _meta.lua        what the plugin loader shows
     main.lua         this — the plugin object and the glue
-    _core/           api, session/config, caches, lists, the download chain
-    _core/crypto/    AES in pure Lua, with a libcrypto fast path
-    _part/           the screens: menu, login, search, browse, library, book
+    fidibo/           api, session/config, caches, lists, the download chain
+    fidibo/crypto/    AES in pure Lua, with a libcrypto fast path
+    fidibo/part/      the screens: menu, login, search, browse, library, book
     ui/              FidiboMenu, a Menu with a cover column
 
 **The device uuid.**  Fidibo's identity and userprofile endpoints demand a
@@ -22,12 +22,16 @@ list or logging in again there simply forces this plugin to re-login.
 `download_password` blob and a `download_link`; the blob unwraps, through the
 app-wide master key, into the per-book `serverPass`, and every
 `OEBPS/Text/*.xhtml` in the (otherwise plain) epub is AES-CBC encrypted with
-`"t@l&6S3!" .. serverPass`.  `_core.crypto.fidibo` does the crypto; the zip is
+`"t@l&6S3!" .. serverPass`.  `fidibo.crypto.fidibo` does the crypto; the zip is
 read and rewritten with `ffi/archiver`, the same seam the cover step uses.
 
-**Requires.**  Every module here is required as `_core.x`, `ui.x` or `_part.x`,
-which works because `plugin_loader` prepends the plugin's own directory to
-`package.path` (`frontend/pluginloader.lua:285`).
+**Requires.**  Every module here is required as `fidibo.x` or `fidibo.part.x`
+(or `ui/fidibomenu`) — namespaced on purpose.  KOReader puts *every* plugin
+directory on one global `package.path` (`pluginloader.lua:285`) and shares one
+`package.loaded`: Taaghche's plugin next door owns `_core.x` and `_part.x`, so
+whoever loads first wins those names for both — and the second one silently
+runs the first one's code.  That is how a Fidibo install swallowed Taaghche's
+menu entry.
 
 @module fidibo
 ]]
@@ -36,17 +40,17 @@ local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local UIManager = require("ui/uimanager")
 local NetworkMgr = require("ui/network/manager")
 
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Backend = require("_core.crypto.backend")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Backend = require("fidibo.crypto.backend")
+local logger = require("fidibo.log")
 
-local MenuPart = require("_part.menu")
-local LoginPart = require("_part.login")
-local SearchPart = require("_part.search")
-local BrowsePart = require("_part.browse")
-local LibraryPart = require("_part.library")
-local BookPart = require("_part.bookdetails")
+local MenuPart = require("fidibo.part.menu")
+local LoginPart = require("fidibo.part.login")
+local SearchPart = require("fidibo.part.search")
+local BrowsePart = require("fidibo.part.browse")
+local LibraryPart = require("fidibo.part.library")
+local BookPart = require("fidibo.part.bookdetails")
 
 local Fidibo = WidgetContainer:extend{
     name = "Fidibo",

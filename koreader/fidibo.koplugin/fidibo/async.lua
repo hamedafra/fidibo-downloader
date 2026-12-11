@@ -19,7 +19,7 @@ functions, no cdata, no widgets.  Every API result here already is.
 
 local UIManager = require("ui/uimanager")
 local InfoMessage = require("ui/widget/infomessage")
-local logger = require("_core.log")
+local logger = require("fidibo.log")
 
 local M = {}
 

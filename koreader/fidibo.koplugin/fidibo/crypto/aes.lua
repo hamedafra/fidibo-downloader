@@ -23,7 +23,7 @@ real Fidibo containers) by `harnesses/lua/test_crypto.lua`.
 @module fidibo.crypto.aes
 ]]
 
-local bitops = require("_core.crypto.bitops")
+local bitops = require("fidibo.crypto.bitops")
 
 local band, bxor, rshift, lshift, bor =
     bitops.band, bitops.bxor, bitops.rshift, bitops.lshift, bitops.bor, bitops.rotl

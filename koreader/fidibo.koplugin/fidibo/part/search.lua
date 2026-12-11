@@ -15,13 +15,13 @@ word.
 local MultiInputDialog = require("ui/widget/multiinputdialog")
 local UIManager = require("ui/uimanager")
 
-local Config = require("_core.config")
-local Api = require("_core.api")
-local List = require("_core.list")
-local Async = require("_core.async")
-local UI = require("_core.ui")
-local ListScreen = require("_part.listscreen")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Api = require("fidibo.api")
+local List = require("fidibo.list")
+local Async = require("fidibo.async")
+local UI = require("fidibo.ui")
+local ListScreen = require("fidibo.part.listscreen")
+local logger = require("fidibo.log")
 
 local M = {}
 

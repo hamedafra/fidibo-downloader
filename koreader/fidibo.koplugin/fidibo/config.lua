@@ -10,19 +10,23 @@ DataStorage, because the session has to survive a plugin reload without going
 through a settings round-trip, and because the credentials are needed in
 *plaintext* to re-login.
 
-**The device uuid is generated, never typed.**  Fidibo's identity endpoints
-read a `Device-Uuid` header, and the login one refuses a request without it
-(«فیلد device uuid الزامی است»).  Worse, logging in again on a uuid the server
-already knows **invalidates the older session** — verified live: a re-login
-from the harness 401'd the token the app itself had stored.  So the uuid is
-this install's identity: generated once, on first run, and never reused by
-another install.
+**The device uuid comes from the server, the serial from this install.**
+Fidibo's identity endpoints read a `Device-Uuid` header, and login answers
+«uuid دستگاه پیدا نشد» unless that uuid is a device the server has already
+seen.  The device row is created by `POST identity/device` with a `serial` —
+the app sends the Android id and the server *assigns* the uuid (a v1, not the
+phone's own) — which is why a locally minted uuid logs in nowhere.  So this
+install keeps a random `device_serial`, registered once through
+`Api.registerDevice`, and the `device_uuid` that comes back is the identity
+everything else rides on.  Logging in again on a known uuid **invalidates the
+older session** — verified live: a re-login from the harness 401'd the token
+the app itself had stored.
 
 @module fidibo.config
 ]]
 
 local DataStorage = require("datastorage")
-local logger = require("_core.log")
+local logger = require("fidibo.log")
 local lfs = require("libs/libkoreader-lfs")
 
 local M = {}
@@ -40,7 +44,8 @@ local defaults = {
     token = nil,             -- the access_token JWT (7 days)
     refresh_token = nil,
     account_id = nil,
-    device_uuid = nil,       -- generated on first run; sent as `Device-Uuid`
+    device_serial = nil,     -- random per install; registered via identity/device
+    device_uuid = nil,       -- server-assigned on registration; sent as `Device-Uuid`
     download_dir = M.DEFAULT_DOWNLOAD_DIR,
     per_page = 20,
     show_cover = true,
@@ -53,27 +58,37 @@ local defaults = {
 
 local data = nil
 
---- A random v4 uuid.  Not cryptographic and does not need to be: it identifies
---- this install to Fidibo, and the server only checks its shape.
-local function newUUID()
+--- 16 random hex characters.  Not cryptographic and does not need to be: it
+--- only has to name this install on Fidibo's side, stably, until the user
+--- removes the device from their account.
+local function newSerial()
     math.randomseed(os.time() % 2147483647)
     local h = {}
-    for i = 1, 32 do h[i] = string.format("%x", math.random(0, 15)) end
-    h[13] = "4"                       -- version
-    h[17] = string.format("%x", 8 + tonumber(h[17], 16) % 4)  -- variant
-    return table.concat(h, "", 1, 8) .. "-" .. table.concat(h, "", 9, 12)
-        .. "-" .. table.concat(h, "", 13, 16) .. "-" .. table.concat(h, "", 17, 20)
-        .. "-" .. table.concat(h, "", 21, 32)
+    for i = 1, 16 do h[i] = string.format("%x", math.random(0, 15)) end
+    return "koreader-" .. table.concat(h)
 end
 
---- The device uuid, generated and saved on first use.
-function M.deviceUUID()
+--- This install's serial, generated and saved on first use.
+function M.deviceSerial()
     local d = M.load()
-    if d.device_uuid and d.device_uuid ~= "" then return d.device_uuid end
-    local u = newUUID()
-    M.set("device_uuid", u)
-    logger.dbg("config: new device uuid", u)
+    if d.device_serial and d.device_serial ~= "" then return d.device_serial end
+    local s = newSerial()
+    M.set("device_serial", s)
+    logger.dbg("config: new device serial", s)
+    return s
+end
+
+--- The server-assigned device uuid, or nil before the first registration.
+--- `Api.registerDevice` fills it in; every request sends it as `Device-Uuid`.
+function M.deviceUUID()
+    local u = (M.load()).device_uuid
+    if u == "" then return nil end
     return u
+end
+
+function M.setDeviceUUID(uuid)
+    M.set("device_uuid", uuid)
+    logger.dbg("config: device uuid", tostring(uuid))
 end
 
 --- One setting as source.  `%q` on its own quotes **everything**, so a number
@@ -142,7 +157,7 @@ function M.save()
     local ok, err = pcall(function()
         local f = io.open(M.CONFIG_FILE, "w")
         if not f then error("cannot open " .. M.CONFIG_FILE) end
-        f:write("-- Fidibo plugin settings.  Written by _core/config.lua.\n")
+        f:write("-- Fidibo plugin settings.  Written by fidibo/config.lua.\n")
         f:write("return {\n", serialize(data), "\n}\n")
         f:close()
     end)

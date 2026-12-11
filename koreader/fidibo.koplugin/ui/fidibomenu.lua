@@ -49,11 +49,11 @@ local UIManager = require("ui/uimanager")
 local NetworkMgr = require("ui/network/manager")
 local util = require("util")
 
-local BookRow = require("_core.book_row")
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Async = require("_core.async")
-local logger = require("_core.log")
+local BookRow = require("fidibo.book_row")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Async = require("fidibo.async")
+local logger = require("fidibo.log")
 
 local M = Menu:extend{
     _is_closed = nil,

@@ -356,3 +356,46 @@ Two Lua gotchas it caught, both classic:
   doesn't bite; use **`%z`**: `gsub("%z+$", "")`.
 - (and the old friend: `token:match` with two captures returns two values —
   `local _, payload = …`, not `local payload = …`.)
+
+## Round three — device registration, refresh, the redirect (2026-12-11 afternoon)
+
+Found while standing the plugin's own identity up on the Kindle Oasis 9
+(probe + frida capture `/tmp/fidcap_long.txt` re-read):
+
+1. **The device uuid is server-assigned, never minted locally.**
+   `POST identity/device` with body `{serial: "<any stable string>"}` (app
+   headers only — the `Device-Uuid` header on this call is irrelevant) creates
+   the device row **anonymously** and answers
+   `{"created": true, "device_uuid": "<uuidv1>"}`. Same serial → same uuid, so
+   it is idempotent. Without the row, *both* `login/password` and `login/otp`
+   answer 404 «uuid دستگاه پیدا نشد» no matter what `prepare` said. The
+   phone's own uuid (`bd83a400-f543-11f1-…`) is itself a server-assigned v1 —
+   the frida capture shows the app posting `identity/device` at startup and
+   again between `prepare` and `login/password`.
+2. **Fresh-device login recipe (no SMS):** `identity/device {serial}` → keep
+   `device_uuid` → `login/password {username, password}` with
+   `Device-Uuid: <device_uuid>` → 200 + token/refresh. `prepare` is only the
+   OTP gate: rate-limited **1/min per username** (429 «لطفا ۱ دقیقه دیگر»),
+   and a second call inside the window answers 200 «کد یک بار مصرف قبلا
+   ارسال شده است» without sending anything new. `login/otp` needs 5 digits.
+3. **Refresh:** `POST identity/auth/refresh-token`, body `{refresh_token}` —
+   but the **current access token must ride in `Authorization: Bearer`**;
+   without the header the server answers 422 «فیلد توکن الزامی است» (a field
+   error for a field it does not read). Rotates both tokens.
+4. **LuaSocket `redirect = true` breaks the CDN hop.** The `download_link`
+   302s to `cdn.fidibo.com` (presigned S3, `X-Amz-SignedHeaders=host`);
+   LuaSocket's own follow re-issues it in a way the gateway answers with a
+   bare `HTTP 400` (~124 B). The same two requests done hop by hop — same
+   headers, no LuaSocket redirect — return 200 and the full 1,496,230 B epub,
+   from the Mac *and* from the Kindle. The plugin's `Api.downloadTo` now
+   follows the redirect by hand.
+5. **WAF bursts:** after ~15 rapid api calls the download hop 400s
+   intermittently (ArvanCloud/Krakend; `x-ratelimit-remaining` rides on the
+   api hop). Storefront endpoints are unaffected. Retry, don't chase.
+6. **Plugin identity scheme (0.1.1):** random per-install serial
+   (`koreader-<hex16>`, or whatever is seeded in config), registered through
+   `identity/device` on first login; the returned uuid is stored as
+   `device_uuid` and rides every request. Kindle dev device: serial
+   `kindle-oasis9-koreader` → uuid `169f6a10-f54f-11f1-8a15-6f9df4a8e79a`.
+   `login` retries once through a re-registration on 404, so a uuid the user
+   deleted upstream heals itself.

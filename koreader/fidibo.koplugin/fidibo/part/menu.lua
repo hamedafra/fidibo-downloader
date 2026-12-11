@@ -15,15 +15,15 @@ box and the settings.
 
 local Size = require("ui/size")
 
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Backend = require("_core.crypto.backend")
-local Login = require("_part.login")
-local Search = require("_part.search")
-local Browse = require("_part.browse")
-local Library = require("_part.library")
-local UI = require("_core.ui")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Backend = require("fidibo.crypto.backend")
+local Login = require("fidibo.part.login")
+local Search = require("fidibo.part.search")
+local Browse = require("fidibo.part.browse")
+local Library = require("fidibo.part.library")
+local UI = require("fidibo.ui")
+local logger = require("fidibo.log")
 
 local M = {}
 
@@ -165,12 +165,13 @@ local function settingsMenu(plugin, touch_menu)
 
     rows[#rows + 1] = {
         text = "شناسه‌ی دستگاه",
-        help_text = Config.deviceUUID(),
+        help_text = Config.deviceUUID() or "(هنوز ثبت نشده)",
         callback = function()
-            UI.info("شناسه‌ی این نصب:\n" .. Config.deviceUUID()
+            UI.info("شناسه‌ی دستگاه در فیدیبو:\n" .. (Config.deviceUUID() or "—")
+                .. "\n\nشماره‌ی سری این نصب:\n" .. Config.deviceSerial()
                 .. "\n\nبا هر ورود دوباره روی یک شناسه، نشست قبلی باطل می‌شود."
                 .. " اگر فیدیبو این دستگاه را از لیست دستگاه‌هایتان پاک کرد،"
-                .. " همین‌جا را عوض کنید یا از منو خارج و دوباره وارد شوید.", 10)
+                .. " یک بار از منو خارج و دوباره وارد شوید؛ شناسه تازه می‌گیرد.", 10)
         end,
     }
 

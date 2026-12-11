@@ -22,7 +22,7 @@ own error («محتوا در کتابخانه…») is better wording than any g
 @module fidibo.offer
 ]]
 
-local UI = require("_core.ui")
+local UI = require("fidibo.ui")
 
 local M = {}
 

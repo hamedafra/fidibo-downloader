@@ -23,14 +23,14 @@ site groups them, and flattening them without the titles would lose the order.
 @module fidibo.part.listscreen
 ]]
 
-local BookRow = require("_core.book_row")
+local BookRow = require("fidibo.book_row")
 local FidiboMenu = require("ui/fidibomenu")
 local UIManager = require("ui/uimanager")
 local Screen = require("device").screen
 
-local Config = require("_core.config")
-local UI = require("_core.ui")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local UI = require("fidibo.ui")
+local logger = require("fidibo.log")
 
 local M = {}
 

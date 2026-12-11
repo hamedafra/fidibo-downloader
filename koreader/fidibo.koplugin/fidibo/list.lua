@@ -19,7 +19,7 @@ by, where Taaghche's plugin ordered by numeric id.
 @module fidibo.list
 ]]
 
-local UI = require("_core.ui")
+local UI = require("fidibo.ui")
 
 local M = {}
 

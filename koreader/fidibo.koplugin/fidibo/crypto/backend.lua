@@ -27,9 +27,9 @@ backends agree byte for byte rather than merely that one of them works.
 
 local M = {}
 
-local pure_aes = require("_core.crypto.aes")
-local pure_chacha = require("_core.crypto.chacha20")
-local b64 = require("_core.crypto.base64")
+local pure_aes = require("fidibo.crypto.aes")
+local pure_chacha = require("fidibo.crypto.chacha20")
+local b64 = require("fidibo.crypto.base64")
 
 M.b64 = b64
 M.pure = { aes = pure_aes, chacha = pure_chacha, b64 = b64, name = "pure-lua" }
@@ -40,7 +40,7 @@ local ossl, why
 if forced ~= "pure" then
     -- require() returns only the module's first value, so the loader reports
     -- where it found libcrypto on the table, not as a second return.
-    local ok, mod = pcall(require, "_core.crypto.openssl")
+    local ok, mod = pcall(require, "fidibo.crypto.openssl")
     if ok and type(mod) == "table" and mod.available then
         ossl, why = mod, mod.lib
     elseif not ok then

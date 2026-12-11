@@ -18,7 +18,7 @@ Verified against `Crypto.Cipher.ChaCha20` by `harnesses/lua/test_crypto.lua`.
 @module fidibo.crypto.chacha20
 ]]
 
-local bitops = require("_core.crypto.bitops")
+local bitops = require("fidibo.crypto.bitops")
 
 local bxor, rotl, band = bitops.bxor, bitops.rotl, bitops.band
 local byte, char, concat = string.byte, string.char, table.concat

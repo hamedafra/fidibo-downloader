@@ -20,8 +20,8 @@ cancel.
 **What Fidibo does differently from Taaghche.**  No order, no indexData, no
 container key: the file itself is the container (a real zip), and only its
 text sections are encrypted — one key per book, glued from a fixed prefix and
-the unwrapped `serverPass`.  The whole crypto is in `_core/crypto/fidibo.lua`
-and the whole zip dance in `_core/epub.lua`; this file is the queue between
+the unwrapped `serverPass`.  The whole crypto is in `fidibo/crypto/fidibo.lua`
+and the whole zip dance in `fidibo/epub.lua`; this file is the queue between
 them.
 
 **The uuid, not the id.**  `/receive` is keyed by the content uuid, which every
@@ -31,14 +31,14 @@ re-fetches the book record to find it.
 @module fidibo.download
 ]]
 
-local Api = require("_core.api")
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Epub = require("_core.epub")
-local Async = require("_core.async")
-local fd = require("_core.crypto.fidibo")
-local backend = require("_core.crypto.backend")
-local logger = require("_core.log")
+local Api = require("fidibo.api")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Epub = require("fidibo.epub")
+local Async = require("fidibo.async")
+local fd = require("fidibo.crypto.fidibo")
+local backend = require("fidibo.crypto.backend")
+local logger = require("fidibo.log")
 local util = require("util")
 local lfs = require("libs/libkoreader-lfs")
 

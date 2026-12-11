@@ -31,17 +31,17 @@ Stubs.install{ data_dir = "/tmp/fid_smoke_data" }
 local JSON = require("json")
 local lfs = require("libs/libkoreader-lfs")
 
-local Log = require("_core.log")
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Api = require("_core.api")
-local List = require("_core.list")
-local UI = require("_core.ui")
-local Offer = require("_core.offer")
-local Download = require("_core.download")
-local Backend = require("_core.crypto.backend")
-local fd = require("_core.crypto.fidibo")
-local Epub = require("_core.epub")
+local Log = require("fidibo.log")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Api = require("fidibo.api")
+local List = require("fidibo.list")
+local UI = require("fidibo.ui")
+local Offer = require("fidibo.offer")
+local Download = require("fidibo.download")
+local Backend = require("fidibo.crypto.backend")
+local fd = require("fidibo.crypto.fidibo")
+local Epub = require("fidibo.epub")
 
 --------------------------------------------------------------- harness
 
@@ -244,7 +244,7 @@ end
 do
     -- a JWT whose payload decodes to exp = 1797586283
     local payload = '{"aud":"1","exp":1797586283,"sub":"1"}'
-    local b64 = require("_core.crypto.base64")
+    local b64 = require("fidibo.crypto.base64")
     local raw = payload:gsub("+", "-"):gsub("/", "_")
     -- re-encode properly
     local enc = b64.encode(payload):gsub("+", "-"):gsub("/", "_"):gsub("=$", "")
@@ -253,15 +253,17 @@ do
     ok("tokenExpiry(nil)", Api.tokenExpiry(nil) == nil)
 end
 
-section("config — the device uuid")
+section("config — the device serial and uuid")
 
 do
-    local u = Config.deviceUUID()
-    local shape = u:match("^%x+%-%x+%-%x+%-%x+%-%x+$") ~= nil
-    local v4 = u:match("^%x+%-%x+%x+%x%-%x") ~= nil
-    ok("uuid shape", shape, u)
-    ok("uuid version 4", tonumber(u:sub(15, 15), 16) == 4, u)
-    ok("uuid is stable", Config.deviceUUID() == u)
+    -- the serial is generated here; the uuid is what identity/device answers
+    -- (seeded with the live one so a --network run has a registered Device-Uuid)
+    local s = Config.deviceSerial()
+    ok("serial shape", type(s) == "string" and s:match("^[%w%-]+$") ~= nil and #s >= 8, s)
+    ok("serial is stable", Config.deviceSerial() == s)
+    Config.setDeviceUUID("169f6a10-f54f-11f1-8a15-6f9df4a8e79a")
+    ok("uuid stored + stable", Config.deviceUUID() == "169f6a10-f54f-11f1-8a15-6f9df4a8e79a",
+       Config.deviceUUID())
 end
 
 section("list — the recorded fixtures")

@@ -24,7 +24,7 @@ is the only per-book input, and it rides on the `/receive` answer.
 @module fidibo.crypto.fidibo
 ]]
 
-local backend = require("_core.crypto.backend")
+local backend = require("fidibo.crypto.backend")
 local aes = backend.aes
 local b64 = backend.b64
 
@@ -113,7 +113,7 @@ function M.decryptSection(ciphertext, key)
 end
 
 --- Decrypt every encrypted text section of an archive table
---- (`{ files = {name=content}, order = {…} }`, the shape `_core/epub` reads
+--- (`{ files = {name=content}, order = {…} }`, the shape `fidibo/epub` reads
 --- and writes).  Returns the count decrypted and the first error, if any.
 --@param archive table
 --@param serverPass string

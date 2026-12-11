@@ -14,10 +14,11 @@ API and the storefront alike — so there is one base and one header set.
 peels the envelope and `Api.message` turns an error reply into the server's
 own Persian sentence, which is worth more than any status code.
 
-**The device uuid rides on every request** as `Device-Uuid`, and the login
-endpoint refuses one without it.  It also mints single-session tokens: a second
-login on a known uuid 401s the first session, so `Config.deviceUUID()` is
-generated per install and never reused.
+**The device uuid rides on every request** as `Device-Uuid` — but it is not
+minted locally: `POST identity/device` with this install's random `serial`
+creates the device row and the server *assigns* the uuid (a v1).  An unregistered
+uuid gets «uuid دستگاه پیدا نشد» from every login; a registered one mints
+single-session tokens — a second login on it 401s the first session.
 
 **Login is plaintext.**  `identity/api/v1/auth/login/password` takes
 `{username, password}` with the password as typed — no hashing anywhere in the
@@ -38,8 +39,8 @@ local ltn12 = require("ltn12")
 local socket = require("socket")
 local socketutil = require("socketutil")
 local JSON = require("json")
-local logger = require("_core.log")
-local Config = require("_core.config")
+local logger = require("fidibo.log")
+local Config = require("fidibo.config")
 
 local M = {}
 
@@ -106,7 +107,8 @@ end
 local function headers_for(token, extra)
     local h = {}
     for k, v in pairs(M.APP_HEADERS) do h[k] = v end
-    h["Device-Uuid"] = Config.deviceUUID()
+    local uuid = Config.deviceUUID()
+    if uuid then h["Device-Uuid"] = uuid end
     h["Accept"] = "application/json"
     if token then h["Authorization"] = "Bearer " .. token end
     if extra then for k, v in pairs(extra) do h[k] = v end end
@@ -283,7 +285,7 @@ end
 
 --------------------------------------------------------------- auth
 
-local b64 = require("_core.crypto.base64")
+local b64 = require("fidibo.crypto.base64")
 
 --- The JWT's `exp`, or nil.  Enough structure to answer "is it expired?"
 --- without verifying anything — the server is the authority.
@@ -331,17 +333,60 @@ function M.normalizePhone(input)
     return "98-" .. digits
 end
 
+--- Register this install's serial and take the uuid the server hands back.
+--- `POST identity/device` with `{serial}` is what makes the uuid known to the
+--- identity service — without the row, login and `/receive` answer «uuid
+--- دستگاه پیدا نشد».  Same serial, same uuid, so this is idempotent: the app
+--- does the equivalent with the Android id.
+--@return string|nil device_uuid, string|nil error
+function M.registerDevice(timeout)
+    local body = { serial = Config.deviceSerial() }
+    local o, err = M.postJSON(M.BASE, "/identity/device", body, nil, timeout or 30)
+    if not o then return nil, err end
+    local info = (type(o) == "table" and o[1]) or o
+    if type(info) ~= "table" or not info.device_uuid then
+        return nil, "ثبت دستگاه، uuid برنگرداند"
+    end
+    if info.device_uuid ~= Config.get("device_uuid") then
+        Config.setDeviceUUID(info.device_uuid)
+    end
+    logger.dbg("api: device registered as", info.device_uuid)
+    return info.device_uuid, nil
+end
+
+--- The device uuid, registering this install's serial when there is none yet.
+--@return string|nil device_uuid, string|nil error
+function M.ensureDevice(timeout)
+    local uuid = Config.deviceUUID()
+    if uuid then return uuid end
+    return M.registerDevice(timeout)
+end
+
 --- Sign in.  No `prepare` first — that is the OTP-SMS step and the password
 --- path skips it.  The `Device-Uuid` header rides on every request via
---- `headers_for`.
+--- `headers_for`; an unregistered uuid makes the server answer 404 «uuid
+--- دستگاه پیدا نشد», which re-registers the serial and retries once.
 --@return table|nil { token, refresh_token, account_id, user_uuid }, string|nil error
 function M.login(phone, password, timeout)
     local username = M.normalizePhone(phone)
     if not username then
         return nil, "شماره‌ی موبایل معتبر نیست: " .. tostring(phone)
     end
+    local duuid, derr = M.ensureDevice(timeout)
+    if not duuid then return nil, derr end
     local body = { username = username, password = password }
-    local o, err = M.postJSON(M.BASE, "/identity/api/v1/auth/login/password", body, nil, timeout or 30)
+    local o, err, r = M.postJSON(M.BASE, "/identity/api/v1/auth/login/password", body, nil, timeout or 30)
+    if not o and type(r) == "table" and r.status == 404 then
+        -- the stored uuid is not a device the server knows (a fresh install's
+        -- serial was never registered, or the device was removed upstream)
+        logger.dbg("api: login 404 — re-registering the device")
+        local uuid2, rerr = M.registerDevice(timeout)
+        if uuid2 then
+            o, err, r = M.postJSON(M.BASE, "/identity/api/v1/auth/login/password", body, nil, timeout or 30)
+        elseif err then
+            err = err .. " (" .. tostring(rerr) .. ")"
+        end
+    end
     if not o then return nil, err end
     local info = (type(o) == "table" and o[1]) or o
     if type(info) ~= "table" or not info.access_token then
@@ -355,12 +400,14 @@ function M.login(phone, password, timeout)
     }, nil
 end
 
---- Exchange the refresh token for a new pair.
+--- Exchange the refresh token for a new pair.  The body is just the refresh
+--- token, but the **current access token must ride in `Authorization`** —
+--- without it the server answers 422 «فیلد توکن الزامی است».
 function M.refresh(timeout)
     local refresh = Config.getRefreshToken()
     if not refresh then return nil, "no refresh token" end
     local o, err = M.postJSON(M.BASE, "/identity/auth/refresh-token",
-                              { refresh_token = refresh }, nil, timeout or 30)
+                              { refresh_token = refresh }, Config.getToken(), timeout or 30)
     if not o then return nil, err end
     local info = (type(o) == "table" and o[1]) or o
     if type(info) ~= "table" or not info.access_token then
@@ -504,9 +551,37 @@ end
 
 --------------------------------------------------------------- download
 
---- Stream a URL into `path`, following redirects (the download_link 302s).
+--- Stream a URL into `path`.  The download_link 302s to a signed CDN url, and
+--- the redirect is followed **by hand**: LuaSocket's own `redirect = true`
+--- re-issues it in a way the CDN gateway answers with a bare `HTTP 400` —
+--- found on the device, where the same request done hop by hop, with the same
+--- headers, downloads fine (1.5 MB, byte-identical).  Hop one takes the
+--- headers and the `Location`; hop two streams the file.
 --@return table { bytes, error }
 function M.downloadTo(url, path, timeout)
+    timeout = timeout or 300
+    local r1 = M.request({
+        url = url,
+        method = "GET",
+        headers = headers_for(Config.getToken()),
+        redirect = false,
+        timeout = timeout,
+    })
+    if r1.error then return { error = r1.error, bytes = 0 } end
+
+    local status = r1.status
+    if type(status) == "number" and status >= 300 and status < 400 then
+        local loc
+        for k, v in pairs(r1.headers or {}) do
+            if type(k) == "string" and k:lower() == "location" then loc = v end
+        end
+        if not loc then
+            return { error = "HTTP " .. tostring(status) .. " without Location",
+                     bytes = 0, status = status }
+        end
+        url = loc
+    end
+
     local f, err = io.open(path, "wb")
     if not f then return { error = "cannot open " .. path .. ": " .. tostring(err) } end
     local bytes = 0
@@ -522,8 +597,8 @@ function M.downloadTo(url, path, timeout)
         method = "GET",
         headers = headers_for(Config.getToken()),
         sink = sink,
-        redirect = true,
-        timeout = timeout or 300,
+        redirect = false,
+        timeout = timeout,
     })
     f:close()
     if r.error then

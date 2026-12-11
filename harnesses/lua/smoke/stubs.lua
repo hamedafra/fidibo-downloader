@@ -127,10 +127,13 @@ local function curl(t)
     local hdr_file = os.tmpname()
     local out_file = os.tmpname()
 
-    local cmd = { "curl", "-s", "-S", "-L", "--max-time", "600",
+    local cmd = { "curl", "-s", "-S", "--max-time", "600",
                   "-o", shell_quote(out_file),
                   "-D", shell_quote(hdr_file),
                   "-w", "%{http_code}" }
+    -- `redirect = false` mirrors the LuaSocket flag: hand back the 302 and
+    -- its Location instead of following it (the manual downloadTo does).
+    if t.redirect ~= false then cmd[#cmd + 1] = "-L" end
 
     if t.method and t.method ~= "GET" then
         cmd[#cmd + 1] = "-X"

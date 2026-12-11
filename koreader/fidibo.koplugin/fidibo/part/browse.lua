@@ -25,14 +25,14 @@ title but not the id; the id comes from the category's own record
 
 local NetworkMgr = require("ui/network/manager")
 
-local Config = require("_core.config")
-local Api = require("_core.api")
-local Store = require("_core.store")
-local List = require("_core.list")
-local Async = require("_core.async")
-local UI = require("_core.ui")
-local ListScreen = require("_part.listscreen")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Api = require("fidibo.api")
+local Store = require("fidibo.store")
+local List = require("fidibo.list")
+local Async = require("fidibo.async")
+local UI = require("fidibo.ui")
+local ListScreen = require("fidibo.part.listscreen")
+local logger = require("fidibo.log")
 
 local M = {}
 

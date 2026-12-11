@@ -295,7 +295,7 @@ walk(PLUGIN)
 -- the plugin's own modules resolve against its own directory, so they are not
 -- what this check is for
 local function is_own(name)
-    return name:match("^_core[./]") or name:match("^_part[./]")
+    return name:match("^fidibo[./]") or name:match("^fidibo%.part")
         or name == "ui.fidibomenu" or name == "ui/fidibomenu"
 end
 
@@ -329,15 +329,16 @@ for _, m in ipairs(missing) do print("       missing: " .. m) end
 --------------------------------------------------------------- 2. everything loads
 
 local MODULES = {
-    "_core.log", "_core.ui",
-    "_core.crypto.bitops", "_core.crypto.aes", "_core.crypto.chacha20",
-    "_core.crypto.base64", "_core.crypto.openssl", "_core.crypto.backend",
-    "_core.crypto.fidibo",
-    "_core.config", "_core.api", "_core.async", "_core.store",
-    "_core.list", "_core.book_row", "_core.offer", "_core.download",
+    "fidibo.log", "fidibo.ui",
+    "fidibo.crypto.bitops", "fidibo.crypto.aes", "fidibo.crypto.chacha20",
+    "fidibo.crypto.base64", "fidibo.crypto.openssl", "fidibo.crypto.backend",
+    "fidibo.crypto.fidibo",
+    "fidibo.config", "fidibo.api", "fidibo.async", "fidibo.store",
+    "fidibo.list", "fidibo.book_row", "fidibo.offer", "fidibo.download",
     "ui.fidibomenu",
-    "_part.menu", "_part.login", "_part.search", "_part.browse",
-    "_part.library", "_part.listscreen", "_part.bookdetails",
+    "fidibo.part.menu", "fidibo.part.login", "fidibo.part.search",
+    "fidibo.part.browse", "fidibo.part.library", "fidibo.part.listscreen",
+    "fidibo.part.bookdetails",
 }
 
 -- `ui/downloadmgr` is a plain table, not a widget class.
@@ -363,7 +364,7 @@ end
 -- The token the plugin itself stored (its own config.lua), or one pushed to
 -- /mnt/us/koreader/.fid_session for a probe run before the first UI login.
 local function session_token()
-    local Config = require("_core.config")
+    local Config = require("fidibo.config")
     Config.load()
     local f = io.open("/mnt/us/koreader/.fid_session", "r")
     if f then
@@ -377,13 +378,15 @@ end
 
 print("\n== device uuid + normalizePhone + the unwrap vector")
 do
-    local Config = require("_core.config")
-    local Api = require("_core.api")
-    local fd = require("_core.crypto.fidibo")
+    local Config = require("fidibo.config")
+    local Api = require("fidibo.api")
+    local fd = require("fidibo.crypto.fidibo")
     Config.load()
+    -- the uuid is server-assigned (a v1), the serial is this install's own
     local u = Config.deviceUUID()
-    ok("device uuid is v4", u:match("^%x+%-%x+%-%x+%-%x+%-%x+$") ~= nil
-        and tonumber(u:sub(15, 15), 16) == 4, u)
+    ok("device uuid shape", type(u) == "string" and u:match("^%x+%-%x+%-%x+%-%x+%-%x+$") ~= nil, u)
+    local s = Config.deviceSerial()
+    ok("device serial shape", type(s) == "string" and s:match("^[%w%-]+$") ~= nil and #s >= 8, s)
     ok("normalizePhone", Api.normalizePhone("0999-133-7051") == "98-9991337051")
     ok("unwrap vector", fd.unwrap("71/ViKDJCUKWmsUvbT7fyA==") == "LfdGVQhb",
        fd.unwrap("71/ViKDJCUKWmsUvbT7fyA=="))
@@ -395,12 +398,12 @@ if not token then
     print("\n== live checks  (no token: push one to /mnt/us/koreader/.fid_session,"
         .. " or log in from the plugin first)")
 else
-    local Config = require("_core.config")
+    local Config = require("fidibo.config")
     Config.setSession(token, nil, nil)
 
     print("\n== live — the storefront")
-    local Api = require("_core.api")
-    local List = require("_core.list")
+    local Api = require("fidibo.api")
+    local List = require("fidibo.list")
 
     local prof = Api.profile(40)
     local p0 = prof and prof[1]
@@ -453,10 +456,10 @@ end
 -- decrypt — receive → unwrap → 302-download → 27 sections → repack → cover.
 if token then
     print("\n== the whole chain, on the device")
-    local Config = require("_core.config")
-    local Download = require("_core.download")
-    local Epub = require("_core.epub")
-    local fd = require("_core.crypto.fidibo")
+    local Config = require("fidibo.config")
+    local Download = require("fidibo.download")
+    local Epub = require("fidibo.epub")
+    local fd = require("fidibo.crypto.fidibo")
     Config.load()
     Config.setSession(token, nil, nil)
 

@@ -17,7 +17,7 @@ gets more reading room.  Without that the dialog visibly jumps every time
 «توضیحات» is pressed.
 
 **The buttons are the book's, not ours.**  Fidibo has one download call —
-`receive` — and `_core.offer` works out from the row's `badges` whether this
+`receive` — and `fidibo.offer` works out from the row's `badges` whether this
 book is inside the active فیدیبو پلاس plan, purchased, or neither.  Every
 button routes to the same downloader; the server's own error is the verdict
 when it is neither.
@@ -60,15 +60,15 @@ local FocusManager = require("ui/widget/focusmanager")
 local ScrollHtmlWidget = require("ui/widget/scrollhtmlwidget")
 local GestureRange = require("ui/gesturerange")
 
-local Config = require("_core.config")
-local Store = require("_core.store")
-local Api = require("_core.api")
-local UI = require("_core.ui")
-local List = require("_core.list")
-local Offer = require("_core.offer")
-local Download = require("_core.download")
-local Async = require("_core.async")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Store = require("fidibo.store")
+local Api = require("fidibo.api")
+local UI = require("fidibo.ui")
+local List = require("fidibo.list")
+local Offer = require("fidibo.offer")
+local Download = require("fidibo.download")
+local Async = require("fidibo.async")
+local logger = require("fidibo.log")
 
 local M = {}
 
@@ -191,7 +191,7 @@ end
 --- The `book` object out of a details response.
 ---
 --- Kept alongside the flat record below, and not merged into it, because
---- `_core.offer` reads the **API's** field names — `subscriptionAvailable`,
+--- `fidibo.offer` reads the **API's** field names — `subscriptionAvailable`,
 --- `type`, `hasEpub`, `files[]` — and the flat record is a different vocabulary
 --- (`subscription`, `audio`, `has_sample`).  Feeding one to the other is silent:
 --- every book comes out as «خرید کتاب», because a missing `subscriptionAvailable`
@@ -864,7 +864,7 @@ function BookDetailsDialog:_buildAuthorLine()
     }
     local clickable = makeClickable(group, function()
         UIManager:close(self)
-        local Search = require("_part.search")
+        local Search = require("fidibo.part.search")
         Search.run(self.plugin, self.full_author)
         return true
     end)

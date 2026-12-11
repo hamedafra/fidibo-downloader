@@ -12,11 +12,13 @@ app calls it because it offers OTP login; the password path skips it, and so
 does this.  Calling it from here would just text the user a code nobody asked
 for.
 
-**The device uuid.**  The request carries `Device-Uuid` (from
-`Config.deviceUUID()`), and a login on a uuid the server already knows
-**invalidates the session that uuid had** — verified live.  That is fine here:
-the uuid is this install's own, generated on first run, and the token that
-comes back is the one this plugin keeps.
+**The device uuid.**  The request carries `Device-Uuid`, and the server only
+accepts one it has a device row for: `Api.login` registers this install's
+random serial through `POST identity/device` first (idempotent — same serial,
+same uuid) and retries once on «uuid دستگاه پیدا نشد».  A login on a known
+uuid **invalidates the session that uuid had** — verified live.  That is fine
+here: the device row is this install's own, and the token that comes back is
+the one this plugin keeps.
 
 The credentials stay in plaintext in `config.lua` on purpose: a 7-day token
 expires, and re-typing the password every week is how a store plugin dies.
@@ -27,11 +29,11 @@ expires, and re-typing the password every week is how a store plugin dies.
 local MultiInputDialog = require("ui/widget/multiinputdialog")
 local UIManager = require("ui/uimanager")
 
-local Config = require("_core.config")
-local Api = require("_core.api")
-local Async = require("_core.async")
-local UI = require("_core.ui")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Api = require("fidibo.api")
+local Async = require("fidibo.async")
+local UI = require("fidibo.ui")
+local logger = require("fidibo.log")
 
 local M = {}
 

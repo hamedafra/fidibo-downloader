@@ -7,7 +7,7 @@ The few dialogs the plugin raises, and a bit of text cleanup.
 local UIManager = require("ui/uimanager")
 local InfoMessage = require("ui/widget/infomessage")
 local ConfirmBox = require("ui/widget/confirmbox")
-local logger = require("_core.log")
+local logger = require("fidibo.log")
 
 local M = {}
 

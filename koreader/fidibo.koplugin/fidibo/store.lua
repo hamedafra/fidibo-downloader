@@ -20,9 +20,9 @@ category id behind every leaf costs a request, so those earn their keep.
 ]]
 
 local JSON = require("json")
-local Config = require("_core.config")
-local Api = require("_core.api")
-local logger = require("_core.log")
+local Config = require("fidibo.config")
+local Api = require("fidibo.api")
+local logger = require("fidibo.log")
 local lfs = require("libs/libkoreader-lfs")
 
 local M = {}
