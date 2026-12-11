@@ -207,6 +207,17 @@ end
 function M.categoryMenu(plugin, touch_menu)
     local doors = Store.getLvlZero(false)
     if not doors then
+        -- First open, no cache yet.  The doors list is 2 KB — fetch it right
+        -- away on the next tick instead of making the user press a row, and
+        -- leave the row as the retry when the network is not up.  The per-door
+        -- trees stay lazy: they are 60 KB each and only one is ever needed.
+        if NetworkMgr:isConnected() then
+            Async.run(function()
+                local o = Store.lvlZero(true)
+                if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
+                return o
+            end, function() end, function() end)
+        end
         return {
             {
                 text = "دریافت دسته‌بندی‌ها",
