@@ -438,22 +438,10 @@ function BookDetailsDialog:_buildButtons()
         })
     end
 
-    -- The same title in the other format: an audio book's page carries the
-    -- electronic edition and vice versa, and the app links them.
-    local other = self:_otherEdition()
-    if other then
-        table.insert(secondary, {
-            text = "\u{F0EC}  " .. other,
-            callback = function()
-                UIManager:close(self)
-                self.plugin:onOpenBook({
-                    id = self.book.corresponding_book_id,
-                    title = self.book.title,
-                    cover = Api.coverURL(self.book.corresponding_book_id, not self.book.audio),
-                }, self.ctx)
-            end,
-        })
-    end
+    -- (Taaghche linked the same title's other format here — audio ↔ ebook —
+    -- through `corresponding_book_id` and `Api.coverURL`.  Fidibo's
+    -- flex/book/item carries neither field, so the row never had a book to
+    -- link; the block went with the undefined coverURL call.)
 
     if self.book.description ~= "" then
         table.insert(secondary, {
@@ -481,18 +469,6 @@ function BookDetailsDialog:_buildButtons()
     end
 
     return dialog_buttons
-end
-
---- The linked edition's button label, or nil.
-function BookDetailsDialog:_otherEdition()
-    if not self.book.corresponding_book_id
-            or self.book.corresponding_book_id == 0 then
-        return nil
-    end
-    for _, c in ipairs(self.book.corresponding_books or {}) do
-        if type(c.title) == "string" and c.title ~= "" then return c.title end
-    end
-    return self.book.audio and "نسخهٔ الکترونیکی" or "نسخهٔ صوتی"
 end
 
 --- What a button does.  Everything routes through the downloader: `receive`
@@ -1116,7 +1092,7 @@ end
 function M.open(plugin, item, ctx, force)
     ctx = ctx or {}
     if not force then
-        local cached = Store.getDetails(item.id)
+        local cached = Store.getItem(item.id)
         if cached then
             return M.show(plugin, item, cached, ctx)
         end
@@ -1124,7 +1100,7 @@ function M.open(plugin, item, ctx, force)
 
     logger.dbg("book: fetching details", tostring(item.id))
     Async.cancellable(function()
-        return Store.details(item.id, true)
+        return Store.item(item.id, true)
     end, function(o)
         M.show(plugin, item, o or {}, ctx)
     end, function(err)
