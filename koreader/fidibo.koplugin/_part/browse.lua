@@ -204,20 +204,22 @@ local function catRow(plugin, lvl, cat)
 end
 
 --- The «دسته‌بندی‌ها» submenu: the five doors, each opening its tree.
+---
+--- First open, no cache: fetched **in place**, the way Taaghche's does it —
+--- the doors list is 2 KB, one request, and the menu is built with the tree
+--- already in hand.  The «دریافت دسته‌بندی‌ها» row below is only the fallback
+--- for when that fetch fails, exactly like طاقچه's.  Each door's own tree
+--- stays lazy (60 KB apiece, one is ever needed) and is cached 24 h.
 function M.categoryMenu(plugin, touch_menu)
     local doors = Store.getLvlZero(false)
     if not doors then
-        -- First open, no cache yet.  The doors list is 2 KB — fetch it right
-        -- away on the next tick instead of making the user press a row, and
-        -- leave the row as the retry when the network is not up.  The per-door
-        -- trees stay lazy: they are 60 KB each and only one is ever needed.
         if NetworkMgr:isConnected() then
-            Async.run(function()
-                local o = Store.lvlZero(true)
-                if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
-                return o
-            end, function() end, function() end)
+            doors = Store.lvlZero(true)
+        else
+            doors = Store.getLvlZero(true)
         end
+    end
+    if not doors then
         return {
             {
                 text = "دریافت دسته‌بندی‌ها",
