@@ -1,0 +1,110 @@
+{
+ "data": {
+  "per_page": 12,
+  "result": [
+   {
+    "items": [
+     {
+      "action": {
+       "inputs": [],
+       "type": "book",
+       "url": "/flex/book/item/906",
+       "web_url": "/book/906-کتاب-عزاداران-بیل"
+      },
+      "authors": [
+       {
+        "action": {
+         "inputs": [],
+         "type": "person",
+         "url": "persons/303",
+         "web_url": "/contributors/303-غلامحسین-ساعدی"
+        },
+        "full_name": "غلامحسین ساعدی",
+        "id": 303,
+        "last_name": "ساعدی",
+        "name": "غلامحسین",
+        "slug": "303-غلامحسین-ساعدی",
+        "uuid": "4d58cb83-1d07-499b-8a12-3d53cce9d786"
+       }
+      ],
+      "badges": {
+       "campaign": 0,
+       "favorite": 0,
+       "in_user_plan": 1,
+       "inform_me": 0,
+       "is_gift": 0,
+       "on_the_table": 1,
+       "purchased": 0,
+       "read": 0,
+       "sample": 0,
+       "subscription": 1,
+       "tts": 0,
+       "user_subscription": 1
+      },
+      "content_type": "ebook",
+      "content_type_uuid": "e2abda93-7b67-4fb0-a0f0-784c83c67cc4",
+      "cover": {
+       "background": {
+        "a": 0.1,
+        "b": 107,
+        "g": 100,
+        "r": 97
+       },
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1721ff2d-b4a8-43ca-82f2-397ad110c82e/add5b345-b228-48cf-872f-d8f37de377bd.jpg"
+      },
+      "format": "epub",
+      "id": 906,
+      "lang": "FARSI",
+      "price": 185000,
+      "price_usd": 4,
+      "publishers": [
+       {
+        "action": {
+         "inputs": [],
+         "type": "publisher",
+         "url": "/publishers/83",
+         "web_url": "/publishers/83-انتشارات-نگاه"
+        },
+        "description": "",
+        "id": 83,
+        "image": "publisher/c40456af-d2a4-41d9-b640-e5c9a0ec5f6e/image.jpg",
+        "name": "انتشارات نگاه",
+        "slug": "83-انتشارات-نگاه",
+        "uuid": "c40456af-d2a4-41d9-b640-e5c9a0ec5f6e"
+       }
+      ],
+      "rate": {
+       "responses": 0,
+       "score": 0
+      },
+      "share_url": "https://fidibo.com/book/906-کتاب-عزاداران-بیل",
+      "slug": "906-کتاب-عزاداران-بیل",
+      "status": "published",
+      "title": "عزاداران بَیَل",
+      "uuid": "1721ff2d-b4a8-43ca-82f2-397ad110c82e"
+     }
+    ],
+    "more_action": {
+     "type": "library",
+     "inputs": [
+      {
+       "key": "page",
+       "value": 1
+      },
+      {
+       "key": "limit",
+       "value": 15
+      }
+     ],
+     "url": "/flex/user/library",
+     "web_url": "/library/my-books"
+    }
+   }
+  ],
+  "total": 1
+ },
+ "error": "",
+ "message": "با موفقیت انجام شد",
+ "represented_at": "2026-12-11 13:18:39.161068",
+ "version": "v1"
+}

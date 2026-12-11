@@ -1,0 +1,103 @@
+--[[--
+What Fidibo offers for **this** book.
+
+Fidibo has no `order/book` with three types — the whole download is one call,
+`contents/<uuid>/receive`, and whether it answers depends on what the account
+holds.  The book row's `badges` say which:
+
+    in_user_plan == 1        the book is inside the active فیدیبو پلاس plan
+    purchased == 1           the account bought it
+    subscription == 1        it is a plan book (for accounts without one it
+                             just means "readable with فیدیبو پلاس")
+
+So the offer list is short:
+
+    دریافت از فیدیبو پلاس    in_user_plan  → receive
+    دریافت کتاب              purchased     → receive
+    خرید از فیدیبو           otherwise     → the web page, link copied
+
+…and a book with no offer at all still tries `receive`, because the server's
+own error («محتوا در کتابخانه…») is better wording than any guess here.
+
+@module fidibo.offer
+]]
+
+local UI = require("_core.ui")
+
+local M = {}
+
+function M.isAudio(book)
+    return book and (book.content_type == "audiobook" or book.format == "mp3")
+end
+
+function M.format(book)
+    if M.isAudio(book) then return "صوتی" end
+    return "کتاب"
+end
+
+--- «EPUB» / «MP3» from the row's own `format` field.
+function M.rendition(book)
+    return (book and book.format) or "epub"
+end
+
+--- The purchase line: the campaign's struck-through price and discount, then
+--- what it costs.  nil when there is no price.
+function M.priceLine(book)
+    local raw = (book and book.raw) or book or {}
+    local price = tonumber(raw.price)
+    local camp = type(raw.campaign) == "table" and raw.campaign or nil
+    if not price then return nil end
+    if price <= 0 then
+        return { price = 0, free = true }
+    end
+    if camp then
+        local discounted = tonumber(camp.discounted_price)
+        local off = tonumber(camp.discount_amount)
+        if discounted and discounted < price then
+            return { price = discounted, before = price,
+                     off = off and ("٪" .. UI.faDigits(off) .. " تخفیف") or nil }
+        end
+    end
+    return { price = price }
+end
+
+--- The buttons, in the order they are shown.  The first is the primary one.
+--@return table of { kind, label, icon }
+function M.offers(book)
+    book = book or {}
+    local offers = {}
+    local audio = M.isAudio(book)
+    local price = tonumber((book.raw or book).price) or 0
+
+    if book.in_plan or book.user_subscription then
+        offers[#offers + 1] = {
+            kind = "receive",
+            label = audio and "شنیدن از فیدیبو پلاس" or "دریافت از فیدیبو پلاس",
+            icon = "\u{F019}",
+        }
+    elseif book.purchased then
+        offers[#offers + 1] = {
+            kind = "receive",
+            label = audio and "دریافت صوتی" or "دریافت کتاب",
+            icon = "\u{F019}",
+        }
+    else
+        offers[#offers + 1] = {
+            kind = "receive",
+            label = (price > 0)
+                and (audio and "خرید و شنیدن از فیدیبو" or "خرید و دریافت از فیدیبو")
+                or  (audio and "شنیدن از فیدیبو" or "دریافت از فیدیبو"),
+            icon = "\u{F019}",
+        }
+    end
+
+    return offers
+end
+
+--- «۱۸۵٬۰۰۰ تومان» — `UI.price` already groups, converts the digits and says
+--- «تومان», or «رایگان» for a book with no price.
+function M.toman(n)
+    return UI.price(n) or ""
+end
+
+return M

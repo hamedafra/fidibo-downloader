@@ -1,0 +1,309 @@
+--[[--
+Getting a book onto the device.
+
+The whole chain, in the order it happens:
+
+    1. GET  contents/<uuid>/receive          (Bearer + Device-Uuid)
+         → download_password (the blob), download_link, state
+    2. blob → serverPass                     AES-128-ECB, master key (crypto/fidibo)
+    3. GET  download_link → <target>.tmp     302s to the CDN; the file is a
+                                             plain epub zip whose Text sections
+                                             are AES-CBC encrypted
+    4. read the zip, decrypt every OEBPS/Text/*.xhtml in place,
+       write it back                         (ffi/archiver, the same seam the
+                                             cover step uses)
+    5. cover, if the book has none — write <target>, drop the temp
+
+Steps 1–4 run in a **forked child** so the UI keeps painting and a tap can
+cancel.
+
+**What Fidibo does differently from Taaghche.**  No order, no indexData, no
+container key: the file itself is the container (a real zip), and only its
+text sections are encrypted — one key per book, glued from a fixed prefix and
+the unwrapped `serverPass`.  The whole crypto is in `_core/crypto/fidibo.lua`
+and the whole zip dance in `_core/epub.lua`; this file is the queue between
+them.
+
+**The uuid, not the id.**  `/receive` is keyed by the content uuid, which every
+list row already carries — `item.uuid`.  A row without one (an old cache entry)
+re-fetches the book record to find it.
+
+@module fidibo.download
+]]
+
+local Api = require("_core.api")
+local Config = require("_core.config")
+local Store = require("_core.store")
+local Epub = require("_core.epub")
+local Async = require("_core.async")
+local fd = require("_core.crypto.fidibo")
+local backend = require("_core.crypto.backend")
+local logger = require("_core.log")
+local util = require("util")
+local lfs = require("libs/libkoreader-lfs")
+
+local UIManager = require("ui/uimanager")
+local Event = require("ui/event")
+local ReaderUI = require("apps/reader/readerui")
+local Device = require("device")
+
+local M = {}
+
+M.TEMP_SUFFIX = ".downloading"
+
+local function mkdir(path)
+    if lfs.attributes(path, "mode") == "directory" then return true end
+    local ok, err = lfs.mkdir(path)
+    if not ok and err ~= "File exists" then
+        return false, err
+    end
+    return true
+end
+
+--- "Title - Author.epub", made to survive a FAT32 partition.
+function M.filename(item, ext)
+    local proposed = ("%s - %s.%s"):format(
+        util.trim(item.title or "Unknown Title"),
+        util.trim(item.author or ""),
+        ext)
+    return util.getSafeFilename(proposed:gsub("%s*%- %s*$", ""), nil, 240 - #M.TEMP_SUFFIX)
+end
+
+--- The cover for an epub, from the cache or from the network.  Runs in the
+--- child, so a blocking fetch here is the right thing and not a stall.
+local function fetchCoverImage(item)
+    local id = item.id
+    if not id then return nil end
+    local path = Store.getCachedCover(id)
+    if path then
+        local f = io.open(path, "rb")
+        if f then
+            local data = f:read("a")
+            f:close()
+            return data
+        end
+    end
+    local url = item.cover
+    if not url or url == "" then return nil end
+    local tmp = path or (Config.COVER_DIR .. "/" .. tostring(id) .. ".jpg")
+    local r = Api.downloadTo(url, tmp, 60)
+    if r.error or not r.bytes or r.bytes == 0 then
+        os.remove(tmp)
+        return nil
+    end
+    local f = io.open(tmp, "rb")
+    if not f then return nil end
+    local data = f:read("a")
+    f:close()
+    return data
+end
+
+--- Add it, and say what happened.  Never an error: the download has already
+--- written a good file.
+local function addCover(target, item, opts)
+    local image = fetchCoverImage(item)
+    if not image then return "no cover to add" end
+    local ok, err = Epub.addCover(target, image, item.title)
+    if ok then return "added" end
+    logger.warn("download: cover not added —", tostring(err))
+    return "failed: " .. tostring(err)
+end
+
+--- The content uuid for an item — the row's own, or a re-fetched record.
+local function contentUUID(item)
+    if item.uuid then return item.uuid end
+    local rec = Store.item(item.id, true)
+    if rec and rec.uuid then return rec.uuid end
+    return nil
+end
+
+--- The part that blocks: receive, unwrap, download, decrypt, write.  Child.
+local function fetchAndDecrypt(item, target, opts)
+    opts = opts or {}
+
+    local uuid = contentUUID(item)
+    if not uuid then
+        return { error = "uuid کتاب پیدا نشد — یک بار «بروزرسانی» بزنید" }
+    end
+
+    -- 1. receive.  A 401 here means the token aged out; ensureAuth in the
+    -- parent normally catches it first, but a slow download can outlive it.
+    local recv, err, resp = Api.receive(uuid, opts.sample, 120)
+    if not recv and Api.isUnauthorized(resp) then
+        local token, aerr = Api.ensureAuth(60)
+        if not token then return { error = tostring(aerr), auth_expired = true } end
+        recv, err, resp = Api.receive(uuid, opts.sample, 120)
+    end
+    if not recv then
+        if Api.isUnauthorized(resp) then
+            return { error = err or "نشست منقضی شده", auth_expired = true }
+        end
+        return { error = "receive: " .. tostring(err) }
+    end
+    local r0 = (type(recv) == "table" and recv[1]) or recv
+    if type(r0) ~= "table" or not r0.download_password then
+        return { error = "receive پاسخ نداشت: " .. tostring(r0 and r0.state) }
+    end
+    if tonumber(r0.state) ~= 1 and r0.state ~= nil then
+        logger.dbg("download: receive state", tostring(r0.state))
+    end
+
+    -- 2. blob → serverPass → section key
+    local serverPass, uerr = fd.unwrap(r0.download_password)
+    if not serverPass then
+        return { error = "باز کردن download_password: " .. tostring(uerr) }
+    end
+    logger.dbg("download: serverPass", serverPass)
+
+    -- 3. the encrypted container
+    local link = r0.download_link
+    if not link or link == "" then
+        return { error = "receive دانلودی نداشت" }
+    end
+    local ext = "epub"
+    if r0.content_type == "audiobook" then ext = "epub" end -- audio not handled yet
+    local tmp = target .. M.TEMP_SUFFIX
+
+    logger.dbg("download: fetching", link:sub(1, 90))
+    local r = Api.downloadTo(link, tmp, 600)
+    if r.error then
+        return { error = "دانلود: " .. tostring(r.error) }
+    end
+    logger.dbg("download: container", r.bytes, "bytes")
+
+    -- 4. the zip: decrypt every Text section in place.  An error page with a
+    -- 200 fails right here: Epub.read finds no files in it.
+    local archive, rerr = Epub.read(tmp)
+    if not archive then
+        os.remove(tmp)
+        return { error = "زیپ: " .. tostring(rerr) }
+    end
+
+    local done, derr = fd.decryptArchive(archive, serverPass)
+    logger.dbg("download: decrypted", done, "sections")
+    if done == 0 then
+        os.remove(tmp)
+        return { error = "هیچ سکشنی رمزگشایی نشد: " .. tostring(derr) }
+    end
+
+    -- 5. write to a staging file, cover, then publish
+    local staged = target .. ".staged"
+    local wok, werr = Epub.write(staged, archive)
+    if not wok then
+        os.remove(tmp)
+        return { error = "نوشتن فایل: " .. tostring(werr) }
+    end
+    os.remove(tmp)
+
+    local cover_note
+    if not opts.no_cover and Config.get("cover_in_epub") ~= false then
+        cover_note = addCover(staged, item, opts)
+    end
+
+    local moved, merr = os.rename(staged, target)
+    if not moved then
+        os.remove(staged)
+        return { error = "خطا در ذخیره‌ی فایل: " .. tostring(merr) }
+    end
+
+    return { path = target, bytes = r.bytes, ext = ext, sections = done,
+             cover = cover_note, capacity = r0.remaining_capacity }
+end
+
+--------------------------------------------------------------- the UI half
+
+--- Download one book, then optionally open it.
+--@param item table a List item
+--@param opts table { on_done, sample, no_cover, ask_before_open }
+function M.run(plugin, item, opts)
+    opts = opts or {}
+
+    local dir = Config.get("download_dir") or Config.DEFAULT_DOWNLOAD_DIR
+    if lfs.attributes(dir, "mode") ~= "directory" then
+        local ok, err = mkdir(dir)
+        if not ok then
+            M.errorMessage("ساخته‌نشدن پوشه‌ی دانلودها: " .. tostring(err))
+            return
+        end
+    end
+
+    local ext = item.audio and "epub" or "epub"
+    local filename = M.filename(item, ext)
+    local target = dir .. "/" .. filename
+    local tmp = target .. M.TEMP_SUFFIX
+
+    logger.dbg("download:", item.id, item.uuid, "->", target, "backend:", backend.name)
+
+    Async.cancellable(
+        function()
+            return fetchAndDecrypt(item, target, opts)
+        end,
+        function(res)
+            if res and res.error then
+                logger.err("download:", res.error)
+                M.errorMessage(res.error)
+                return
+            end
+            logger.dbg("download: ok", res.bytes, "bytes ->", res.path,
+                       res.sections, "sections, cover:", tostring(res.cover))
+            if res.path then
+                UIManager:broadcastEvent(Event:new("InvalidateMetadataCache", res.path))
+            end
+            if opts.on_done then opts.on_done(res) return end
+            M.afterDownload(plugin, item, res, opts)
+        end,
+        function(err, res)
+            if type(res) == "table" and res.auth_expired and not opts._retried_auth
+                    and plugin and plugin.onNeedLogin then
+                Config.clearSession()
+                local retry_opts = {}
+                for k, v in pairs(opts) do retry_opts[k] = v end
+                retry_opts._retried_auth = true
+                plugin:onNeedLogin(function()
+                    M.run(plugin, item, retry_opts)
+                end)
+                return
+            end
+            M.errorMessage("دانلود ناموفق: " .. tostring(err))
+        end,
+        function()
+            os.remove(tmp)
+            M.errorMessage("لغو شد.")
+        end,
+        "در حال دریافت کتاب…"
+    )
+end
+
+--- The dialog after a successful download: open it, or leave it.
+function M.afterDownload(plugin, item, res, opts)
+    local ConfirmBox = require("ui/widget/confirmbox")
+    local ask
+    if opts and opts.ask_before_open ~= nil then
+        ask = opts.ask_before_open
+    else
+        ask = Config.get("ask_before_open")
+    end
+    if not ask then
+        if ReaderUI then ReaderUI:showReader(res.path) end
+        return
+    end
+    UIManager:show(ConfirmBox:new{
+        text = ("%s\n\n%s بایت — ذخیره شد در:\n%s"):format(
+            item.title, tostring(res.bytes), res.path),
+        ok_text = "باز کردن",
+        cancel_text = "بستن",
+        ok_callback = function()
+            if ReaderUI then ReaderUI:showReader(res.path) end
+        end,
+    })
+end
+
+--- Test seam: the blocking half of a download, without the UI around it.
+M._fetchAndDecrypt = fetchAndDecrypt
+
+function M.errorMessage(text)
+    local InfoMessage = require("ui/widget/infomessage")
+    UIManager:show(InfoMessage:new{ text = text, timeout = 6 })
+end
+
+return M

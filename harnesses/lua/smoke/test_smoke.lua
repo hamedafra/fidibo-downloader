@@ -1,0 +1,444 @@
+--[[--
+Smoke test for the Fidibo plugin, off the device.
+
+Runs the real modules — `_core.api`, `_core.list`, `_core.store`,
+`_core.download`, `_core.crypto.fidibo` — against the live API, with KOReader
+stubbed by `stubs.lua` and `ffi/archiver` stubbed by a `unzip`/`zip` pair
+below, so the whole download chain runs on a Mac exactly as the device runs
+it.
+
+    local   the crypto vectors (blob → serverPass → section, byte for byte),
+            normalizePhone, tokenExpiry, the device uuid, the row normalizers
+            against the recorded JSON, the offer list
+
+    live    ensureAuth, search, the library, the فیدیبو پلاس page, the
+            category tree, one category's book list, `/receive`, and the whole
+            chain: receive → unwrap → download → decrypt every section →
+            write — the first section compared byte for byte against the
+            Python harness's decryption
+
+    ./run.sh              local checks only, no network
+    ./run.sh --network    everything (FIDJWT or FID_PHONE+FID_PASS required)
+
+@module smoke.test
+]]
+
+package.path = "./?.lua;../../../koreader/fidibo.koplugin/?.lua;" .. package.path
+
+local Stubs = require("stubs")
+Stubs.install{ data_dir = "/tmp/fid_smoke_data" }
+
+local JSON = require("json")
+local lfs = require("libs/libkoreader-lfs")
+
+local Log = require("_core.log")
+local Config = require("_core.config")
+local Store = require("_core.store")
+local Api = require("_core.api")
+local List = require("_core.list")
+local UI = require("_core.ui")
+local Offer = require("_core.offer")
+local Download = require("_core.download")
+local Backend = require("_core.crypto.backend")
+local fd = require("_core.crypto.fidibo")
+local Epub = require("_core.epub")
+
+--------------------------------------------------------------- harness
+
+local pass, fail, skipped = 0, 0, 0
+local only_local = true
+
+local args = { ... }
+for i, a in ipairs(args) do
+    if a == "--network" then only_local = false end
+end
+
+local function ok(name, cond, detail)
+    if cond then
+        pass = pass + 1
+        print(string.format("  ok   %s", name))
+    else
+        fail = fail + 1
+        print(string.format("  FAIL %s%s", name, detail and ("  — " .. tostring(detail)) or ""))
+    end
+end
+
+local function skip(name, why)
+    skipped = skipped + 1
+    print(string.format("  --   %s  (%s)", name, why))
+end
+
+local function section(title) print("\n== " .. title) end
+
+local function readfile(p, mode)
+    local f = io.open(p, mode or "rb")
+    if not f then return nil end
+    local d = f:read("a")
+    f:close()
+    return d
+end
+
+local function trimnl(s) return (s:gsub("%s+$", "")) end
+
+-- run.sh cds into this directory, so the vectors live right here.
+local HERE = "."
+
+--------------------------------------------------------------- ffi/archiver stub
+
+-- The device gets KOReader's real one; here a `unzip`/`zip` pair plays the
+-- same role, so `Epub.read`/`Epub.write` and the download chain run unchanged.
+local function sh(cmd)
+    local p = io.popen(cmd .. " 2>/dev/null")
+    local out = p:read("a") or ""
+    p:close()
+    return out
+end
+
+local function q(s) return "'" .. tostring(s):gsub("'", "'\\''") .. "'" end
+
+package.loaded["ffi/archiver"] = nil
+do
+    local Reader = {}
+    Reader.__index = Reader
+    function Reader:new()
+        return setmetatable({ _entries = {}, _i = 0 }, Reader)
+    end
+    function Reader:open(path)
+        local out = sh("unzip -Z1 " .. q(path))
+        if out == "" then self.err = "not a zip: " .. tostring(path); return false end
+        self._path = path
+        self._entries = {}
+        for line in out:gmatch("[^\n]+") do
+            if not line:match("/$") then
+                self._entries[#self._entries + 1] = { path = line, mode = "file" }
+            end
+        end
+        return true
+    end
+    function Reader:iterate()
+        local i = 0
+        local entries = self._entries
+        return function()
+            i = i + 1
+            return entries[i]
+        end
+    end
+    function Reader:extractToMemory(path)
+        return sh("unzip -p " .. q(self._path) .. " " .. q(path))
+    end
+    function Reader:close() end
+
+    local Writer = {}
+    Writer.__index = Writer
+    function Writer:new()
+        return setmetatable({ _files = {}, _order = {}, _mode = "deflate" }, Writer)
+    end
+    function Writer:open(path)
+        self._out = path
+        self._dir = path .. ".d"
+        sh("rm -rf " .. q(self._dir) .. " && mkdir -p " .. q(self._dir))
+        return true
+    end
+    function Writer:setZipCompression(mode)
+        self._mode = mode
+        return true
+    end
+    function Writer:addFileFromMemory(name, content)
+        local dir = name:match("^(.*)/[^/]*$")
+        if dir then sh("mkdir -p " .. q(self._dir .. "/" .. dir)) end
+        local f = io.open(self._dir .. "/" .. name, "wb")
+        if not f then self.err = "cannot write " .. name; return false end
+        f:write(content)
+        f:close()
+        self._files[name] = self._mode
+        self._order[#self._order + 1] = name
+        return true
+    end
+    function Writer:close()
+        -- mimetype first and stored, the rest deflated — the epub rule.
+        local stored, rest = {}, {}
+        for _, name in ipairs(self._order) do
+            if self._files[name] == "store" then
+                stored[#stored + 1] = name
+            else
+                rest[#rest + 1] = name
+            end
+        end
+        local function arglist(list)
+            local a = {}
+            for _, n in ipairs(list) do a[#a + 1] = q(n) end
+            return table.concat(a, " ")
+        end
+        local cmd = "cd " .. q(self._dir) .. " && "
+        if #stored > 0 then
+            cmd = cmd .. "zip -q -X -0 " .. q(self._out) .. " " .. arglist(stored) .. " && "
+        end
+        if #rest > 0 then
+            cmd = cmd .. "zip -q -X -9 " .. q(self._out) .. " " .. arglist(rest)
+        end
+        sh(cmd)
+        sh("rm -rf " .. q(self._dir))
+    end
+
+    package.loaded["ffi/archiver"] = { Reader = Reader, Writer = Writer }
+end
+
+--------------------------------------------------------------- local checks
+
+section("crypto — the verified vectors")
+
+do
+    local blob = trimnl(readfile(HERE .. "/vectors/blob.txt"))
+    local expect_sp = trimnl(readfile(HERE .. "/vectors/serverpass.txt"))
+    local sp, err = fd.unwrap(blob)
+    ok("unwrap(blob) == serverPass", sp == expect_sp,
+       ("%q vs %q (%s)"):format(tostring(sp), expect_sp, tostring(err)))
+
+    local key = fd.sectionKey(expect_sp)
+    ok("sectionKey is 16 bytes", #key == 16, #key)
+
+    local ct = readfile(HERE .. "/vectors/section.enc")
+    local expect = readfile(HERE .. "/vectors/section.expected")
+    local plain, derr = fd.decryptSection(ct, key)
+    ok("decryptSection byte-identical", plain == expect,
+       plain and derr and ("%d vs %d bytes (%s)"):format(#plain, #expect, derr) or derr)
+    ok("decrypted section is XHTML",
+       plain and plain:sub(1, 2) == "<?" or (plain or ""):find("<%?xml") == 1)
+end
+
+do
+    local yes = { "OEBPS/Text/Section.xhtml", "EPUB/Text/a.xml", "OEBPS/Text/b.html" }
+    local no  = { "mimetype", "META-INF/container.xml", "OEBPS/Text/image.png",
+                  "OEBPS/style.css", "OEBPS/toc.ncx" }
+    local all_ok = true
+    for _, n in ipairs(yes) do
+        if not fd.isEncodedPath(n) then all_ok = false print("    miss:", n) end
+    end
+    for _, n in ipairs(no) do
+        if fd.isEncodedPath(n) then all_ok = false print("    extra:", n) end
+    end
+    ok("isEncodedPath", all_ok)
+end
+
+section("api — normalizePhone / tokenExpiry")
+
+do
+    local cases = {
+        { "09991337051",      "98-9991337051" },
+        { "0999-133-7051",    "98-9991337051" },
+        { "+989991337051",    "98-9991337051" },
+        { "989991337051",     "98-9991337051" },
+        { "98-999-133-7051",  "98-9991337051" },
+        { " 0999 133 7051 ",  "98-9991337051" },
+        { "۰۹۹۹۱۳۳۷۰۵۱",     "98-9991337051" },
+        { "٠٩٩٩١٣٣٧٠٥١",     "98-9991337051" },
+        { "12345",            nil },
+        { "",                 nil },
+    }
+    for _, c in ipairs(cases) do
+        local got = Api.normalizePhone(c[1])
+        ok(("normalizePhone(%s)"):format(c[1]:gsub("%s", "·")), got == c[2], got)
+    end
+end
+
+do
+    -- a JWT whose payload decodes to exp = 1797586283
+    local payload = '{"aud":"1","exp":1797586283,"sub":"1"}'
+    local b64 = require("_core.crypto.base64")
+    local raw = payload:gsub("+", "-"):gsub("/", "_")
+    -- re-encode properly
+    local enc = b64.encode(payload):gsub("+", "-"):gsub("/", "_"):gsub("=$", "")
+    local jwt = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9." .. enc .. ".sig"
+    ok("tokenExpiry reads exp", Api.tokenExpiry(jwt) == 1797586283, Api.tokenExpiry(jwt))
+    ok("tokenExpiry(nil)", Api.tokenExpiry(nil) == nil)
+end
+
+section("config — the device uuid")
+
+do
+    local u = Config.deviceUUID()
+    local shape = u:match("^%x+%-%x+%-%x+%-%x+%-%x+$") ~= nil
+    local v4 = u:match("^%x+%-%x+%x+%x%-%x") ~= nil
+    ok("uuid shape", shape, u)
+    ok("uuid version 4", tonumber(u:sub(15, 15), 16) == 4, u)
+    ok("uuid is stable", Config.deviceUUID() == u)
+end
+
+section("list — the recorded fixtures")
+
+local function fixture(name)
+    local txt = readfile(HERE .. "/vectors/" .. name)
+    if not txt then return nil end
+    local o = JSON.decode(txt)
+    return o
+end
+
+do
+    local o = fixture("book906.json")
+    local rec = o and o.data and o.data.result and o.data.result[1]
+    local item = rec and List.normalize(rec, "library")
+    ok("normalize book906", item ~= nil)
+    if item then
+        ok("title", item.title == "عزاداران بَیَل", item.title)
+        ok("uuid", item.uuid == "1721ff2d-b4a8-43ca-82f2-397ad110c82e", item.uuid)
+        ok("author", item.author == "غلامحسین ساعدی", item.author)
+        ok("publisher", item.publisher == "انتشارات نگاه", item.publisher)
+        ok("price", item.price == 185000, item.price)
+        ok("cover", item.cover and item.cover:find("^https://cdn%.fidibo%.com/"), item.cover)
+        ok("pages", item.pages == 208, item.pages)
+    end
+
+    local offers = item and Offer.offers(item)
+    ok("offer is پلاس", offers and offers[1] and offers[1].kind == "receive"
+        and offers[1].label:find("پلاس") ~= nil, offers and offers[1] and offers[1].label)
+end
+
+do
+    local o = fixture("library.json")
+    local page = List.fromLibrary(o.data.result)
+    ok("fromLibrary: 1 item", #page.items == 1, #page.items)
+    ok("fromLibrary: title", page.items[1] and page.items[1].title == "عزاداران بَیَل")
+    ok("fromLibrary: more_action", page.more_action ~= nil)
+end
+
+do
+    local o = fixture("fidiplus_page.json")
+    local page = List.fromPage(o.data.result)
+    ok("fromPage: boxes", #page.boxes >= 5, #page.boxes)
+    ok("fromPage: first box title",
+       page.boxes[1] and page.boxes[1].title == "منتخبی از بهترین‌ رمان‌های فیدی‌پلاس",
+       page.boxes[1] and page.boxes[1].title)
+    ok("fromPage: flat items", #page.items > 40, #page.items)
+end
+
+do
+    local o = fixture("search.json")
+    local page = List.fromSearch(o.data.result)
+    ok("fromSearch: items", #page.items >= 2, #page.items)
+    local titles = {}
+    for _, it in ipairs(page.items) do titles[#titles + 1] = it.title end
+    local joined = table.concat(titles, "|")
+    ok("fromSearch: <b> stripped", joined:find("<") == nil, joined)
+    ok("fromSearch: author from subtitle",
+       page.items[1] and page.items[1].author == "غلامحسین ساعدی",
+       page.items[1] and page.items[1].author)
+end
+
+section("store — cache round trip")
+
+do
+    local o = fixture("book906.json")
+    local rec = o.data.result[1]
+    Store.ensureDirs()
+    Store.saveItem(906, rec)
+    local got = Store.getItem(906)
+    ok("item cache round trip", got and got.uuid == rec.uuid)
+end
+
+--------------------------------------------------------------- live checks
+
+if only_local then
+    skip("live checks", "run.sh --network")
+else
+    section("live — auth")
+
+    local token = os.getenv("FIDJWT")
+    if token then
+        -- either the token itself or a file holding it
+        if token:find("/") then token = trimnl(readfile(token) or "") end
+        Config.setSession(token, nil, nil)
+        print("  (token from FIDJWT)")
+    elseif Config.hasCredentials() then
+        print("  (credentials on file)")
+    elseif os.getenv("FID_PHONE") and os.getenv("FID_PASS") then
+        Config.setCredentials(os.getenv("FID_PHONE"), os.getenv("FID_PASS"))
+    else
+        print("  (no FIDJWT, no FID_PHONE/FID_PASS, nothing on file)")
+    end
+
+    if not Config.getToken() and not Config.hasCredentials() then
+        skip("live checks", "no token and no credentials")
+    else
+        local tok, aerr = Api.ensureAuth(40)
+        ok("ensureAuth", tok ~= nil, aerr)
+
+        if tok then
+            section("live — storefront")
+
+            local sres, serr = Api.search("هارث", nil, 40)
+            local spage = sres and List.fromSearch(sres)
+            ok("search", spage and #spage.items > 0,
+               (sres and #spage.items or serr))
+
+            local lib, lerr = Api.library(nil, 0, 20, 40)
+            local lpage = lib and List.fromLibrary(lib)
+            ok("library", lpage and #lpage.items >= 1, (lib and #lpage.items or lerr))
+
+            local fp, ferr = Api.fidiplusPage(60)
+            local fpage = fp and List.fromPage(fp)
+            ok("fidiplus page", fpage and #fpage.boxes >= 5, (fpage and #fpage.boxes or ferr))
+
+            local doors = Api.lvlZero()
+            ok("lvl-zero: 5 doors", type(doors) == "table" and #doors == 5,
+               doors and #doors)
+
+            local cats = Api.categories("ebooks")
+            ok("ebooks categories", type(cats) == "table" and #cats >= 20,
+               cats and #cats)
+
+            -- the story category: resolve its id, list its books
+            local info = Api.categoryInfo("ebooks", "story")
+            local cat_id
+            for _, inp in ipairs(((info or {}).action or {}).inputs or {}) do
+                if inp.key == "categoryId" then cat_id = inp.value end
+            end
+            ok("categoryInfo: categoryId", cat_id ~= nil, cat_id)
+
+            if cat_id then
+                local rows, berr, total = Api.listBook({
+                    categoryId = tostring(cat_id), order = "BESTSELLER", page = 1,
+                }, 60)
+                local list = rows and List.fromList(rows, total)
+                ok("listBook page 1", list and #list.items == 30, (list and #list.items or berr))
+                ok("listBook total", total ~= nil and total >= 30, total)
+            end
+
+            section("live — the whole chain")
+
+            local recv, rerr = Api.receive("1721ff2d-b4a8-43ca-82f2-397ad110c82e", nil, 120)
+            local r0 = recv and recv[1]
+            ok("receive", r0 and r0.download_password ~= nil,
+               (r0 and r0.state or rerr))
+
+            if r0 and r0.download_password then
+                os.execute("mkdir -p /tmp/fid_smoke_out")
+                local target = "/tmp/fid_smoke_out/azadaran.epub"
+                os.remove(target)
+                local item = {
+                    id = 906,
+                    uuid = "1721ff2d-b4a8-43ca-82f2-397ad110c82e",
+                    title = "عزاداران بَیَل",
+                    author = "غلامحسین ساعدی",
+                    cover = "https://cdn.fidibo.com/phoenixpub/content/"
+                         .. "1721ff2d-b4a8-43ca-82f2-397ad110c82e/"
+                         .. "add5b345-b228-48cf-872f-d8f37de377bd.jpg",
+                }
+                local res = Download._fetchAndDecrypt(item, target, {})
+                ok("fetchAndDecrypt", res and res.path ~= nil,
+                   res and (res.error or tostring(res.sections)))
+                if res and res.path then
+                    ok("sections decrypted", res.sections == 27, res.sections)
+                    local first = sh("unzip -p " .. q(target) .. " 'OEBPS/Text/Section.xhtml'")
+                    local expect = readfile(HERE .. "/vectors/section.expected")
+                    ok("first section == python's decryption", first == expect,
+                       ("%d vs %d bytes"):format(#first, expect and #expect or -1))
+                end
+            end
+        end
+    end
+end
+
+--------------------------------------------------------------- summary
+
+print(string.format("\n%d ok, %d fail, %d skipped", pass, fail, skipped))
+os.exit(fail == 0 and 0 or 1)

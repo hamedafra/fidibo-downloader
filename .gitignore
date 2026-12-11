@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# the plugin, packaged
+*.zip
+
+# reverse-engineering artifacts under the harness
+harnesses/android/fidibo/dart-sdk/
+harnesses/android/fidibo/export/
+harnesses/android/fidibo/so/
+harnesses/android/fidibo/tools/
+harnesses/android/fidibo/pull/
+
+# a screenshot of the device, taken when one was asked for
+harnesses/kindle/*.png
+
+# this session
+.claude/

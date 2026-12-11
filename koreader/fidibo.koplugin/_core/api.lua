@@ -1,0 +1,540 @@
+--[[--
+Every HTTP call the plugin makes, and every endpoint it knows.
+
+Transport is LuaSocket, the same one zlibrary.koplugin and KOReader's own
+update checker use.  One host, `api.fidibo.com`, carries everything — the app
+API and the storefront alike — so there is one base and one header set.
+
+**Every answer is an envelope.**
+
+    { message, error, data = { result, total, per_page }, … }
+
+`data.result` is the payload: a list, a single object, or — for the flex pages
+— a list of *components* (`HL_BOOKS_FULL`, `CONTENT_LIST`, …).  `Api.rows`
+peels the envelope and `Api.message` turns an error reply into the server's
+own Persian sentence, which is worth more than any status code.
+
+**The device uuid rides on every request** as `Device-Uuid`, and the login
+endpoint refuses one without it.  It also mints single-session tokens: a second
+login on a known uuid 401s the first session, so `Config.deviceUUID()` is
+generated per install and never reused.
+
+**Login is plaintext.**  `identity/api/v1/auth/login/password` takes
+`{username, password}` with the password as typed — no hashing anywhere in the
+app (verified in the Dart: `loginWithPassword` copies both strings straight
+into the body map).  The username is `<country>-<number>`: `98-9991337051`.
+Anything else is rejected with «داده نامعتبر» (no dashes) or «کد کشور وارد
+شده اشتباه است» (dashes in the wrong place); `Api.normalizePhone` builds the
+one shape from whatever the user types.
+
+`identity/login/prepare` is **not** called: it is the send-the-OTP-SMS step,
+and the password path does not need it — calling it just texts the user.
+
+@module fidibo.api
+]]
+
+local http = require("socket.http")
+local ltn12 = require("ltn12")
+local socket = require("socket")
+local socketutil = require("socketutil")
+local JSON = require("json")
+local logger = require("_core.log")
+local Config = require("_core.config")
+
+local M = {}
+
+--------------------------------------------------------------- constants
+
+M.BASE = "https://api.fidibo.com"
+M.WEB  = "https://fidibo.com"
+
+M.APP_HEADERS = {
+    ["User-Agent"] = "Dalvik/2.1.0 (Linux; U; Android 13; SM-G991B Build/TP1A.220624.014)",
+    ["x-app-name"] = "fidibo",
+    ["x-app-package-name"] = "com.fidibo.app",
+    ["x-app-version"] = "2.4.6",
+    ["x-app-build-number"] = "246",
+    ["x-debug-mode"] = "false",
+    ["x-device-name"] = "SM-G991B",
+    ["x-device-brand-name"] = "samsung",
+    ["x-device-brand-model"] = "SM-G991B",
+    ["x-device-os"] = "android",
+    ["x-device-os-version"] = "13",
+    ["x-device-target-platform"] = "android",
+}
+
+--- The order values `flex/list/book` accepts, seen in the app's own list
+--- actions.  The labels are the site's.
+M.ORDER = {
+    BESTSELLER     = "پرفروش‌ترین‌ها",
+    NEWEST         = "جدیدترین‌ها",
+    RECENT         = "تازه‌ها",
+    POPULAR        = "محبوب‌ترین‌ها",
+    WEEK_BESTSELLER = "پرفروش‌های هفته",
+    RECENT_PUBLISH = "انتشار اخیر",
+}
+
+--- «کتاب‌های من» tabs — `flex/user/library?filter=…`.
+M.LIB_TABS = {
+    { key = "",          title = "کتاب‌های الکترونیکی" },
+    { key = "unread",    title = "نخوانده‌ها" },
+    { key = "read",      title = "خوانده‌شده‌ها" },
+    { key = "favorite",  title = "علاقه‌مندی‌ها" },
+    { key = "fidiplus",  title = "فیدیبو پلاس" },
+}
+
+M.LIB_PAGE = 20
+
+--------------------------------------------------------------- helpers
+
+--- Percent-encode, keeping the unreserved set.
+function M.urlencode(s)
+    local out = {}
+    for i = 1, #s do
+        local c = s:sub(i, i)
+        local b = c:byte()
+        if (b >= 65 and b <= 90) or (b >= 97 and b <= 122) or (b >= 48 and b <= 57)
+                or b == 45 or b == 46 or b == 95 or b == 126 then
+            out[#out + 1] = c
+        else
+            out[#out + 1] = string.format("%%%02X", b)
+        end
+    end
+    return table.concat(out)
+end
+
+local function headers_for(token, extra)
+    local h = {}
+    for k, v in pairs(M.APP_HEADERS) do h[k] = v end
+    h["Device-Uuid"] = Config.deviceUUID()
+    h["Accept"] = "application/json"
+    if token then h["Authorization"] = "Bearer " .. token end
+    if extra then for k, v in pairs(extra) do h[k] = v end end
+    return h
+end
+
+--- Case-insensitive presence check; LuaSocket lowercases header names before
+--- it looks.
+local function has_header(h, name)
+    for k in pairs(h) do
+        if k:lower() == name then return true end
+    end
+    return false
+end
+
+--------------------------------------------------------------- transport
+
+--- One request.  Returns `{ status, body, headers, error }`; `error` is set when
+--- the transfer failed, `status` when the server answered.
+--@param options table url, method, body (string), query, token, headers, timeout, sink, redirect
+function M.request(options)
+    local url = options.url
+    if options.query then
+        local parts = {}
+        for _, kv in ipairs(options.query) do parts[#parts + 1] = kv[1] .. "=" .. kv[2] end
+        if #parts > 0 then url = url .. "?" .. table.concat(parts, "&") end
+    end
+
+    local body_table = {}
+    local sink = options.sink or ltn12.sink.table(body_table)
+
+    local timeout = options.timeout or 30
+    socketutil:set_timeout(timeout, timeout * 4)
+
+    local source
+    if options.body then source = ltn12.source.string(options.body) end
+
+    -- **Content-Length is not optional.**  Without it LuaSocket switches the
+    -- request to chunked transfer-encoding and Fidibo's gateway waits for a
+    -- terminator that never comes (the same trap Taaghche's gateway had).
+    if options.body and not has_header(options.headers or {}, "content-length") then
+        options.headers = options.headers or headers_for(options.token)
+        options.headers["Content-Length"] = tostring(#options.body)
+    end
+
+    logger.dbg("api:", options.method or "GET", url)
+    local start = socket.gettime()
+
+    local ok, body, code, hdrs, status_line = pcall(http.request, {
+        url = url,
+        method = options.method or "GET",
+        headers = options.headers or headers_for(options.token),
+        source = source,
+        sink = sink,
+        redirect = options.redirect or false,
+    })
+
+    socketutil:reset_timeout()
+    local elapsed = socket.gettime() - start
+
+    if not ok then
+        local msg = tostring(body)
+        logger.err("api: request failed after", elapsed, "s —", msg)
+        return { error = msg, elapsed = elapsed, url = url }
+    end
+    if not body or (type(code) == "number" and code == 0) then
+        local msg = (not body and tostring(code or "network error")) or "connection failed"
+        logger.err("api: request failed after", elapsed, "s —", msg)
+        return { error = msg, elapsed = elapsed, url = url }
+    end
+
+    local text
+    if not options.sink then
+        text = table.concat(body_table)
+    end
+    local result = {
+        status = code,
+        body = text,
+        headers = hdrs,
+        status_line = status_line,
+        elapsed = elapsed,
+        url = url,
+    }
+    logger.dbg("api:", code, text and #text or "?", "bytes in", string.format("%.2f", elapsed), "s")
+    if code ~= 200 then
+        logger.warn("api:", code, url, text and text:sub(1, 300))
+    end
+    return result
+end
+
+--- Peel the envelope: `data.result`, or nil + the server's own message.
+local function unwrap(o, path)
+    if type(o) ~= "table" then return nil, "bad JSON from " .. tostring(path) end
+    if type(o.data) == "table" and o.data.result ~= nil then
+        return o.data.result, nil, o
+    end
+    return nil, M.message(o), o
+end
+
+--- The error sentence an envelope carries.  Validation failures list fields:
+--- `{message, data.result[1] = {field, error}}`.
+function M.message(o)
+    if type(o) ~= "table" then return "پاسخ نامعتبر" end
+    local fields = type(o.data) == "table" and o.data.result
+    if type(fields) == "table" and fields[1] and fields[1].field then
+        local parts = {}
+        for _, f in ipairs(fields) do
+            parts[#parts + 1] = ("%s: %s"):format(tostring(f.field), tostring(f.error))
+        end
+        return table.concat(parts, " — ")
+    end
+    return o.message or o.error or o.errorMessage or "خطای ناشناخته"
+end
+
+--- POST a JSON body; returns `data.result` (or the decoded table when there is
+--- no envelope), plus the raw reply for status checks.
+function M.postJSON(base, path, body, token, timeout)
+    local text = JSON.encode(body)
+    local h = headers_for(token)
+    h["Content-Type"] = "application/json; charset=UTF-8"
+    local r = M.request({
+        url = base .. path,
+        method = "POST",
+        headers = h,
+        body = text,
+        timeout = timeout,
+    })
+    if r.error then return nil, r.error, r end
+    local ok, decoded = pcall(JSON.decode, r.body or "")
+    if not ok or type(decoded) ~= "table" then
+        if type(r.status) == "number" and (r.status < 200 or r.status >= 300) then
+            return nil, ("HTTP %d from %s"):format(r.status, path), r
+        end
+        return nil, "bad JSON from " .. path, r
+    end
+    if r.status == 401 then return nil, M.message(decoded), r end
+    if type(r.status) == "number" and r.status >= 400 then
+        return nil, M.message(decoded), r
+    end
+    local res, uerr = unwrap(decoded, path)
+    if res == nil then return nil, uerr, r end
+    return res, nil, r
+end
+
+--- GET, same envelope rules.
+function M.getJSON(base, path, query, token, timeout)
+    local r = M.request({
+        url = base .. path,
+        query = query,
+        headers = headers_for(token),
+        timeout = timeout,
+    })
+    if r.error then return nil, r.error, r end
+    local ok, decoded = pcall(JSON.decode, r.body or "null")
+    if not ok or decoded == nil then
+        if type(r.status) == "number" and (r.status < 200 or r.status >= 300) then
+            return nil, ("HTTP %d from %s"):format(r.status, path), r
+        end
+        return nil, "bad JSON from " .. path, r
+    end
+    if r.status == 401 then return nil, M.message(decoded), r end
+    if type(r.status) == "number" and r.status >= 400 then
+        return nil, M.message(decoded), r
+    end
+    local res, uerr = unwrap(decoded, path)
+    if res == nil then return nil, uerr, r end
+    return res, nil, r
+end
+
+--- True when the server rejected the token (HTTP 401).
+function M.isUnauthorized(r)
+    return type(r) == "table" and r.status == 401
+end
+
+--------------------------------------------------------------- auth
+
+local b64 = require("_core.crypto.base64")
+
+--- The JWT's `exp`, or nil.  Enough structure to answer "is it expired?"
+--- without verifying anything — the server is the authority.
+function M.tokenExpiry(token)
+    if type(token) ~= "string" then return nil end
+    local _, payload = token:match("^([^%.]+)%.([^%.]+)%.")
+    if not payload then return nil end
+    -- base64url, padding optional
+    local pad = #payload % 4
+    if pad == 2 then payload = payload .. "==" elseif pad == 3 then payload = payload .. "=" end
+    local ok, json_text = pcall(b64.decode, payload:gsub("-", "+"):gsub("_", "/"))
+    if not ok then return nil end
+    local claims = JSON.decode(json_text)
+    if type(claims) == "table" then return tonumber(claims.exp) end
+    return nil
+end
+
+--- Is there a token that is *probably* still good?  A day of margin, so a
+--- download that takes hours does not die on the last minute.
+function M.tokenFresh()
+    local token = Config.getToken()
+    if not token then return false end
+    local exp = M.tokenExpiry(token)
+    if not exp then return true end
+    return (os.time() + 86400) < exp
+end
+
+--- `09991337051`, `0999-133-7051`, `+989991337051`, `98-999-133-7051`, even
+--- Persian digits — all become `98-9991337051`, the one shape the API accepts.
+function M.normalizePhone(input)
+    local s = tostring(input or "")
+    -- Persian and Arabic-Indic digits to ASCII
+    local fa = { "۰","۱","۲","۳","۴","۵","۶","۷","۸","۹" }
+    local ar = { "٠","١","٢","٣","٤","٥","٦","٧","٨","٩" }
+    for i, ch in ipairs(fa) do s = s:gsub(ch, tostring(i - 1)) end
+    for i, ch in ipairs(ar) do s = s:gsub(ch, tostring(i - 1)) end
+
+    local digits = s:gsub("%D", "")
+    if #digits == 11 and digits:sub(1, 1) == "0" then
+        digits = digits:sub(2)
+    elseif #digits == 12 and digits:sub(1, 2) == "98" then
+        digits = digits:sub(3)
+    end
+    if #digits ~= 10 then return nil end
+    return "98-" .. digits
+end
+
+--- Sign in.  No `prepare` first — that is the OTP-SMS step and the password
+--- path skips it.  The `Device-Uuid` header rides on every request via
+--- `headers_for`.
+--@return table|nil { token, refresh_token, account_id, user_uuid }, string|nil error
+function M.login(phone, password, timeout)
+    local username = M.normalizePhone(phone)
+    if not username then
+        return nil, "شماره‌ی موبایل معتبر نیست: " .. tostring(phone)
+    end
+    local body = { username = username, password = password }
+    local o, err = M.postJSON(M.BASE, "/identity/api/v1/auth/login/password", body, nil, timeout or 30)
+    if not o then return nil, err end
+    local info = (type(o) == "table" and o[1]) or o
+    if type(info) ~= "table" or not info.access_token then
+        return nil, "پاسخ لاگین توکن نداشت"
+    end
+    return {
+        token = info.access_token,
+        refresh_token = info.refresh_token,
+        account_id = info.id,
+        user_uuid = info.uuid,
+    }, nil
+end
+
+--- Exchange the refresh token for a new pair.
+function M.refresh(timeout)
+    local refresh = Config.getRefreshToken()
+    if not refresh then return nil, "no refresh token" end
+    local o, err = M.postJSON(M.BASE, "/identity/auth/refresh-token",
+                              { refresh_token = refresh }, nil, timeout or 30)
+    if not o then return nil, err end
+    local info = (type(o) == "table" and o[1]) or o
+    if type(info) ~= "table" or not info.access_token then
+        return nil, "refresh refused"
+    end
+    return {
+        token = info.access_token,
+        refresh_token = info.refresh_token or refresh,
+    }, nil
+end
+
+--- «حساب کاربری» — also the cheapest way to find out whether a stored session
+--- is still good, and where the فیدیبو پلاس state lives.
+function M.profile(timeout)
+    return M.getJSON(M.BASE, "/flex/user/profile", nil, Config.getToken(), timeout or 30)
+end
+
+--- A token that is good **right now**: the stored one when it is not near its
+--- expiry, else a refresh, else a full re-login on the stored credentials.
+--- Call it in the parent — the screens do, before forking — because a refresh
+--- inside a child would only update the config file, not the parent's memory.
+--@return string|nil token, string|nil error
+function M.ensureAuth(timeout)
+    if M.tokenFresh() then return Config.getToken() end
+    logger.dbg("api: token stale — refreshing")
+    local info = M.refresh(timeout)
+    if info then
+        Config.setSession(info.token, info.refresh_token, Config.get("account_id"))
+        return info.token
+    end
+    if Config.hasCredentials() then
+        logger.dbg("api: refresh failed — re-logging in")
+        info = M.login(Config.get("contact"), Config.get("password"), timeout)
+        if info then
+            Config.setSession(info.token, info.refresh_token, info.account_id)
+            return info.token
+        end
+    end
+    return nil, "نشست منقضی شده"
+end
+
+--------------------------------------------------------------- search
+
+--- `GET flex/search/list/content?order=RELEVANT&query=…`.  The answer is a list
+--- of components; the books live in the `CONTENT_LIST` ones.
+function M.search(term, offset, timeout)
+    local query = {
+        { "order", "RELEVANT" },
+        { "query", M.urlencode(term) },
+    }
+    if offset then query[#query + 1] = { "offset", tostring(offset) } end
+    return M.getJSON(M.BASE, "/flex/search/list/content", query, Config.getToken(), timeout or 30)
+end
+
+--------------------------------------------------------------- categories
+
+--- The five level-zero doors (کتاب الکترونیکی، کتاب صوتی، …).
+function M.lvlZero(timeout)
+    return M.getJSON(M.BASE, "/flex/lvl-zero", nil, Config.getToken(), timeout or 30)
+end
+
+--- One level zero's category tree — `result[]`, each with its `children[]`.
+function M.categories(lvl_slug, timeout)
+    return M.getJSON(M.BASE, "/flex/lvl-zero/" .. lvl_slug .. "/categories",
+                     nil, Config.getToken(), timeout or 30)
+end
+
+--- A single category by slug under a level zero — carries the `categoryId`
+--- that `flex/list/book` wants, and its own children.
+function M.categoryInfo(lvl_slug, slug, timeout)
+    return M.getJSON(M.BASE, "/flex/" .. lvl_slug .. "/categories/" .. slug,
+                     nil, Config.getToken(), timeout or 30)
+end
+
+--- `POST flex/list/book` — the flat book list behind every category, order and
+--- proposed list.  `page` is 1-based; 30 books per page whatever is asked.
+--- The third return is the envelope's `total`, which the caller needs to know
+--- whether there is a next page.
+--@param inputs table categoryId / order / page / proposedListId
+function M.listBook(inputs, timeout)
+    local body = {}
+    for k, v in pairs(inputs) do body[k] = v end
+    local rows, err, r = M.postJSON(M.BASE, "/flex/list/book", body,
+                                    Config.getToken(), timeout or 40)
+    if not rows then return nil, err end
+    local total
+    if r and r.body then
+        local ok, dec = pcall(JSON.decode, r.body)
+        if ok and type(dec) == "table" and type(dec.data) == "table" then
+            total = tonumber(dec.data.total)
+        end
+    end
+    return rows, nil, total
+end
+
+--------------------------------------------------------------- فیدیبو پلاس
+
+--- The فیدیبو پلاس tab's own page: components with curated book lists.
+function M.fidiplusPage(timeout)
+    return M.getJSON(M.BASE, "/flex/page/MENU_FIDIPLUS_NEW", nil, Config.getToken(), timeout or 40)
+end
+
+--------------------------------------------------------------- book details
+
+--- `GET flex/book/item/<id>` — the whole book record in ~3 KB: title, authors,
+--- badges, rate, cover, price.  No description (Fidibo keeps that on the
+--- web page), so the cache is a nicety rather than a necessity.
+function M.bookItem(id, timeout)
+    return M.getJSON(M.BASE, "/flex/book/item/" .. tostring(id), nil, Config.getToken(), timeout or 30)
+end
+
+--------------------------------------------------------------- library
+
+--- `GET flex/user/library?offset=&limit=&sort=` (+ `filter=`).  Full rows —
+--- title, authors, cover, badges — no second call needed.
+function M.library(filter, offset, limit, timeout)
+    local query = {
+        { "offset", tostring(offset or 0) },
+        { "limit", tostring(limit or M.LIB_PAGE) },
+        { "sort", "newest" },
+    }
+    if filter and filter ~= "" then
+        query[#query + 1] = { "filter", filter }
+    end
+    return M.getJSON(M.BASE, "/flex/user/library", query, Config.getToken(), timeout or 40)
+end
+
+--------------------------------------------------------------- receive
+
+--- `GET userprofile/…/contents/<uuid>/receive` — the download.  Answers
+--- `{ state, content_type, download_password, download_link, … }`; the link
+--- 302s to the encrypted epub.  `Device-Uuid` is mandatory here too.
+--@param sample boolean is_sample=1
+function M.receive(uuid, sample, timeout)
+    local query = nil
+    if sample then query = { { "is_sample", "1" } } end
+    return M.getJSON(M.BASE,
+        "/userprofile/api/client/v1/users/contents/" .. uuid .. "/receive",
+        query, Config.getToken(), timeout or 60)
+end
+
+--------------------------------------------------------------- download
+
+--- Stream a URL into `path`, following redirects (the download_link 302s).
+--@return table { bytes, error }
+function M.downloadTo(url, path, timeout)
+    local f, err = io.open(path, "wb")
+    if not f then return { error = "cannot open " .. path .. ": " .. tostring(err) } end
+    local bytes = 0
+    local sink = function(chunk)
+        if chunk and chunk ~= "" then
+            bytes = bytes + #chunk
+            f:write(chunk)
+        end
+        return 1
+    end
+    local r = M.request({
+        url = url,
+        method = "GET",
+        headers = headers_for(Config.getToken()),
+        sink = sink,
+        redirect = true,
+        timeout = timeout or 300,
+    })
+    f:close()
+    if r.error then
+        os.remove(path)
+        return { error = r.error, bytes = bytes }
+    end
+    if type(r.status) ~= "number" or r.status < 200 or r.status >= 300 then
+        os.remove(path)
+        return { error = "HTTP " .. tostring(r.status), bytes = bytes, status = r.status }
+    end
+    return { bytes = bytes, status = r.status }
+end
+
+return M

@@ -1,0 +1,192 @@
+{
+ "data": {
+  "per_page": 15,
+  "result": [
+   {
+    "action": {
+     "type": "page",
+     "inputs": [
+      {
+       "key": "pageName",
+       "value": "BOOK_OVERVIEW"
+      },
+      {
+       "key": "bookId",
+       "value": "906"
+      }
+     ],
+     "url": "/flex/page",
+     "event": "immediate"
+    },
+    "authors": [
+     {
+      "action": {
+       "inputs": [],
+       "type": "person",
+       "url": "persons/303",
+       "web_url": "/contributors/303-غلامحسین-ساعدی"
+      },
+      "full_name": "غلامحسین ساعدی",
+      "id": 303,
+      "last_name": "ساعدی",
+      "name": "غلامحسین",
+      "slug": "303-غلامحسین-ساعدی",
+      "uuid": "4d58cb83-1d07-499b-8a12-3d53cce9d786"
+     }
+    ],
+    "badges": {
+     "campaign": 0,
+     "favorite": 0,
+     "in_user_plan": 0,
+     "inform_me": 0,
+     "is_gift": 0,
+     "on_the_table": 1,
+     "purchased": 0,
+     "read": 0,
+     "sample": 0,
+     "subscription": 1,
+     "tts": 0,
+     "user_subscription": 1
+    },
+    "breadcrumb": [
+     {
+      "action": {
+       "inputs": [
+        {
+         "key": "levelZeroId",
+         "value": 1
+        }
+       ],
+       "type": "ZERO_CATEGORY_PAGE",
+       "url": "/flex/lvl-zero/ebooks",
+       "web_url": "/ebooks"
+      },
+      "id": 1,
+      "name": "کتاب الکترونیکی",
+      "position": 0
+     },
+     {
+      "action": {
+       "inputs": [],
+       "type": "category_page",
+       "url": "/ebooks/categories/story",
+       "web_url": "/ebooks/story"
+      },
+      "id": 2,
+      "name": "داستان و رمان",
+      "position": 1,
+      "uuid": "bec6b962-0e29-480d-9dc0-e57e70143ad2"
+     },
+     {
+      "action": {
+       "inputs": [],
+       "type": "category_page",
+       "url": "/ebooks/categories/story-persian",
+       "web_url": "/ebooks/story-persian"
+      },
+      "id": 105,
+      "name": "داستان و رمان فارسی",
+      "position": 2,
+      "uuid": "f2a4249e-6b47-4972-ab0c-fd6c48528a28"
+     },
+     {
+      "action": {
+       "inputs": [],
+       "type": "category_page",
+       "url": "/ebooks/categories/story-persian-short-story",
+       "web_url": "/ebooks/story-persian-short-story"
+      },
+      "id": 445,
+      "name": "داستان کوتاه فارسی",
+      "position": 3,
+      "uuid": "2c612fa7-078e-48da-acce-52b844248cc7"
+     }
+    ],
+    "content_type": "ebook",
+    "content_type_uuid": "e2abda93-7b67-4fb0-a0f0-784c83c67cc4",
+    "cover": {
+     "background": {
+      "a": 0.1,
+      "b": 107,
+      "g": 100,
+      "r": 97
+     },
+     "image": "https://cdn.fidibo.com/phoenixpub/content/1721ff2d-b4a8-43ca-82f2-397ad110c82e/add5b345-b228-48cf-872f-d8f37de377bd.jpg"
+    },
+    "format": "epub",
+    "id": 906,
+    "impressions": [
+     {
+      "responses": 18,
+      "title": "تلخ ☕️"
+     },
+     {
+      "responses": 5,
+      "title": "خوش‌خوان 📚"
+     },
+     {
+      "responses": 4,
+      "title": "گیرا 🧲"
+     },
+     {
+      "responses": 3,
+      "title": "پربار 🌳"
+     },
+     {
+      "responses": 1,
+      "title": "آموزنده 🦉"
+     },
+     {
+      "responses": 1,
+      "title": "سخت‌خوان 💎"
+     }
+    ],
+    "lang": "FARSI",
+    "pages_count": "208",
+    "price": 185000,
+    "price_usd": 4,
+    "publish_date": "۱۳۹۲/۰۸/۱۱",
+    "publishers": [
+     {
+      "action": {
+       "inputs": [],
+       "type": "publisher",
+       "url": "/publishers/83",
+       "web_url": "/publishers/83-انتشارات-نگاه"
+      },
+      "description": "",
+      "id": 83,
+      "image": "publisher/c40456af-d2a4-41d9-b640-e5c9a0ec5f6e/image.jpg",
+      "name": "انتشارات نگاه",
+      "slug": "83-انتشارات-نگاه",
+      "uuid": "c40456af-d2a4-41d9-b640-e5c9a0ec5f6e"
+     }
+    ],
+    "rate": {
+     "action": {
+      "inputs": [
+       {
+        "key": "resource_id",
+        "value": "906"
+       }
+      ],
+      "type": "rate",
+      "url": "/ratereview/api/client/v1/responses"
+     },
+     "responses": 236,
+     "score": 4
+    },
+    "share_url": "https://fidibo.com/book/906-کتاب-عزاداران-بیل",
+    "slug": "906-کتاب-عزاداران-بیل",
+    "status": "published",
+    "title": "عزاداران بَیَل",
+    "uuid": "1721ff2d-b4a8-43ca-82f2-397ad110c82e"
+   }
+  ],
+  "total": 1
+ },
+ "error": "",
+ "message": "با موفقیت انجام شد",
+ "represented_at": "2026-12-11 13:18:42.284568",
+ "version": "v1"
+}

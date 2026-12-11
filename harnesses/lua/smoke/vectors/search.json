@@ -1,0 +1,202 @@
+{
+ "data": {
+  "per_page": 15,
+  "result": [
+   {
+    "component": "CONTENT_LIST",
+    "title": "کتاب متنی",
+    "items": [
+     {
+      "id": 906,
+      "uuid": "1721ff2d-b4a8-43ca-82f2-397ad110c82e",
+      "status": "published",
+      "title": "<b>عزاداران</b> بَیَل",
+      "subtitle": "غلامحسین ساعدی",
+      "footerText": "انتشارات نگاه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/83",
+       "web_url": "/publishers/83-انتشارات-نگاه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "906-کتاب-عزاداران-بیل"
+        }
+       ],
+       "url": "/flex/book/item/906",
+       "web_url": "/book/906-کتاب-عزاداران-بیل"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 236
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1721ff2d-b4a8-43ca-82f2-397ad110c82e/add5b345-b228-48cf-872f-d8f37de377bd.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 185000,
+      "usd_price": 4
+     },
+     {
+      "id": 83968,
+      "uuid": "d9a04389-a152-4bb7-9ce7-b4246a040c7f",
+      "status": "published",
+      "title": "<b>عزاداران</b> بیل",
+      "subtitle": "غلامحسین ساعدی",
+      "footerText": "آوانامه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/664",
+       "web_url": "/publishers/664-انتشارات-آوانامه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "83968-کتاب-صوتی-عزاداران-بیل"
+        }
+       ],
+       "url": "/flex/book/item/83968",
+       "web_url": "/book/83968-کتاب-صوتی-عزاداران-بیل"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 57
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/d9a04389-a152-4bb7-9ce7-b4246a040c7f/bc47499e-8261-4ba0-a516-5438498f0b60.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 0,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 182000,
+       "discounted_usd_price": 9.1
+      },
+      "price": 260000,
+      "usd_price": 13,
+      "narrator": "علی دنیوی ساروی"
+     },
+     {
+      "id": 104693,
+      "uuid": "34580fa6-f450-4659-9a88-b95b7884cea0",
+      "status": "published",
+      "title": "هیئت ویژه <b>عزاداران</b>",
+      "subtitle": "واحد پژوهش دفتر فرهنگی فخرالائمه ع",
+      "footerText": "به نشر (آستان قدس رضوی)",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1407",
+       "web_url": "/publishers/1407-به-نشر-آستان-قدس-رضوی"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "104693-هییت-ویژه-عزاداران"
+        }
+       ],
+       "url": "/flex/book/item/104693",
+       "web_url": "/book/104693-هییت-ویژه-عزاداران"
+      },
+      "rate": {
+       "score": 3,
+       "responses": 4
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/34580fa6-f450-4659-9a88-b95b7884cea0/6ceba4a0-63a6-43b5-b5f5-7113c9db59c2.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 0,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      }
+     }
+    ],
+    "action": {
+     "type": "search_list",
+     "inputs": [
+      {
+       "key": "query",
+       "value": "عزاداران"
+      }
+     ],
+     "url": "/search/list/content",
+     "web_url": "/search/list/content?query=%D8%B9%D8%B2%D8%A7%D8%AF%D8%A7%D8%B1%D8%A7%D9%86"
+    },
+    "extra_data": {
+     "query_id": "AB4DBF9BF1F7CCB1"
+    },
+    "order": 1
+   }
+  ],
+  "total": 3
+ },
+ "error": "",
+ "message": "با موفقیت انجام شد",
+ "represented_at": "2026-12-11 13:18:49.091986",
+ "version": "v1"
+}

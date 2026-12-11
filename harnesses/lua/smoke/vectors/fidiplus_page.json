@@ -1,0 +1,7033 @@
+{
+ "data": {
+  "per_page": 25,
+  "result": [
+   {
+    "component": "SINGLE_BANNER_SIMPLE",
+    "items": [
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/5e5f0fc5-0ba6-4737-bf8f-2a40c93d2b39.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/6217ea1b-857e-44ef-9add-897af983f8ee.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "4.8",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     }
+    ],
+    "order": 1
+   },
+   {
+    "component": "HL_SUBSCRIPTIONS_FULL",
+    "title": "خرید اشتراک",
+    "items": [
+     {
+      "uuid": "d20d3a43-f844-4485-a932-94f2903f02bb",
+      "title": "اشتراک 7 روزه",
+      "action": {
+       "type": "BASKET_ADD",
+       "inputs": [
+        {
+         "key": "count",
+         "value": 1
+        },
+        {
+         "key": "currency",
+         "value": "rial"
+        },
+        {
+         "key": "is_gift",
+         "value": 0
+        },
+        {
+         "key": "product_id",
+         "value": "d20d3a43-f844-4485-a932-94f2903f02bb"
+        },
+        {
+         "key": "service_name",
+         "value": "subscription"
+        }
+       ],
+       "method": "post",
+       "url": "/payment/api/v1/client/basket/add/item"
+      },
+      "campaign": {
+       "discount_amount": 40,
+       "discounted_price": 96000,
+       "discounted_usd_price": 0
+      },
+      "price": 160000
+     },
+     {
+      "uuid": "57f7406b-fa1d-41fe-8b32-e74053d44e82",
+      "title": "اشتراک 1 ماهه",
+      "action": {
+       "type": "BASKET_ADD",
+       "inputs": [
+        {
+         "key": "count",
+         "value": 1
+        },
+        {
+         "key": "currency",
+         "value": "rial"
+        },
+        {
+         "key": "is_gift",
+         "value": 0
+        },
+        {
+         "key": "product_id",
+         "value": "57f7406b-fa1d-41fe-8b32-e74053d44e82"
+        },
+        {
+         "key": "service_name",
+         "value": "subscription"
+        }
+       ],
+       "method": "post",
+       "url": "/payment/api/v1/client/basket/add/item"
+      },
+      "campaign": {
+       "discount_amount": 40,
+       "discounted_price": 178800,
+       "discounted_usd_price": 0
+      },
+      "price": 298000
+     },
+     {
+      "uuid": "922bae64-9a85-4e5b-82ac-9d113d3a0377",
+      "title": "اشتراک 3 ماهه",
+      "action": {
+       "type": "BASKET_ADD",
+       "inputs": [
+        {
+         "key": "count",
+         "value": 1
+        },
+        {
+         "key": "currency",
+         "value": "rial"
+        },
+        {
+         "key": "is_gift",
+         "value": 0
+        },
+        {
+         "key": "product_id",
+         "value": "922bae64-9a85-4e5b-82ac-9d113d3a0377"
+        },
+        {
+         "key": "service_name",
+         "value": "subscription"
+        }
+       ],
+       "method": "post",
+       "url": "/payment/api/v1/client/basket/add/item"
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 382500,
+       "discounted_usd_price": 0
+      },
+      "price": 765000
+     },
+     {
+      "uuid": "5ef7441c-ea1c-4fd9-9d07-a33354956bd6",
+      "title": "اشتراک 6 ماهه",
+      "action": {
+       "type": "BASKET_ADD",
+       "inputs": [
+        {
+         "key": "count",
+         "value": 1
+        },
+        {
+         "key": "currency",
+         "value": "rial"
+        },
+        {
+         "key": "is_gift",
+         "value": 0
+        },
+        {
+         "key": "product_id",
+         "value": "5ef7441c-ea1c-4fd9-9d07-a33354956bd6"
+        },
+        {
+         "key": "service_name",
+         "value": "subscription"
+        }
+       ],
+       "method": "post",
+       "url": "/payment/api/v1/client/basket/add/item"
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 599500,
+       "discounted_usd_price": 0
+      },
+      "price": 1199000
+     },
+     {
+      "uuid": "c018d3e4-2ed2-4ebb-8e5f-41c9bbc69b88",
+      "title": "اشتراک 1 ساله",
+      "text": "محبوب ترین",
+      "action": {
+       "type": "BASKET_ADD",
+       "inputs": [
+        {
+         "key": "count",
+         "value": 1
+        },
+        {
+         "key": "currency",
+         "value": "rial"
+        },
+        {
+         "key": "is_gift",
+         "value": 0
+        },
+        {
+         "key": "product_id",
+         "value": "c018d3e4-2ed2-4ebb-8e5f-41c9bbc69b88"
+        },
+        {
+         "key": "service_name",
+         "value": "subscription"
+        }
+       ],
+       "method": "post",
+       "url": "/payment/api/v1/client/basket/add/item"
+      },
+      "campaign": {
+       "discount_amount": 60,
+       "discounted_price": 700000,
+       "discounted_usd_price": 0
+      },
+      "price": 1750000
+     }
+    ],
+    "order": 2
+   },
+   {
+    "component": "MULTIPLE_BANNER_SIMPLE",
+    "title": "مزایای فیدی‌پلاس",
+    "items": [
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/4845e585-0643-4335-8d65-109a6845f90a.png",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/7decf657-dfa5-4382-aa59-f0850a07d928.png",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/c12f99e3-92f9-49f0-8a7b-6a918d91b288.png",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/0857da99-65e3-40c9-9ccb-eb6dcc49bd46.png",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/dea5cbba-5ca1-4552-83dd-c55abe2a24fd.png",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/03b98d89-e01f-4fc7-8549-ac120bb937e8.png",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/f3e5ba3c-ebbf-4841-8fba-63b0ca503e1c.png",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/c2b60aae-e614-46b3-a22d-a5b0cd5d0fec.png",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     }
+    ],
+    "order": 3
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "منتخبی از بهترین‌ رمان‌های فیدی‌پلاس",
+    "items": [
+     {
+      "id": 141272,
+      "uuid": "a8da98ef-d4a2-41d1-8c8c-de69bbfde879",
+      "status": "published",
+      "title": "مرگ ایوان ایلیچ",
+      "subtitle": "لیو تالستوی",
+      "footerText": "نشر چشمه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/106",
+       "web_url": "/publishers/106-نشر-چشمه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "141272-مرگ-ایوان-ایلیچ"
+        }
+       ],
+       "url": "/flex/book/item/141272",
+       "web_url": "/book/141272-مرگ-ایوان-ایلیچ"
+      },
+      "rate": {
+       "score": 4.3,
+       "responses": 455
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/a8da98ef-d4a2-41d1-8c8c-de69bbfde879/0fd880b8-35a7-4a63-b9ff-8adb141c1fb5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 170000,
+      "usd_price": 4
+     },
+     {
+      "id": 133127,
+      "uuid": "46c2104f-5247-470c-bf31-8b55d82802ac",
+      "status": "published",
+      "title": "زندگی در پیش رو",
+      "subtitle": "رومن گاری",
+      "footerText": "نشر ثالث",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/74",
+       "web_url": "/publishers/74-نشر-ثالث"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "133127-زندگی-پیش-رو"
+        }
+       ],
+       "url": "/flex/book/item/133127",
+       "web_url": "/book/133127-زندگی-پیش-رو"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 117
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/46c2104f-5247-470c-bf31-8b55d82802ac/a6fb890c-15db-45b7-8461-12163a20f9c7.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 150150,
+      "usd_price": 4
+     },
+     {
+      "id": 7006,
+      "uuid": "c1fcb0f6-0d53-4a0e-8767-f65bd837e917",
+      "status": "published",
+      "title": "شرق بهشت",
+      "subtitle": "جان اشتاین بک",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "7006-کتاب-شرق-بهشت"
+        }
+       ],
+       "url": "/flex/book/item/7006",
+       "web_url": "/book/7006-کتاب-شرق-بهشت"
+      },
+      "rate": {
+       "score": 3.5,
+       "responses": 8762
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c1fcb0f6-0d53-4a0e-8767-f65bd837e917/794f81e3-1ca0-4ba8-b7dd-3dc02d8b9b25.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 300000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 137548,
+      "uuid": "22b916cb-af08-42ae-95e0-8120e3070d09",
+      "status": "published",
+      "title": "نازنین",
+      "subtitle": "فئودور داستایفسکی",
+      "footerText": "نشر چشمه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/106",
+       "web_url": "/publishers/106-نشر-چشمه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "137548-نازنین"
+        }
+       ],
+       "url": "/flex/book/item/137548",
+       "web_url": "/book/137548-نازنین"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 495
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/22b916cb-af08-42ae-95e0-8120e3070d09/b9fa8cd5-0470-4dc4-be38-5b2551e953bb.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 210000,
+      "usd_price": 5
+     },
+     {
+      "id": 99046,
+      "uuid": "0fc87a5d-e025-4b49-b217-0775c234f47a",
+      "status": "published",
+      "title": "اتاق قرمز",
+      "subtitle": "دو گاوا رانپو",
+      "footerText": "انتشارات چترنگ",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/578",
+       "web_url": "/publishers/578-انتشارات-چترنگ"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "99046-اتاق-قرمز"
+        }
+       ],
+       "url": "/flex/book/item/99046",
+       "web_url": "/book/99046-اتاق-قرمز"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 259
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/0fc87a5d-e025-4b49-b217-0775c234f47a/1ba2b49e-2340-4e7b-81a3-80e293ef1452.webp",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 175000,
+      "usd_price": 4
+     },
+     {
+      "id": 6677,
+      "uuid": "79fe571b-470f-42fc-ad57-2d19c273fcd3",
+      "status": "published",
+      "title": "برادران کارامازوف جلد 1",
+      "subtitle": "فئودور داستایفسکی",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "6677-کتاب-برادران-ارامازوف"
+        }
+       ],
+       "url": "/flex/book/item/6677",
+       "web_url": "/book/6677-کتاب-برادران-ارامازوف"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 348
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/79fe571b-470f-42fc-ad57-2d19c273fcd3/882ef1bb-064e-49ab-a74f-69b00db455fa.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 250000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 117378,
+      "uuid": "682dd7a0-5399-4c99-bde1-8ea9076078c7",
+      "status": "published",
+      "title": "خاطرات یک آدم کش",
+      "subtitle": "کیم یونگ ها",
+      "footerText": "نشر چشمه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/106",
+       "web_url": "/publishers/106-نشر-چشمه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "117378-خاطرات-یک-آدم-کش"
+        }
+       ],
+       "url": "/flex/book/item/117378",
+       "web_url": "/book/117378-خاطرات-یک-آدم-کش"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 308
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/682dd7a0-5399-4c99-bde1-8ea9076078c7/0cd0c92f-7834-4bca-a9c6-18177c0403c9.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 225000,
+      "usd_price": 5
+     },
+     {
+      "id": 68358,
+      "uuid": "aa393b7b-c17e-4aea-8a44-eb09e0c4ce1f",
+      "status": "published",
+      "title": "مرشد و مارگاریتا",
+      "subtitle": "میخائیل بولگاکف",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "68358-کتاب-مرشد-مارگاریتا"
+        }
+       ],
+       "url": "/flex/book/item/68358",
+       "web_url": "/book/68358-کتاب-مرشد-مارگاریتا"
+      },
+      "rate": {
+       "score": 3.5,
+       "responses": 29199
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/aa393b7b-c17e-4aea-8a44-eb09e0c4ce1f/edcc28ad-11fc-4155-912e-fbce6b3aea46.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 175000,
+       "discounted_usd_price": 3.85
+      },
+      "price": 250000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 88061,
+      "uuid": "7a8f9f6f-43fd-4cc2-85fc-7ff81b7fd47e",
+      "status": "published",
+      "title": "خانه ای که در آن مرده بودم",
+      "subtitle": "کیگو هیگاشینو",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "88061-کتاب-خانه-ای-آن-مرده-بودم"
+        }
+       ],
+       "url": "/flex/book/item/88061",
+       "web_url": "/book/88061-کتاب-خانه-ای-آن-مرده-بودم"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 836
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/7a8f9f6f-43fd-4cc2-85fc-7ff81b7fd47e/1a48d014-758e-41a0-b793-060c3b8c3b7e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 37500,
+       "discounted_usd_price": 2
+      },
+      "price": 75000,
+      "usd_price": 4
+     },
+     {
+      "id": 123774,
+      "uuid": "f2b77fd0-5cf4-4996-8423-619729f31c16",
+      "status": "published",
+      "title": "یادداشت های زیرزمینی",
+      "subtitle": "فئودور داستایفسکی",
+      "footerText": "نشر چشمه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/106",
+       "web_url": "/publishers/106-نشر-چشمه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "123774-یادداشت-زیرزمینی"
+        }
+       ],
+       "url": "/flex/book/item/123774",
+       "web_url": "/book/123774-یادداشت-زیرزمینی"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 102
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/f2b77fd0-5cf4-4996-8423-619729f31c16/f44d695c-56e4-4677-a3b5-24f65a96f9ec.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 270000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 68246,
+      "uuid": "929b7945-0d84-45b6-a65a-356035e7d03a",
+      "status": "published",
+      "title": "بیگانه",
+      "subtitle": "آلبر کامو",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "68246-کتاب-بیگانه"
+        }
+       ],
+       "url": "/flex/book/item/68246",
+       "web_url": "/book/68246-کتاب-بیگانه"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 3547
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/929b7945-0d84-45b6-a65a-356035e7d03a/d778a40c-b361-48dc-b5c0-1f4675331430.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 145000,
+      "usd_price": 3
+     },
+     {
+      "id": 3562,
+      "uuid": "2e9ca675-648b-4f67-9d3c-c5b652e922d9",
+      "status": "published",
+      "title": "دن کیشوت جلد 2",
+      "subtitle": "سروانتس",
+      "footerText": "نشر ثالث",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/74",
+       "web_url": "/publishers/74-نشر-ثالث"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "3562-کتاب-دن-کیشوت"
+        }
+       ],
+       "url": "/flex/book/item/3562",
+       "web_url": "/book/3562-کتاب-دن-کیشوت"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 182
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/2e9ca675-648b-4f67-9d3c-c5b652e922d9/218ab8c3-590f-4754-919a-2d8f247b40d7.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 162500,
+      "usd_price": 12.5
+     },
+     {
+      "id": 6678,
+      "uuid": "dbed2251-0f89-49ba-bed4-edf20ed83ff8",
+      "status": "published",
+      "title": "برادران کارامازوف جلد 2",
+      "subtitle": "فئودور داستایفسکی",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "6678-کتاب-برادران-کارامازوف"
+        }
+       ],
+       "url": "/flex/book/item/6678",
+       "web_url": "/book/6678-کتاب-برادران-کارامازوف"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 196
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/dbed2251-0f89-49ba-bed4-edf20ed83ff8/fbede084-b915-44df-b3d9-2280cd531409.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 250000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 3170,
+      "uuid": "93d86965-4b17-4b2e-b798-acf9171a1ba2",
+      "status": "published",
+      "title": "گیرنده شناخته نشد",
+      "subtitle": "کاترین کرسمن تیلور",
+      "footerText": "نشر ماهی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/102",
+       "web_url": "/publishers/102-نشر-ماهی"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "3170-کتاب-گیرنده-شناخته-نشد"
+        }
+       ],
+       "url": "/flex/book/item/3170",
+       "web_url": "/book/3170-کتاب-گیرنده-شناخته-نشد"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 177
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/93d86965-4b17-4b2e-b798-acf9171a1ba2/98df0897-3365-407f-bcd7-5160d8625812.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 80000,
+      "usd_price": 3
+     },
+     {
+      "id": 6679,
+      "uuid": "f962faeb-d29a-41e7-a710-ef1b242c45de",
+      "status": "published",
+      "title": "رستاخیز",
+      "subtitle": "لئو تولستوی",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "6679-کتاب-رستاخیز"
+        }
+       ],
+       "url": "/flex/book/item/6679",
+       "web_url": "/book/6679-کتاب-رستاخیز"
+      },
+      "rate": {
+       "score": 4.3,
+       "responses": 363
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/f962faeb-d29a-41e7-a710-ef1b242c45de/7df84158-25f8-4e96-bdfd-f0953c0c3f51.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 250000,
+      "usd_price": 5.5
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "proposedListId",
+       "value": 17138
+      },
+      {
+       "key": "order",
+       "value": "WEEK_BESTSELLER"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?lists=%5B17138%5D&sort=WEEK_BESTSELLER"
+    },
+    "action_title": "همه",
+    "order": 4
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "تازه‌های صوتی فیدی‌پلاس",
+    "items": [
+     {
+      "id": 200013,
+      "uuid": "32d0ef13-0bfe-4ab6-b289-e5beb0fa8aa0",
+      "status": "published",
+      "title": "کتابماه دیسیپلین جلد 1",
+      "subtitle": "گروه گویندگان",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200013-کتابماه-دیسیپلین-جلد-1"
+        }
+       ],
+       "url": "/flex/book/item/200013",
+       "web_url": "/book/200013-کتابماه-دیسیپلین-جلد-1"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 2
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/32d0ef13-0bfe-4ab6-b289-e5beb0fa8aa0/ff076048-f848-45d1-8774-e77e183b01f2.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 395000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 199395,
+      "uuid": "c37d96b6-ed47-466e-a71c-f8be667e393f",
+      "status": "published",
+      "title": "هنر برقراری ارتباط",
+      "subtitle": "تیک‌ نات‌هان",
+      "footerText": "آوارسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/565",
+       "web_url": "/publishers/565-انتشارات-آوارسا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "199395-هنر-برقراری-ارتباط"
+        }
+       ],
+       "url": "/flex/book/item/199395",
+       "web_url": "/book/199395-هنر-برقراری-ارتباط"
+      },
+      "rate": {
+       "score": 1,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c37d96b6-ed47-466e-a71c-f8be667e393f/26b8771c-ad0e-4a90-a37b-8adf13d1338f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 89000,
+      "usd_price": 2,
+      "narrator": "ماریا شیخی"
+     },
+     {
+      "id": 199098,
+      "uuid": "4233b141-f072-4835-9f58-0e5de53b2409",
+      "status": "published",
+      "title": "شفقت با خود",
+      "subtitle": "استیون هیکمن",
+      "footerText": "انتشارات آوند دانش",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/320",
+       "web_url": "/publishers/320-انتشارات-آوند-دانش"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "199098-شفقت-با-خود"
+        }
+       ],
+       "url": "/flex/book/item/199098",
+       "web_url": "/book/199098-شفقت-با-خود"
+      },
+      "rate": {
+       "score": 3,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/4233b141-f072-4835-9f58-0e5de53b2409/eea4769a-f4c2-4474-9600-d96ce2841939.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 215000,
+      "usd_price": 10,
+      "narrator": "آمنه کلاته"
+     },
+     {
+      "id": 198878,
+      "uuid": "597870b1-f394-48fb-94af-9617326ff633",
+      "status": "published",
+      "title": "کتابماه هنر رازداری جلد 1",
+      "subtitle": "علی شمیسا",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "198878-کتابماه-هنر-رازداری-جلد-1"
+        }
+       ],
+       "url": "/flex/book/item/198878",
+       "web_url": "/book/198878-کتابماه-هنر-رازداری-جلد-1"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/597870b1-f394-48fb-94af-9617326ff633/2a955204-9427-4291-994b-22fb242b7daf.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 389000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 198345,
+      "uuid": "c2ab3a79-71ef-4f30-a74a-1457db84f9b7",
+      "status": "published",
+      "title": "بالندگی کودک درون جلد 3",
+      "subtitle": "علی شمیسا",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "198345-بالندگی-کودک-درون-جلد-3"
+        }
+       ],
+       "url": "/flex/book/item/198345",
+       "web_url": "/book/198345-بالندگی-کودک-درون-جلد-3"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c2ab3a79-71ef-4f30-a74a-1457db84f9b7/28f0c423-ae51-4e73-ab13-c5d3d0051e2c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 395000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 198114,
+      "uuid": "6330caf9-c72d-423f-9497-f404f60292d5",
+      "status": "published",
+      "title": "اول عاشق خودت باش",
+      "subtitle": "مارک رکلاو",
+      "footerText": "آوارسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/565",
+       "web_url": "/publishers/565-انتشارات-آوارسا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "198114-اول-عاشق-خودت-باش"
+        }
+       ],
+       "url": "/flex/book/item/198114",
+       "web_url": "/book/198114-اول-عاشق-خودت-باش"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/6330caf9-c72d-423f-9497-f404f60292d5/646cd6f6-c4de-473e-9681-1a5a3e3d17d0.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 70000,
+      "usd_price": 2,
+      "narrator": "مبینا چیت سازان"
+     },
+     {
+      "id": 198092,
+      "uuid": "1da7da74-91b2-4193-84a0-d1d533b350d9",
+      "status": "published",
+      "title": "کتابماه عزت نفس چند بعدی جلد 1",
+      "subtitle": "گروه نویسندگان",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "198092-کتابماه-عزت-نفس-چند-بعدی-جلد-1"
+        }
+       ],
+       "url": "/flex/book/item/198092",
+       "web_url": "/book/198092-کتابماه-عزت-نفس-چند-بعدی-جلد-1"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1da7da74-91b2-4193-84a0-d1d533b350d9/858807b7-cf06-4dc5-9ed7-eed0e12174f8.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 389000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 197894,
+      "uuid": "cd9f9807-e5ac-448b-8647-1110e6921475",
+      "status": "published",
+      "title": "اضطراب و افسردگی",
+      "subtitle": "چارلز اچ. الیوت",
+      "footerText": "انتشارات آوند دانش",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/320",
+       "web_url": "/publishers/320-انتشارات-آوند-دانش"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "197894-اضطراب-و-افسردگی"
+        }
+       ],
+       "url": "/flex/book/item/197894",
+       "web_url": "/book/197894-اضطراب-و-افسردگی"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/cd9f9807-e5ac-448b-8647-1110e6921475/dcbaacb7-d564-4896-b1a1-46093dc250c7.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 375000,
+      "usd_price": 15,
+      "narrator": "نازیلا اباذری"
+     },
+     {
+      "id": 197698,
+      "uuid": "5d3ed394-ae01-4751-9210-2f98c9f8fb15",
+      "status": "published",
+      "title": "هوشمندانه بخوابید",
+      "subtitle": "شان استیون سون",
+      "footerText": "آوارسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/565",
+       "web_url": "/publishers/565-انتشارات-آوارسا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "197698-هوشمندانه-بخوابید"
+        }
+       ],
+       "url": "/flex/book/item/197698",
+       "web_url": "/book/197698-هوشمندانه-بخوابید"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/5d3ed394-ae01-4751-9210-2f98c9f8fb15/edfb7843-4ead-4da0-994f-0d3450612a4b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 90000,
+      "usd_price": 2,
+      "narrator": "تارا تیمورزاده"
+     },
+     {
+      "id": 197537,
+      "uuid": "d3dc26f5-4caf-43f2-ae1d-74f35981dd45",
+      "status": "published",
+      "title": "کتابماه هنر غرقگی جلد 1",
+      "subtitle": "گروه نویسندگان",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "197537-کتابماه-هنر-غرقگی-جلد-1"
+        }
+       ],
+       "url": "/flex/book/item/197537",
+       "web_url": "/book/197537-کتابماه-هنر-غرقگی-جلد-1"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/d3dc26f5-4caf-43f2-ae1d-74f35981dd45/7f5f2804-1ea4-42e1-be0d-c5e84a94e0cf.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 379000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 197177,
+      "uuid": "01c0f269-83c7-4f98-b68e-9b4279b22c97",
+      "status": "published",
+      "title": "کتابـمجله روانشناسی جامعه جلد 3",
+      "subtitle": "گروه نویسندگان",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "197177-کتابمجله-روانشناسی-جامعه-جلد-3"
+        }
+       ],
+       "url": "/flex/book/item/197177",
+       "web_url": "/book/197177-کتابمجله-روانشناسی-جامعه-جلد-3"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/01c0f269-83c7-4f98-b68e-9b4279b22c97/231512dd-810b-4d28-927c-1a574b737099.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 395000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     },
+     {
+      "id": 196702,
+      "uuid": "c5a59db9-d13a-4ec3-abfc-388e5fded874",
+      "status": "published",
+      "title": "کتابماه آئین دوست‌یابی جلد 1",
+      "subtitle": "گروه نویسندگان",
+      "footerText": "روانشناسی جامعه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1776",
+       "web_url": "/publishers/1776-روانشناسی-جامعه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "196702-کتابماه-آیین-دوست-یابی-جلد-1"
+        }
+       ],
+       "url": "/flex/book/item/196702",
+       "web_url": "/book/196702-کتابماه-آیین-دوست-یابی-جلد-1"
+      },
+      "rate": {
+       "score": 5,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c5a59db9-d13a-4ec3-abfc-388e5fded874/f3af8c9d-43f2-470a-88df-a6950de6d663.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 340000,
+      "usd_price": 5,
+      "narrator": "علی شمیسا"
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "subscription",
+       "value": true
+      },
+      {
+       "key": "format",
+       "value": "mp3"
+      },
+      {
+       "key": "pageTitle",
+       "value": "تازه‌های صوتی فیدی‌پلاس"
+      },
+      {
+       "key": "order",
+       "value": "RECENT"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?format=%5Bmp3%5D&sort=RECENT&subscription=1&title=%D8%AA%D8%A7%D8%B2%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C+%D8%B5%D9%88%D8%AA%DB%8C+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+    },
+    "action_title": "همه",
+    "order": 5
+   },
+   {
+    "component": "MULTIPLE_BANNER_SIMPLE",
+    "title": "ماراتن کتاب",
+    "items": [
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/b07e5538-d8ce-499b-bb96-ea25697f1c8d.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/9f7d9f78-cf98-4deb-9cf2-aaa5a0234661.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "flex_blank_page",
+       "inputs": [
+        {
+         "key": "pageName",
+         "value": "Trauma-Marathon-Fidiplus"
+        },
+        {
+         "key": "pageTitle",
+         "value": "ماراتن تروما فیدی‌پلاس"
+        }
+       ],
+       "url": "/flex/page/Trauma-Marathon-Fidiplus",
+       "web_url": "/page/Trauma-Marathon-Fidiplus?pageTitle=ماراتن تروما فیدی‌پلاس"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/89ff8b11-c1a3-4055-96ee-29d508376d3f.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/4719f6bb-58e5-456a-8f22-0bbcc1a1fb59.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "flex_blank_page",
+       "inputs": [
+        {
+         "key": "pageName",
+         "value": "Anxiety-Marathon-Fidiplus"
+        },
+        {
+         "key": "pageTitle",
+         "value": "ماراتن اضطراب فیدی‌پلاس"
+        }
+       ],
+       "url": "/flex/page/Anxiety-Marathon-Fidiplus",
+       "web_url": "/page/Anxiety-Marathon-Fidiplus?pageTitle=ماراتن اضطراب فیدی‌پلاس"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/288ff9df-0ed7-47d8-8fb3-ac1462df37ef.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/bbe61579-6d87-40c1-b02a-0082b07293d3.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "flex_blank_page",
+       "inputs": [
+        {
+         "key": "pageName",
+         "value": "fp-marathon-story"
+        },
+        {
+         "key": "pageTitle",
+         "value": "ماراتن داستان فیدی‌پلاس"
+        }
+       ],
+       "url": "/flex/page/fp-marathon-story",
+       "web_url": "/page/fp-marathon-story?pageTitle=ماراتن داستان فیدی‌پلاس"
+      }
+     }
+    ],
+    "order": 6
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "تازه‌های متنی فیدی‌پلاس",
+    "items": [
+     {
+      "id": 200847,
+      "uuid": "4a0729df-7b36-4dba-91c5-44311849bf22",
+      "status": "published",
+      "title": "مهتاب",
+      "subtitle": "هرولد پینتر",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200847-مهتاب"
+        }
+       ],
+       "url": "/flex/book/item/200847",
+       "web_url": "/book/200847-مهتاب"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/4a0729df-7b36-4dba-91c5-44311849bf22/2f31b854-d7a8-40b1-9e16-ced5b4c3b28f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 60000,
+      "usd_price": 6
+     },
+     {
+      "id": 200846,
+      "uuid": "4b0f2e1f-0f90-4621-a756-55a8c11687f2",
+      "status": "published",
+      "title": "مامان",
+      "subtitle": "مورگان لوید مالکوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200846-مامان"
+        }
+       ],
+       "url": "/flex/book/item/200846",
+       "web_url": "/book/200846-مامان"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/4b0f2e1f-0f90-4621-a756-55a8c11687f2/5590f0cb-959d-4d84-b6c4-486490ff9558.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 60000,
+      "usd_price": 6
+     },
+     {
+      "id": 201338,
+      "uuid": "e276b464-a7bd-4e88-b613-0c348fa47084",
+      "status": "published",
+      "title": "معجزه‌گر",
+      "subtitle": "ویلیام گیبسون",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "201338-معجزه-گر"
+        }
+       ],
+       "url": "/flex/book/item/201338",
+       "web_url": "/book/201338-معجزه-گر"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e276b464-a7bd-4e88-b613-0c348fa47084/250204e3-814d-4b10-b9f4-a5026214091b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 100000,
+      "usd_price": 10
+     },
+     {
+      "id": 199127,
+      "uuid": "44c4980a-cbe6-46e5-a4d7-aaccb615c13d",
+      "status": "published",
+      "title": "تسلی",
+      "subtitle": "آن‌ ـ ‌دوفین ژولیان",
+      "footerText": "هوما",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/2037",
+       "web_url": "/publishers/2037-هوما"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "199127-تسلی"
+        }
+       ],
+       "url": "/flex/book/item/199127",
+       "web_url": "/book/199127-تسلی"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/44c4980a-cbe6-46e5-a4d7-aaccb615c13d/667eb0f9-1351-4e6f-af5a-2da25f99091f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 70000,
+      "usd_price": 7
+     },
+     {
+      "id": 199576,
+      "uuid": "c1c53853-ec6b-49f4-86b9-50e514fae69a",
+      "status": "published",
+      "title": "روان‌شناسی نیک‌زیستی",
+      "subtitle": "گری و. وود",
+      "footerText": "لنا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/2038",
+       "web_url": "/publishers/2038-لنا"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "199576-روان-شناسی-نیک-زیستی"
+        }
+       ],
+       "url": "/flex/book/item/199576",
+       "web_url": "/book/199576-روان-شناسی-نیک-زیستی"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c1c53853-ec6b-49f4-86b9-50e514fae69a/a2cd5e6b-9443-4378-9aa1-61422bcf7c25.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 110000,
+      "usd_price": 11
+     },
+     {
+      "id": 200572,
+      "uuid": "0e053b7e-e9f0-4c37-acd4-2aed34bd94a5",
+      "status": "published",
+      "title": "تمثال مقدس و مردی که با بشقاب‌پرنده آمد",
+      "subtitle": "ژیرایر آنانیان",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200572-تمثال-مقدس-و-مردی-که-با-بشقاب-پرنده-آمد"
+        }
+       ],
+       "url": "/flex/book/item/200572",
+       "web_url": "/book/200572-تمثال-مقدس-و-مردی-که-با-بشقاب-پرنده-آمد"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/0e053b7e-e9f0-4c37-acd4-2aed34bd94a5/49b9979e-098d-4808-9984-513faa86cc00.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 90000,
+      "usd_price": 9
+     },
+     {
+      "id": 200850,
+      "uuid": "ce8c2c06-096d-49c5-91a6-4d711710b675",
+      "status": "published",
+      "title": "ناهار پزشک‌قانونی",
+      "subtitle": "کالین کاتریل",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200850-ناهار-پزشک-قانونی"
+        }
+       ],
+       "url": "/flex/book/item/200850",
+       "web_url": "/book/200850-ناهار-پزشک-قانونی"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/ce8c2c06-096d-49c5-91a6-4d711710b675/2020df93-7338-470c-a64f-6a1fbca21167.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 190000,
+      "usd_price": 19
+     },
+     {
+      "id": 200851,
+      "uuid": "e0f14b2d-b7ce-41b0-9137-3fff1502bd42",
+      "status": "published",
+      "title": "اسب قاتلین",
+      "subtitle": "رضا گشتاسب",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200851-اسب-قاتلین"
+        }
+       ],
+       "url": "/flex/book/item/200851",
+       "web_url": "/book/200851-اسب-قاتلین"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e0f14b2d-b7ce-41b0-9137-3fff1502bd42/39cd18c2-e8d1-4985-9e64-e9ef4f893520.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 70000,
+      "usd_price": 7
+     },
+     {
+      "id": 200852,
+      "uuid": "1e676373-8a44-45dc-8ea0-bb7c652c70d0",
+      "status": "published",
+      "title": "عشق‌های بال‌دار",
+      "subtitle": "آرش عباسی",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200852-عشق-های-بال-دار"
+        }
+       ],
+       "url": "/flex/book/item/200852",
+       "web_url": "/book/200852-عشق-های-بال-دار"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 1
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1e676373-8a44-45dc-8ea0-bb7c652c70d0/5870a45d-bef1-4bf5-8965-b9cb4804a3b9.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 50000,
+      "usd_price": 5
+     },
+     {
+      "id": 200575,
+      "uuid": "256d8c1b-ff0d-4ef5-b053-a434ef5c904d",
+      "status": "published",
+      "title": "پرنسس‌ها، اژدهایان و داستان‌های هلیکوپتر",
+      "subtitle": "تریشا لی",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200575-پرنسس-ها-اژدهایان-و-داستان-های-هلیکوپتر"
+        }
+       ],
+       "url": "/flex/book/item/200575",
+       "web_url": "/book/200575-پرنسس-ها-اژدهایان-و-داستان-های-هلیکوپتر"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/256d8c1b-ff0d-4ef5-b053-a434ef5c904d/87373f02-083a-4f8f-b7e5-84d26a1bda7b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 130000,
+      "usd_price": 13
+     },
+     {
+      "id": 200563,
+      "uuid": "71b9ca70-3eb9-4dc7-aca2-99edb03a628b",
+      "status": "published",
+      "title": "امیرارسلان نامدار",
+      "subtitle": "محسن حسینی",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "200563-امیرارسلان-نامدار"
+        }
+       ],
+       "url": "/flex/book/item/200563",
+       "web_url": "/book/200563-امیرارسلان-نامدار"
+      },
+      "rate": {
+       "score": 0,
+       "responses": 0
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/71b9ca70-3eb9-4dc7-aca2-99edb03a628b/7f064382-6f7c-49dc-8a1b-af267f397120.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 100000,
+      "usd_price": 10
+     },
+     {
+      "id": 147471,
+      "uuid": "27d51ffe-f1b1-42ba-a9fd-5bf11634f920",
+      "status": "published",
+      "title": "درک آباد",
+      "subtitle": "امین یزدی زاده",
+      "footerText": "پویش اندیشه خوارزمی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1863",
+       "web_url": "/publishers/1863-پویش-اندیشه-خوارزمی"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "147471-درک-آباد-100-متن-درک-مطلب"
+        }
+       ],
+       "url": "/flex/book/item/147471",
+       "web_url": "/book/147471-درک-آباد-100-متن-درک-مطلب"
+      },
+      "rate": {
+       "score": 4.9,
+       "responses": 15
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/27d51ffe-f1b1-42ba-a9fd-5bf11634f920/c451c087-d22f-4650-b69d-e3c999f5fcc4.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 200000,
+      "usd_price": 7
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "subscription",
+       "value": true
+      },
+      {
+       "key": "format",
+       "arrayValue": [
+        "epub",
+        "pdf"
+       ]
+      },
+      {
+       "key": "pageTitle",
+       "value": "تازه‌های متنی فیدی‌پلاس"
+      },
+      {
+       "key": "order",
+       "value": "RECENT"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?format=%5Bepub%2Cpdf%5D&sort=RECENT&subscription=1&title=%D8%AA%D8%A7%D8%B2%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C+%D9%85%D8%AA%D9%86%DB%8C+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+    },
+    "action_title": "همه",
+    "order": 7
+   },
+   {
+    "component": "MULTIPLE_BANNER_SIMPLE",
+    "title": "شیوه استفاده از فیدی‌پلاس",
+    "items": [
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/035f1eb8-9d49-458c-a8ba-5bb1184e1160.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/039aec98-90d6-4378-8c8f-fffed2d51c3d.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/e7b16581-7525-4238-a17c-d1bee33427cd.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/16c98b04-60b7-4cf2-9de4-a8d1f2573b0c.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/18db2566-f5e5-4b70-94a1-dd9780cff103.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/fc57bbaa-1044-43a3-afd1-870b2715b1db.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/784bcfba-bca4-4346-807d-b8cbca9d3ba0.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/3ade6a67-80e7-4c89-9015-1a2cf5da4fb8.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/d1643533-155e-4e80-8445-2c1fa6894707.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/785e03ba-fcb7-40ac-91f2-8e3a3a9a1492.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "FIDIPLUS_SELECT_PLAN",
+       "url": "",
+       "web_url": "/fidiplus/plans"
+      }
+     }
+    ],
+    "order": 8
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "از نوین‌کتاب بشنو!",
+    "subtitle": "ناشر هفته",
+    "items": [
+     {
+      "id": 114424,
+      "uuid": "8cfd8453-2199-4216-9595-c616ec2f4b68",
+      "status": "published",
+      "title": "چراغ ها را من خاموش می کنم",
+      "subtitle": "زویا پیرزاد",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "114424-کتاب-صوتی-چراغ-را-من-خاموش-می-کنم"
+        }
+       ],
+       "url": "/flex/book/item/114424",
+       "web_url": "/book/114424-کتاب-صوتی-چراغ-را-من-خاموش-می-کنم"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 669
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/8cfd8453-2199-4216-9595-c616ec2f4b68/91e83bb8-a67f-4f63-98a1-07fb128f27d5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 189000,
+       "discounted_usd_price": 4.2
+      },
+      "price": 270000,
+      "usd_price": 6,
+      "narrator": "شبنم مقدمی"
+     },
+     {
+      "id": 94111,
+      "uuid": "53aff335-cb16-46ef-801a-15dc96dd6783",
+      "status": "published",
+      "title": "ترک آسان سیگار",
+      "subtitle": "آلن کار",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "94111-کتاب-صوتی-ترک-آسان-سیگار"
+        }
+       ],
+       "url": "/flex/book/item/94111",
+       "web_url": "/book/94111-کتاب-صوتی-ترک-آسان-سیگار"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 167
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/53aff335-cb16-46ef-801a-15dc96dd6783/01d60e82-3338-4463-966b-eedde7185c7a.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 3.85
+      },
+      "price": 199000,
+      "usd_price": 5.5,
+      "narrator": "علی همت مومیوند"
+     },
+     {
+      "id": 68502,
+      "uuid": "c9295091-4ae4-4d08-96a8-61522a32df80",
+      "status": "published",
+      "title": "کیمیاگر",
+      "subtitle": "پائولو کوئلیو",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "68502-کتاب-صوتی-کیمیاگر"
+        }
+       ],
+       "url": "/flex/book/item/68502",
+       "web_url": "/book/68502-کتاب-صوتی-کیمیاگر"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 2033
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c9295091-4ae4-4d08-96a8-61522a32df80/b2ca5135-d21c-4600-8ada-68f548040535.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 160300,
+       "discounted_usd_price": 3.85
+      },
+      "price": 229000,
+      "usd_price": 5.5,
+      "narrator": "محسن نامجو"
+     },
+     {
+      "id": 91300,
+      "uuid": "359f2c2c-ba34-4785-b977-d94e2ebf60b7",
+      "status": "published",
+      "title": "قدرت سکوت",
+      "subtitle": "سوزان کین",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "91300-کتاب-صوتی-قدرت-سکوت"
+        }
+       ],
+       "url": "/flex/book/item/91300",
+       "web_url": "/book/91300-کتاب-صوتی-قدرت-سکوت"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 57
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/359f2c2c-ba34-4785-b977-d94e2ebf60b7/08b03d24-9d53-4be9-b519-b27a1662f13b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 4.2
+      },
+      "price": 199000,
+      "usd_price": 6,
+      "narrator": "رامونا شاه"
+     },
+     {
+      "id": 84626,
+      "uuid": "86cd7df5-86c9-41aa-a0d9-3d3756b968fe",
+      "status": "published",
+      "title": "آیین دوست یابی",
+      "subtitle": "دیل کارنگی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "84626-کتاب-صوتی-آیین-دوست-یابی"
+        }
+       ],
+       "url": "/flex/book/item/84626",
+       "web_url": "/book/84626-کتاب-صوتی-آیین-دوست-یابی"
+      },
+      "rate": {
+       "score": 4.6,
+       "responses": 448
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/86cd7df5-86c9-41aa-a0d9-3d3756b968fe/cfbf5f0d-62c6-417b-90d6-07fd1f33f6e5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 88200,
+       "discounted_usd_price": 3.85
+      },
+      "price": 126000,
+      "usd_price": 5.5,
+      "narrator": "مهبد قناعت‌پیشه"
+     },
+     {
+      "id": 94546,
+      "uuid": "3a0bd799-7148-46f5-bb92-9faa754380b8",
+      "status": "published",
+      "title": "قلعه حیوانات",
+      "subtitle": "جورج اورول",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "94546-کتاب-صوتی-قلعه-حیوانات"
+        }
+       ],
+       "url": "/flex/book/item/94546",
+       "web_url": "/book/94546-کتاب-صوتی-قلعه-حیوانات"
+      },
+      "rate": {
+       "score": 4.6,
+       "responses": 730
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/3a0bd799-7148-46f5-bb92-9faa754380b8/824221e2-0bef-4e49-8d02-75b8dc54923f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 86100,
+       "discounted_usd_price": 3.85
+      },
+      "price": 123000,
+      "usd_price": 5.5,
+      "narrator": "میلادفتوحی"
+     },
+     {
+      "id": 90881,
+      "uuid": "6de7acd4-4ceb-419f-9a77-f65ee73b63a4",
+      "status": "published",
+      "title": "پیرمرد و دریا",
+      "subtitle": "ارنست همینگوی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "90881-کتاب-صوتی-پیرمرد-دریا"
+        }
+       ],
+       "url": "/flex/book/item/90881",
+       "web_url": "/book/90881-کتاب-صوتی-پیرمرد-دریا"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 74
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/6de7acd4-4ceb-419f-9a77-f65ee73b63a4/8662dc93-8f55-4752-a549-eb5bf3dc2a2f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 109200,
+       "discounted_usd_price": 3.85
+      },
+      "price": 156000,
+      "usd_price": 5.5,
+      "narrator": "شاهین علائی نژاد"
+     },
+     {
+      "id": 90726,
+      "uuid": "1041b73f-3423-4238-ae35-a3714183576f",
+      "status": "published",
+      "title": "بار هستی",
+      "subtitle": "میلان کوندرا",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "90726-کتاب-صوتی-بار-هستی"
+        }
+       ],
+       "url": "/flex/book/item/90726",
+       "web_url": "/book/90726-کتاب-صوتی-بار-هستی"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 149
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1041b73f-3423-4238-ae35-a3714183576f/8d27f790-8bfc-4359-9a83-ebbf6a28cc6b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 147000,
+       "discounted_usd_price": 3.85
+      },
+      "price": 210000,
+      "usd_price": 5.5,
+      "narrator": "علی عسکری"
+     },
+     {
+      "id": 99011,
+      "uuid": "34967d7e-14a8-4900-9b91-0df1647c0f04",
+      "status": "published",
+      "title": "کلیله و دمنه",
+      "subtitle": "ابوالمعالی نصرالله منشی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "99011-کتاب-صوتی-کلیله-دمنه"
+        }
+       ],
+       "url": "/flex/book/item/99011",
+       "web_url": "/book/99011-کتاب-صوتی-کلیله-دمنه"
+      },
+      "rate": {
+       "score": 4.7,
+       "responses": 25
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/34967d7e-14a8-4900-9b91-0df1647c0f04/c1330e47-71db-42b6-a2bf-b5b5ac10b55b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 218400,
+       "discounted_usd_price": 3.85
+      },
+      "price": 312000,
+      "usd_price": 5.5,
+      "narrator": "منوچهر زنده دل"
+     },
+     {
+      "id": 67375,
+      "uuid": "8e755571-80da-4ff1-949a-72f1b41bb5c3",
+      "status": "published",
+      "title": "داش آکل",
+      "subtitle": "صادق هدایت",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "67375-کتاب-صوتی-داش-آکل"
+        }
+       ],
+       "url": "/flex/book/item/67375",
+       "web_url": "/book/67375-کتاب-صوتی-داش-آکل"
+      },
+      "rate": {
+       "score": 4.6,
+       "responses": 325
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/8e755571-80da-4ff1-949a-72f1b41bb5c3/828fe7bf-1621-4096-afec-d839b1c92426.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 96600,
+       "discounted_usd_price": 3.85
+      },
+      "price": 138000,
+      "usd_price": 5.5,
+      "narrator": "علی میرمیرانی"
+     },
+     {
+      "id": 94740,
+      "uuid": "31894223-7e02-47c1-aff7-b4fa52c78d5d",
+      "status": "published",
+      "title": "محدودیت صفر",
+      "subtitle": "جو ویتالی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "94740-کتاب-صوتی-محدودیت-صفر"
+        }
+       ],
+       "url": "/flex/book/item/94740",
+       "web_url": "/book/94740-کتاب-صوتی-محدودیت-صفر"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 437
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/31894223-7e02-47c1-aff7-b4fa52c78d5d/faff243e-c23c-406c-9f80-2143ec208b5e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 156800,
+       "discounted_usd_price": 3.85
+      },
+      "price": 224000,
+      "usd_price": 5.5,
+      "narrator": "ابوالفضل شاه بهرامی"
+     },
+     {
+      "id": 79371,
+      "uuid": "514dbdd4-77a9-4c18-ae00-b4865d83b9f1",
+      "status": "published",
+      "title": "چگونه با هر کسی صحبت کنیم؟",
+      "subtitle": "لیل لوندز",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "79371-کتاب-صوتی-چگونه-با-هر-کسی-صحبت-کنیم"
+        }
+       ],
+       "url": "/flex/book/item/79371",
+       "web_url": "/book/79371-کتاب-صوتی-چگونه-با-هر-کسی-صحبت-کنیم"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 267
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/514dbdd4-77a9-4c18-ae00-b4865d83b9f1/3ca087f8-041c-4979-8a23-69aed9f469ec.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 94500,
+       "discounted_usd_price": 3.85
+      },
+      "price": 135000,
+      "usd_price": 5.5,
+      "narrator": "ایمان ساکی"
+     },
+     {
+      "id": 165077,
+      "uuid": "3b99ad48-93f9-42fd-a885-eff8d444cf29",
+      "status": "published",
+      "title": "طعم گس خرمالو",
+      "subtitle": "زویا پیرزاد",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "165077-طعم-گس-خرمالو"
+        }
+       ],
+       "url": "/flex/book/item/165077",
+       "web_url": "/book/165077-طعم-گس-خرمالو"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 39
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/3b99ad48-93f9-42fd-a885-eff8d444cf29/9abbef54-2fad-495c-bcd3-efc96a5a2279.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 161000,
+       "discounted_usd_price": 2.8
+      },
+      "price": 230000,
+      "usd_price": 4,
+      "narrator": "سوگل خلیق"
+     },
+     {
+      "id": 84632,
+      "uuid": "e214581e-6687-4df4-afe6-94499e5785c0",
+      "status": "published",
+      "title": "آیین زندگی",
+      "subtitle": "دیل کارنگی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "84632-کتاب-صوتی-آیین-زندگی"
+        }
+       ],
+       "url": "/flex/book/item/84632",
+       "web_url": "/book/84632-کتاب-صوتی-آیین-زندگی"
+      },
+      "rate": {
+       "score": 4.7,
+       "responses": 497
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e214581e-6687-4df4-afe6-94499e5785c0/8c56f2ed-9cae-40e9-b293-f81472b92795.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 3.85
+      },
+      "price": 199000,
+      "usd_price": 5.5,
+      "narrator": "مهبد قناعت‌پیشه"
+     },
+     {
+      "id": 104803,
+      "uuid": "19ac5285-6c51-424f-a392-f2be7e6ba617",
+      "status": "published",
+      "title": "بوف کور",
+      "subtitle": "صادق هدایت",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "104803-کتاب-صوتی-بوف-کور"
+        }
+       ],
+       "url": "/flex/book/item/104803",
+       "web_url": "/book/104803-کتاب-صوتی-بوف-کور"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 309
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/19ac5285-6c51-424f-a392-f2be7e6ba617/37ec15e2-555a-47b2-ad66-6301966e510c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 1.4
+      },
+      "price": 199000,
+      "usd_price": 2,
+      "narrator": "پوریا عطایی"
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "subscription",
+       "value": true
+      },
+      {
+       "key": "publisherId",
+       "value": 430
+      },
+      {
+       "key": "order",
+       "value": "WEEK_BESTSELLER"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?publishers=%5B430%5D&sort=WEEK_BESTSELLER&subscription=1"
+    },
+    "action_title": "همه",
+    "order": 9
+   },
+   {
+    "component": "THREE_COLUMN_BANNER",
+    "title": "دسته‌بندی‌های محبوب فیدی‌پلاس",
+    "items": [
+     {
+      "title": "داستان و رمان",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/6fa55bd4-dc7c-4349-bc4e-5e94633f1f3b.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/d26ca722-2b50-4ee4-b826-886adf1e76eb.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/d26ca722-2b50-4ee4-b826-886adf1e76eb.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "27",
+          "2"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "محبوب‌ترین‌های داستان و رمان در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B27%2C2%5D&sort=POPULAR&subscription=1&title=%D9%85%D8%AD%D8%A8%D9%88%D8%A8%E2%80%8C%D8%AA%D8%B1%DB%8C%D9%86%E2%80%8C%D9%87%D8%A7%DB%8C+%D8%AF%D8%A7%D8%B3%D8%AA%D8%A7%D9%86+%D9%88+%D8%B1%D9%85%D8%A7%D9%86+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     },
+     {
+      "title": "روانشناسی",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/6d5c98dc-600c-4865-a9d6-f35bcce7363f.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/9ac4984c-bc6e-439e-a05a-9de717246515.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/9ac4984c-bc6e-439e-a05a-9de717246515.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "8",
+          "33"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "روانشناسی در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B8%2C33%5D&sort=POPULAR&subscription=1&title=%D8%B1%D9%88%D8%A7%D9%86%D8%B4%D9%86%D8%A7%D8%B3%DB%8C+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     },
+     {
+      "title": "تاریخ",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/a56ca374-0500-41ef-97e6-39c8b5139aff.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/e15a9505-b719-418f-9cef-332f6bf22247.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/e15a9505-b719-418f-9cef-332f6bf22247.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "5",
+          "30"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "تاریخ در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B5%2C30%5D&sort=POPULAR&subscription=1&title=%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     },
+     {
+      "title": "کودک",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/f7d9d6ce-623f-4f9f-b99d-8d4784439922.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/49a8c643-c91e-4f2b-b082-5688c71dac0b.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/49a8c643-c91e-4f2b-b082-5688c71dac0b.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "20",
+          "45"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "کودک در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B20%2C45%5D&sort=POPULAR&subscription=1&title=%DA%A9%D9%88%D8%AF%DA%A9+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     },
+     {
+      "title": "مدیریت",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/12cdc6e8-f283-4bf3-a897-4f948346836d.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/64e6e1e6-dcf1-455b-9d88-88376cf49f80.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/64e6e1e6-dcf1-455b-9d88-88376cf49f80.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "9",
+          "34"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "مدیریت در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B9%2C34%5D&sort=POPULAR&subscription=1&title=%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     },
+     {
+      "title": "هنر",
+      "icon": "https://cdn.fidibo.com/phoenixpub/images/flex/general/61b03ee2-f753-479f-993f-50e0adeb8818.png",
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/abd4dc13-6c27-4261-84a6-2ce3dcdf47d7.jpeg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/abd4dc13-6c27-4261-84a6-2ce3dcdf47d7.jpeg",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "categoryId",
+         "arrayValue": [
+          "7",
+          "32"
+         ]
+        },
+        {
+         "key": "pageTitle",
+         "value": "هنر در فیدی‌پلاس"
+        },
+        {
+         "key": "order",
+         "value": "POPULAR"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?categories=%5B7%2C32%5D&sort=POPULAR&subscription=1&title=%D9%87%D9%86%D8%B1+%D8%AF%D8%B1+%D9%81%DB%8C%D8%AF%DB%8C%E2%80%8C%D9%BE%D9%84%D8%A7%D8%B3"
+      }
+     }
+    ],
+    "order": 10
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "شنیدنی‌هایی که نمیشه زمین گذاشت!",
+    "subtitle": "بیشتر شنیده شده‌ها در هفته‌ای که گذشت...",
+    "items": [
+     {
+      "id": 114424,
+      "uuid": "8cfd8453-2199-4216-9595-c616ec2f4b68",
+      "status": "published",
+      "title": "چراغ ها را من خاموش می کنم",
+      "subtitle": "زویا پیرزاد",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "114424-کتاب-صوتی-چراغ-را-من-خاموش-می-کنم"
+        }
+       ],
+       "url": "/flex/book/item/114424",
+       "web_url": "/book/114424-کتاب-صوتی-چراغ-را-من-خاموش-می-کنم"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 669
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/8cfd8453-2199-4216-9595-c616ec2f4b68/91e83bb8-a67f-4f63-98a1-07fb128f27d5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 189000,
+       "discounted_usd_price": 4.2
+      },
+      "price": 270000,
+      "usd_price": 6,
+      "narrator": "شبنم مقدمی"
+     },
+     {
+      "id": 93755,
+      "uuid": "e5b60927-0b26-4d8c-bdfe-3a53f29e43b5",
+      "status": "published",
+      "title": "پدر پولدار پدر فقیر",
+      "subtitle": "رابرت کیوساکی",
+      "footerText": "شادن پژواک",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/598",
+       "web_url": "/publishers/598-انتشارات-شادن-پژواک"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "93755-کتاب-صوتی-پدر-پولدار-پدر-فقیر"
+        }
+       ],
+       "url": "/flex/book/item/93755",
+       "web_url": "/book/93755-کتاب-صوتی-پدر-پولدار-پدر-فقیر"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 1179
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e5b60927-0b26-4d8c-bdfe-3a53f29e43b5/bdf5a662-d4a4-43f7-984b-b252403e9b3e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 60,
+       "discounted_price": 60000,
+       "discounted_usd_price": 1.6
+      },
+      "price": 150000,
+      "usd_price": 4,
+      "narrator": "معصومه عزیزمحمدی"
+     },
+     {
+      "id": 112762,
+      "uuid": "65bcf2fc-bbb8-4b53-8b03-b3443dd27824",
+      "status": "published",
+      "title": "هنر خوب زندگی کردن",
+      "subtitle": "رولف دوبلی",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "112762-کتاب-صوتی-هنر-خوب-زندگی-کردن"
+        }
+       ],
+       "url": "/flex/book/item/112762",
+       "web_url": "/book/112762-کتاب-صوتی-هنر-خوب-زندگی-کردن"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 2495
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/65bcf2fc-bbb8-4b53-8b03-b3443dd27824/c9a47bea-6cce-4b13-8276-66822a3f704d.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 340000,
+      "usd_price": 6,
+      "narrator": "عادل فردوسی‌پور"
+     },
+     {
+      "id": 87739,
+      "uuid": "2f829ae9-27a4-4f7f-9d68-c0225120525a",
+      "status": "published",
+      "title": "چگونه اعتماد به نفس داشته باشیم ؟",
+      "subtitle": "رابین شارما",
+      "footerText": "شادن پژواک",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/598",
+       "web_url": "/publishers/598-انتشارات-شادن-پژواک"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "87739-کتاب-صوتی-چگونه-اعتماد-به-نفس-داشته-باشیم"
+        }
+       ],
+       "url": "/flex/book/item/87739",
+       "web_url": "/book/87739-کتاب-صوتی-چگونه-اعتماد-به-نفس-داشته-باشیم"
+      },
+      "rate": {
+       "score": 3.4,
+       "responses": 204
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/2f829ae9-27a4-4f7f-9d68-c0225120525a/c84a01e1-8ffa-4344-b538-71654f54827e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 60,
+       "discounted_price": 14000,
+       "discounted_usd_price": 1.2
+      },
+      "price": 35000,
+      "usd_price": 3,
+      "narrator": "مهبد قناعت‌پیشه"
+     },
+     {
+      "id": 94111,
+      "uuid": "53aff335-cb16-46ef-801a-15dc96dd6783",
+      "status": "published",
+      "title": "ترک آسان سیگار",
+      "subtitle": "آلن کار",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "94111-کتاب-صوتی-ترک-آسان-سیگار"
+        }
+       ],
+       "url": "/flex/book/item/94111",
+       "web_url": "/book/94111-کتاب-صوتی-ترک-آسان-سیگار"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 167
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/53aff335-cb16-46ef-801a-15dc96dd6783/01d60e82-3338-4463-966b-eedde7185c7a.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 3.85
+      },
+      "price": 199000,
+      "usd_price": 5.5,
+      "narrator": "علی همت مومیوند"
+     },
+     {
+      "id": 84590,
+      "uuid": "39ee1b8a-61f7-4493-a48c-3aea24ac1ff4",
+      "status": "published",
+      "title": "سقوط",
+      "subtitle": "آلبر کامو",
+      "footerText": "ماه آوا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/616",
+       "web_url": "/publishers/616-انتشارات-ماه-آوا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "84590-کتاب-صوتی-سقوط"
+        }
+       ],
+       "url": "/flex/book/item/84590",
+       "web_url": "/book/84590-کتاب-صوتی-سقوط"
+      },
+      "rate": {
+       "score": 3.6,
+       "responses": 767
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/39ee1b8a-61f7-4493-a48c-3aea24ac1ff4/074ea5a8-354e-4871-ba4b-60fb8dbca5d1.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 129500,
+       "discounted_usd_price": 3.5
+      },
+      "price": 185000,
+      "usd_price": 5,
+      "narrator": "بهرام ابراهیمی"
+     },
+     {
+      "id": 136589,
+      "uuid": "e6899aa0-39f5-4b04-8029-32a5a2e6b5b5",
+      "status": "published",
+      "title": "نازنین",
+      "subtitle": "فئودور داستایفسکی",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "136589-کتاب-صوتی-نازنین"
+        }
+       ],
+       "url": "/flex/book/item/136589",
+       "web_url": "/book/136589-کتاب-صوتی-نازنین"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 381
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e6899aa0-39f5-4b04-8029-32a5a2e6b5b5/34872bc8-d9e0-4bbd-95b1-72447ace682a.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 60000,
+      "usd_price": 5.5,
+      "narrator": "تایماز رضوانی"
+     },
+     {
+      "id": 68502,
+      "uuid": "c9295091-4ae4-4d08-96a8-61522a32df80",
+      "status": "published",
+      "title": "کیمیاگر",
+      "subtitle": "پائولو کوئلیو",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "68502-کتاب-صوتی-کیمیاگر"
+        }
+       ],
+       "url": "/flex/book/item/68502",
+       "web_url": "/book/68502-کتاب-صوتی-کیمیاگر"
+      },
+      "rate": {
+       "score": 4.5,
+       "responses": 2033
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/c9295091-4ae4-4d08-96a8-61522a32df80/b2ca5135-d21c-4600-8ada-68f548040535.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 160300,
+       "discounted_usd_price": 3.85
+      },
+      "price": 229000,
+      "usd_price": 5.5,
+      "narrator": "محسن نامجو"
+     },
+     {
+      "id": 91300,
+      "uuid": "359f2c2c-ba34-4785-b977-d94e2ebf60b7",
+      "status": "published",
+      "title": "قدرت سکوت",
+      "subtitle": "سوزان کین",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "91300-کتاب-صوتی-قدرت-سکوت"
+        }
+       ],
+       "url": "/flex/book/item/91300",
+       "web_url": "/book/91300-کتاب-صوتی-قدرت-سکوت"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 57
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/359f2c2c-ba34-4785-b977-d94e2ebf60b7/08b03d24-9d53-4be9-b519-b27a1662f13b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 139300,
+       "discounted_usd_price": 4.2
+      },
+      "price": 199000,
+      "usd_price": 6,
+      "narrator": "رامونا شاه"
+     },
+     {
+      "id": 84626,
+      "uuid": "86cd7df5-86c9-41aa-a0d9-3d3756b968fe",
+      "status": "published",
+      "title": "آیین دوست یابی",
+      "subtitle": "دیل کارنگی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "84626-کتاب-صوتی-آیین-دوست-یابی"
+        }
+       ],
+       "url": "/flex/book/item/84626",
+       "web_url": "/book/84626-کتاب-صوتی-آیین-دوست-یابی"
+      },
+      "rate": {
+       "score": 4.6,
+       "responses": 448
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/86cd7df5-86c9-41aa-a0d9-3d3756b968fe/cfbf5f0d-62c6-417b-90d6-07fd1f33f6e5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 88200,
+       "discounted_usd_price": 3.85
+      },
+      "price": 126000,
+      "usd_price": 5.5,
+      "narrator": "مهبد قناعت‌پیشه"
+     },
+     {
+      "id": 132304,
+      "uuid": "485add56-e078-4630-8b51-08e5ddf9e3c4",
+      "status": "published",
+      "title": "آخرین روز یک محکوم",
+      "subtitle": "ویکتور هوگو",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "132304-کتاب-صوتی-آخرین-روز-یک-محکوم"
+        }
+       ],
+       "url": "/flex/book/item/132304",
+       "web_url": "/book/132304-کتاب-صوتی-آخرین-روز-یک-محکوم"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 131
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/485add56-e078-4630-8b51-08e5ddf9e3c4/0279f3ee-df09-4447-9abb-904ccabef65f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 100000,
+      "usd_price": 6,
+      "narrator": "اشکان عقیلی پور"
+     },
+     {
+      "id": 94546,
+      "uuid": "3a0bd799-7148-46f5-bb92-9faa754380b8",
+      "status": "published",
+      "title": "قلعه حیوانات",
+      "subtitle": "جورج اورول",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "94546-کتاب-صوتی-قلعه-حیوانات"
+        }
+       ],
+       "url": "/flex/book/item/94546",
+       "web_url": "/book/94546-کتاب-صوتی-قلعه-حیوانات"
+      },
+      "rate": {
+       "score": 4.6,
+       "responses": 730
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/3a0bd799-7148-46f5-bb92-9faa754380b8/824221e2-0bef-4e49-8d02-75b8dc54923f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 86100,
+       "discounted_usd_price": 3.85
+      },
+      "price": 123000,
+      "usd_price": 5.5,
+      "narrator": "میلادفتوحی"
+     },
+     {
+      "id": 79917,
+      "uuid": "98192eff-bcbd-459f-86da-1c6ab2975e7a",
+      "status": "published",
+      "title": "خالی شدن از احساسات منفی",
+      "subtitle": "جول اوستین",
+      "footerText": "شادن پژواک",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/598",
+       "web_url": "/publishers/598-انتشارات-شادن-پژواک"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "79917-کتاب-صوتی-خالی-شدن-احساسات-منفی"
+        }
+       ],
+       "url": "/flex/book/item/79917",
+       "web_url": "/book/79917-کتاب-صوتی-خالی-شدن-احساسات-منفی"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 519
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/98192eff-bcbd-459f-86da-1c6ab2975e7a/8df2f014-b6f4-4561-873d-e60170246509.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 60,
+       "discounted_price": 14800,
+       "discounted_usd_price": 1.2
+      },
+      "price": 37000,
+      "usd_price": 3,
+      "narrator": "مهبد قناعت‌پیشه"
+     },
+     {
+      "id": 90881,
+      "uuid": "6de7acd4-4ceb-419f-9a77-f65ee73b63a4",
+      "status": "published",
+      "title": "پیرمرد و دریا",
+      "subtitle": "ارنست همینگوی",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "90881-کتاب-صوتی-پیرمرد-دریا"
+        }
+       ],
+       "url": "/flex/book/item/90881",
+       "web_url": "/book/90881-کتاب-صوتی-پیرمرد-دریا"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 74
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/6de7acd4-4ceb-419f-9a77-f65ee73b63a4/8662dc93-8f55-4752-a549-eb5bf3dc2a2f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 109200,
+       "discounted_usd_price": 3.85
+      },
+      "price": 156000,
+      "usd_price": 5.5,
+      "narrator": "شاهین علائی نژاد"
+     },
+     {
+      "id": 90726,
+      "uuid": "1041b73f-3423-4238-ae35-a3714183576f",
+      "status": "published",
+      "title": "بار هستی",
+      "subtitle": "میلان کوندرا",
+      "footerText": "نوین کتاب",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/430",
+       "web_url": "/publishers/430-انتشارات-نوین-کتاب-گویا"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "90726-کتاب-صوتی-بار-هستی"
+        }
+       ],
+       "url": "/flex/book/item/90726",
+       "web_url": "/book/90726-کتاب-صوتی-بار-هستی"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 149
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/1041b73f-3423-4238-ae35-a3714183576f/8d27f790-8bfc-4359-9a83-ebbf6a28cc6b.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 30,
+       "discounted_price": 147000,
+       "discounted_usd_price": 3.85
+      },
+      "price": 210000,
+      "usd_price": 5.5,
+      "narrator": "علی عسکری"
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "subscription",
+       "value": true
+      },
+      {
+       "key": "format",
+       "value": "mp3"
+      },
+      {
+       "key": "order",
+       "value": "WEEK_BESTSELLER"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?format=%5Bmp3%5D&sort=WEEK_BESTSELLER&subscription=1"
+    },
+    "action_title": "همه",
+    "order": 11
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "خواندنی‌هایی که نمیشه زمین گذاشت!",
+    "subtitle": "بیشتر خوانده شده‌ها در هفته‌ای که گذشت...",
+    "items": [
+     {
+      "id": 124655,
+      "uuid": "a5c516b2-fd9a-43ec-8320-163148b3f406",
+      "status": "published",
+      "title": "من ادواردو نیستم!",
+      "subtitle": "جمعی از نویسندگان",
+      "footerText": "انتشارات شهید ابراهیم هادی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1521",
+       "web_url": "/publishers/1521-انتشارات-شهید-ابراهیم-هادی"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "124655-من-ادواردو-نیستم"
+        }
+       ],
+       "url": "/flex/book/item/124655",
+       "web_url": "/book/124655-من-ادواردو-نیستم"
+      },
+      "rate": {
+       "score": 4.7,
+       "responses": 92
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/a5c516b2-fd9a-43ec-8320-163148b3f406/98a54346-9fc0-43a2-b4bc-62b6bd46950c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 6000,
+      "usd_price": 2.5
+     },
+     {
+      "id": 123442,
+      "uuid": "55e2ba2c-740a-4099-9342-db992f0b874a",
+      "status": "published",
+      "title": "دلایلی برای زنده ماندن",
+      "subtitle": "مت هیگ",
+      "footerText": "نشر شمشاد",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/462",
+       "web_url": "/publishers/462-نشر-شمشاد"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "123442-دلایلی-برای-زنده-ماندن"
+        }
+       ],
+       "url": "/flex/book/item/123442",
+       "web_url": "/book/123442-دلایلی-برای-زنده-ماندن"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 172
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/55e2ba2c-740a-4099-9342-db992f0b874a/b07682eb-f592-4687-824b-81ab6843dc95.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 55000,
+       "discounted_usd_price": 3
+      },
+      "price": 110000,
+      "usd_price": 6
+     },
+     {
+      "id": 86468,
+      "uuid": "4cc02b2a-4a67-45b0-af7c-4c558a9c2a52",
+      "status": "published",
+      "title": "مدیریت تولید و عملیات نوین",
+      "subtitle": "احمد جعفرنژاد",
+      "footerText": "انتشارات دانشگاه تهران",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/481",
+       "web_url": "/publishers/481-انتشارات-دانشگاه-تهران"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "86468-کتاب-ت"
+        }
+       ],
+       "url": "/flex/book/item/86468",
+       "web_url": "/book/86468-کتاب-ت"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 336
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/4cc02b2a-4a67-45b0-af7c-4c558a9c2a52/27e0188f-e176-4e62-a63c-8f7f9dd71fbd.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 30000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 157180,
+      "uuid": "95c1da9d-b096-45fb-999e-3b951b6e1059",
+      "status": "published",
+      "title": "چرا گورخرها زخم معده نمی گیرند",
+      "subtitle": "رابرت ام ساپولسکی",
+      "footerText": "نشر نوین",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/456",
+       "web_url": "/publishers/456-انتشارات-نوین-توسعه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "157180-چرا-گورخرها-زخم-معده-نمی-گیرند"
+        }
+       ],
+       "url": "/flex/book/item/157180",
+       "web_url": "/book/157180-چرا-گورخرها-زخم-معده-نمی-گیرند"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 711
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/95c1da9d-b096-45fb-999e-3b951b6e1059/ecee7b3e-87be-442c-b349-12720c5b5b0c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 70,
+       "discounted_price": 59700,
+       "discounted_usd_price": 1.65
+      },
+      "price": 199000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 167357,
+      "uuid": "e07e4606-166c-4c8d-9a54-d2fb1f81951d",
+      "status": "published",
+      "title": "مرد جوان و خیاط حیله‌گر",
+      "subtitle": "شراره وظیفه شناس",
+      "footerText": "انتشارات کانون پرورش فکری کودکان و نوجوانان",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/975",
+       "web_url": "/publishers/975-انتشارات-کانون-پرورش-فکری-کودکان-و-نوجوانان"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "167357-مرد-جوان-و-خیاط-حیله-گر"
+        }
+       ],
+       "url": "/flex/book/item/167357",
+       "web_url": "/book/167357-مرد-جوان-و-خیاط-حیله-گر"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 14
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/e07e4606-166c-4c8d-9a54-d2fb1f81951d/069a6dab-498c-40f1-a71b-a9d952d6afb0.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 10000,
+      "usd_price": 1
+     },
+     {
+      "id": 190083,
+      "uuid": "ef68100d-3ebf-4aa8-9080-56179842cf74",
+      "status": "published",
+      "title": "365 روز شکرگزاری",
+      "subtitle": "آکی را",
+      "footerText": "نارنگی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/2228",
+       "web_url": "/publishers/2228-نارنگی"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "190083-365-روز-شکرگزاری"
+        }
+       ],
+       "url": "/flex/book/item/190083",
+       "web_url": "/book/190083-365-روز-شکرگزاری"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 34
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/ef68100d-3ebf-4aa8-9080-56179842cf74/980d5fac-e40c-47cf-84fd-c5ac5535d93c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 30240,
+      "usd_price": 2
+     },
+     {
+      "id": 130857,
+      "uuid": "35283034-1497-4822-8ed3-9ac129842af3",
+      "status": "published",
+      "title": "تفکر سریع و کند",
+      "subtitle": "دنیل کانمن",
+      "footerText": "نشر نوین",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/456",
+       "web_url": "/publishers/456-انتشارات-نوین-توسعه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "130857-تفکر-سریع-کند"
+        }
+       ],
+       "url": "/flex/book/item/130857",
+       "web_url": "/book/130857-تفکر-سریع-کند"
+      },
+      "rate": {
+       "score": 4.3,
+       "responses": 487
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/35283034-1497-4822-8ed3-9ac129842af3/36dca4bc-2d22-41d1-8f0e-fc28a0188146.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 70,
+       "discounted_price": 63000,
+       "discounted_usd_price": 1.5
+      },
+      "price": 210000,
+      "usd_price": 5
+     },
+     {
+      "id": 5335,
+      "uuid": "45d799bd-83fd-4e68-86c1-96cf8b17d69f",
+      "status": "published",
+      "title": "انسان در جستجوی معنی",
+      "subtitle": "ویکتور فرانکل",
+      "footerText": "انتشارات درسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/306",
+       "web_url": "/publishers/306-انتشارات-درسا"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "5335-کتاب-انسان-جستجوی-معنی"
+        }
+       ],
+       "url": "/flex/book/item/5335",
+       "web_url": "/book/5335-کتاب-انسان-جستجوی-معنی"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 18044
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/45d799bd-83fd-4e68-86c1-96cf8b17d69f/6e857bef-356b-4c09-99c2-e53ea3d797b5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 90000,
+      "usd_price": 3
+     },
+     {
+      "id": 141272,
+      "uuid": "a8da98ef-d4a2-41d1-8c8c-de69bbfde879",
+      "status": "published",
+      "title": "مرگ ایوان ایلیچ",
+      "subtitle": "لیو تالستوی",
+      "footerText": "نشر چشمه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/106",
+       "web_url": "/publishers/106-نشر-چشمه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "141272-مرگ-ایوان-ایلیچ"
+        }
+       ],
+       "url": "/flex/book/item/141272",
+       "web_url": "/book/141272-مرگ-ایوان-ایلیچ"
+      },
+      "rate": {
+       "score": 4.3,
+       "responses": 455
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/a8da98ef-d4a2-41d1-8c8c-de69bbfde879/0fd880b8-35a7-4a63-b9ff-8adb141c1fb5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 170000,
+      "usd_price": 4
+     },
+     {
+      "id": 135687,
+      "uuid": "8c5a376f-c9f1-440e-acad-ab78bd4d8cb4",
+      "status": "published",
+      "title": "زندگی خود را دوباره بیافرینید",
+      "subtitle": "جانت اس کلوسکو",
+      "footerText": "میلکان",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/1682",
+       "web_url": "/publishers/1682-میلکان"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "135687-زندگی-خود-را-دوباره-بیافرینید"
+        }
+       ],
+       "url": "/flex/book/item/135687",
+       "web_url": "/book/135687-زندگی-خود-را-دوباره-بیافرینید"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 432
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/8c5a376f-c9f1-440e-acad-ab78bd4d8cb4/e4dcd69b-fc5b-489c-943f-f6be0f721d7f.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 145000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 64248,
+      "uuid": "cedec1d2-f11c-4140-8321-3ee924ebeef6",
+      "status": "published",
+      "title": "مامان و معنی زندگی",
+      "subtitle": "اروین یالوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "64248-کتاب-مامان-معنی-زند-گی"
+        }
+       ],
+       "url": "/flex/book/item/64248",
+       "web_url": "/book/64248-کتاب-مامان-معنی-زند-گی"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 4460
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/cedec1d2-f11c-4140-8321-3ee924ebeef6/7e7e2551-566a-460e-b839-4cb65ae03b3d.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 80000,
+       "discounted_usd_price": 4.5
+      },
+      "price": 160000,
+      "usd_price": 9
+     },
+     {
+      "id": 134764,
+      "uuid": "bcb0a050-0e4d-4498-a680-621e221852a2",
+      "status": "published",
+      "title": "فارسی عمومی",
+      "subtitle": "ابراهیم قیصری",
+      "footerText": "انتشارات جامی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/611",
+       "web_url": "/publishers/611-انتشارات-جامی"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "134764-فارسی-عمومی"
+        }
+       ],
+       "url": "/flex/book/item/134764",
+       "web_url": "/book/134764-فارسی-عمومی"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 53
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/bcb0a050-0e4d-4498-a680-621e221852a2/1fe4d03e-5127-4ea4-935e-0eb7af432b97.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "campaign": {
+       "discount_amount": 10,
+       "discounted_price": 122400,
+       "discounted_usd_price": 4.5
+      },
+      "price": 136000,
+      "usd_price": 5
+     },
+     {
+      "id": 133127,
+      "uuid": "46c2104f-5247-470c-bf31-8b55d82802ac",
+      "status": "published",
+      "title": "زندگی در پیش رو",
+      "subtitle": "رومن گاری",
+      "footerText": "نشر ثالث",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/74",
+       "web_url": "/publishers/74-نشر-ثالث"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "133127-زندگی-پیش-رو"
+        }
+       ],
+       "url": "/flex/book/item/133127",
+       "web_url": "/book/133127-زندگی-پیش-رو"
+      },
+      "rate": {
+       "score": 4.4,
+       "responses": 117
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/46c2104f-5247-470c-bf31-8b55d82802ac/a6fb890c-15db-45b7-8461-12163a20f9c7.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 150150,
+      "usd_price": 4
+     },
+     {
+      "id": 71311,
+      "uuid": "3e92384e-ebee-4086-8e86-a53f2d88339d",
+      "status": "published",
+      "title": "بازارها و نهادهای مالی جلد 1",
+      "subtitle": "آنتونی ساندرز",
+      "footerText": "انتشارات دانشگاه تهران",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/481",
+       "web_url": "/publishers/481-انتشارات-دانشگاه-تهران"
+      },
+      "format": "pdf",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "71311-کتاب-بازارها-نهادهای-مالی-جلد-اول"
+        }
+       ],
+       "url": "/flex/book/item/71311",
+       "web_url": "/book/71311-کتاب-بازارها-نهادهای-مالی-جلد-اول"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 50
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/3e92384e-ebee-4086-8e86-a53f2d88339d/b750812b-af72-41e2-9e42-078500aa1b6e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 15000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 109375,
+      "uuid": "9769b508-ecd5-4d29-8625-4f2af03e2843",
+      "status": "published",
+      "title": "قدرت سکوت",
+      "subtitle": "سوزان کین",
+      "footerText": "نشر نوین",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/456",
+       "web_url": "/publishers/456-انتشارات-نوین-توسعه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "109375-قدرت-سکوت"
+        }
+       ],
+       "url": "/flex/book/item/109375",
+       "web_url": "/book/109375-قدرت-سکوت"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 273
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/9769b508-ecd5-4d29-8625-4f2af03e2843/8f26dadf-7170-479c-8811-f954df9544f6.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 70,
+       "discounted_price": 40500,
+       "discounted_usd_price": 1.2
+      },
+      "price": 135000,
+      "usd_price": 4
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "subscription",
+       "value": true
+      },
+      {
+       "key": "format",
+       "arrayValue": [
+        "epub",
+        "pdf"
+       ]
+      },
+      {
+       "key": "order",
+       "value": "WEEK_BESTSELLER"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?format=%5Bepub%2Cpdf%5D&sort=WEEK_BESTSELLER&subscription=1"
+    },
+    "action_title": "همه",
+    "order": 12
+   },
+   {
+    "component": "MULTIPLE_BANNER_SIMPLE",
+    "title": "منتخب ناشران هفته",
+    "items": [
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/0cdeec84-3ce3-40b9-a0fc-846113551078.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/e54a2e75-f338-4848-a4f9-23b0b4d013fb.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "publisherId",
+         "value": 664
+        },
+        {
+         "key": "order",
+         "value": "WEEK_BESTSELLER"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?publishers=%5B664%5D&sort=WEEK_BESTSELLER&subscription=1"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/45b9375c-6cab-493f-9af2-4e25bb47563c.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/1ae1e0f5-fd4d-4b54-9986-3f5e9a1ee6bc.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "publisherId",
+         "value": 2195
+        },
+        {
+         "key": "order",
+         "value": "WEEK_BESTSELLER"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?publishers=%5B2195%5D&sort=WEEK_BESTSELLER&subscription=1"
+      }
+     },
+     {
+      "image": "https://cdn.fidibo.com/phoenixpub/images/flex/general/934b72b0-486c-4fc1-9edf-6ffea61f7660.jpg",
+      "desktopImage": "https://cdn.fidibo.com/phoenixpub/images/flex/general/ee500002-1851-4a6a-805b-7b1f0ac6d109.jpg",
+      "ratio": "1.75",
+      "desktopRatio": "2.75",
+      "action": {
+       "type": "content_list",
+       "inputs": [
+        {
+         "key": "subscription",
+         "value": true
+        },
+        {
+         "key": "publisherId",
+         "value": 320
+        },
+        {
+         "key": "order",
+         "value": "WEEK_BESTSELLER"
+        }
+       ],
+       "method": "POST",
+       "url": "/flex/list/book",
+       "web_url": "/contents/list?publishers=%5B320%5D&sort=WEEK_BESTSELLER&subscription=1"
+      }
+     }
+    ],
+    "order": 13
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "سریال صوتی راهنمای کهکشان",
+    "items": [
+     {
+      "id": 170636,
+      "uuid": "3e7fb4d1-98b3-4be2-9552-63eb9d218beb",
+      "status": "published",
+      "title": "بیشترش چیز خاصی نیست",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "170636-بیشترش-چیز-خاصی-نیست"
+        }
+       ],
+       "url": "/flex/book/item/170636",
+       "web_url": "/book/170636-بیشترش-چیز-خاصی-نیست"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 41
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/3e7fb4d1-98b3-4be2-9552-63eb9d218beb/924e1340-a723-420f-81af-8ba84a3b0be2.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 90000,
+      "usd_price": 5,
+      "narrator": "اشکان عقیلی پور"
+     },
+     {
+      "id": 167126,
+      "uuid": "0277b829-da90-4760-82de-19ef2c3dd94c",
+      "status": "published",
+      "title": "رستوران آخر جهان",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "167126-رستوران-آخر-جهان"
+        }
+       ],
+       "url": "/flex/book/item/167126",
+       "web_url": "/book/167126-رستوران-آخر-جهان"
+      },
+      "rate": {
+       "score": 4.1,
+       "responses": 74
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/0277b829-da90-4760-82de-19ef2c3dd94c/a9fe0405-11db-46bf-a6ed-8e3cb7bdcf2e.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 165000,
+      "usd_price": 4,
+      "narrator": "نیما رئیسی"
+     },
+     {
+      "id": 168405,
+      "uuid": "5c0619af-3357-4a22-b7ac-b553f3aae8f7",
+      "status": "published",
+      "title": "زندگی، جهان و همه چیز",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "168405-زندگی-جهان-و-همه-چیز"
+        }
+       ],
+       "url": "/flex/book/item/168405",
+       "web_url": "/book/168405-زندگی-جهان-و-همه-چیز"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 36
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/5c0619af-3357-4a22-b7ac-b553f3aae8f7/f2f58ebf-1904-42e7-b46d-f415135ec019.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 165000,
+      "usd_price": 4,
+      "narrator": "نیما رئیسی"
+     },
+     {
+      "id": 169902,
+      "uuid": "315206db-b8f6-4b74-b504-e96b051fa675",
+      "status": "published",
+      "title": "خداحافظ برای همیشه و ممنون بابت اون همه ماهی",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "169902-خداحافظ-برای-همیشه-و-ممنون-بابت-اون-همه-ماهی"
+        }
+       ],
+       "url": "/flex/book/item/169902",
+       "web_url": "/book/169902-خداحافظ-برای-همیشه-و-ممنون-بابت-اون-همه-ماهی"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 29
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/315206db-b8f6-4b74-b504-e96b051fa675/4be67072-adc3-45f7-ab6d-8138cbe7af01.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 75000,
+      "usd_price": 4,
+      "narrator": "اشکان عقیلی پور"
+     },
+     {
+      "id": 165908,
+      "uuid": "93991bd6-0e79-4a1d-8eda-cb65c47c0921",
+      "status": "published",
+      "title": "راهنمای کهکشان برای اتو استاپ زن ها",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "165908-راهنمای-کهکشان-برای-اتو-استاپ-زن-ها"
+        }
+       ],
+       "url": "/flex/book/item/165908",
+       "web_url": "/book/165908-راهنمای-کهکشان-برای-اتو-استاپ-زن-ها"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 185
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/93991bd6-0e79-4a1d-8eda-cb65c47c0921/2865addc-e645-421a-a2d1-0b16398f246c.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 170000,
+      "usd_price": 4,
+      "narrator": "نیما رئیسی"
+     },
+     {
+      "id": 172334,
+      "uuid": "2c940700-dbe7-4dcf-b313-5657e52dfce7",
+      "status": "published",
+      "title": "مجموعه راهنمای کهکشان برای اتو استاپ‌زن‌ها",
+      "subtitle": "داگلاس آدامز",
+      "footerText": "رادیوگوشه",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/752",
+       "web_url": "/publishers/752-رادیو-گوشه"
+      },
+      "format": "mp3",
+      "content_type": "audiobook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "172334-مجموعه-راهنمای-کهکشان-برای-اتو-استاپ-زن-ها"
+        }
+       ],
+       "url": "/flex/book/item/172334",
+       "web_url": "/book/172334-مجموعه-راهنمای-کهکشان-برای-اتو-استاپ-زن-ها"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 22
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/2c940700-dbe7-4dcf-b313-5657e52dfce7/46b51cd8-7915-4b57-b70e-436560c21574.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.15
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 0,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 0
+      },
+      "price": 495000,
+      "usd_price": 25,
+      "narrator": "نیما رئیسی"
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "proposedListId",
+       "value": 15884
+      },
+      {
+       "key": "order",
+       "value": "RECENT_PUBLISH"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?lists=%5B15884%5D&sort=RECENT_PUBLISH"
+    },
+    "action_title": "همه",
+    "order": 14
+   },
+   {
+    "component": "HL_BOOKS_FULL",
+    "title": "راوی برای شما کتاب می‌خواند!",
+    "items": [
+     {
+      "id": 71338,
+      "uuid": "ed77c207-eac0-453d-9203-550a68feae86",
+      "status": "published",
+      "title": "اثر مرکب",
+      "subtitle": "دارن هاردی",
+      "footerText": "انتشارات آموخته",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/485",
+       "web_url": "/publishers/485-انتشارات-آموخته"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "71338-کتاب-اثر-مرکب"
+        }
+       ],
+       "url": "/flex/book/item/71338",
+       "web_url": "/book/71338-کتاب-اثر-مرکب"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 63450
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/ed77c207-eac0-453d-9203-550a68feae86/8063ec40-a2b3-4063-9a68-9ec5f23f71c5.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 191000,
+      "usd_price": 5.5
+     },
+     {
+      "id": 67858,
+      "uuid": "d4b7ccaf-e279-4b03-8fee-856717fe6488",
+      "status": "published",
+      "title": "خرده جنایت های زناشوهری",
+      "subtitle": "اریک امانوئل اشمیت",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "67858-کتاب-خرده-جنایت-زناشوهری"
+        }
+       ],
+       "url": "/flex/book/item/67858",
+       "web_url": "/book/67858-کتاب-خرده-جنایت-زناشوهری"
+      },
+      "rate": {
+       "score": 3.2,
+       "responses": 11574
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/d4b7ccaf-e279-4b03-8fee-856717fe6488/32149c31-73cf-4d2d-bd93-a7ca40a88d82.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 10,
+       "discounted_price": 45000,
+       "discounted_usd_price": 2.7
+      },
+      "price": 50000,
+      "usd_price": 3
+     },
+     {
+      "id": 62882,
+      "uuid": "8138a9d3-d9a8-48c7-8efa-9296ecc959d1",
+      "status": "published",
+      "title": "وقتی نیچه گریست",
+      "subtitle": "اروین یالوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "62882-کتاب-وقتی-نیچه-گریست"
+        }
+       ],
+       "url": "/flex/book/item/62882",
+       "web_url": "/book/62882-کتاب-وقتی-نیچه-گریست"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 32117
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/8138a9d3-d9a8-48c7-8efa-9296ecc959d1/ae05eb42-7860-4e9d-8d30-1a6ebc35b290.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 110000,
+       "discounted_usd_price": 7.5
+      },
+      "price": 220000,
+      "usd_price": 15
+     },
+     {
+      "id": 3879,
+      "uuid": "ccb33ecb-f063-41dc-9d23-6f6f12c9b407",
+      "status": "published",
+      "title": "همه جا پای پول در میان است",
+      "subtitle": "جورج اورول",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "3879-کتاب-همه-جا-پای-پول-میان-است"
+        }
+       ],
+       "url": "/flex/book/item/3879",
+       "web_url": "/book/3879-کتاب-همه-جا-پای-پول-میان-است"
+      },
+      "rate": {
+       "score": 3.6,
+       "responses": 16306
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/ccb33ecb-f063-41dc-9d23-6f6f12c9b407/56fe7b0a-7fb7-4489-a1a0-a30b68833f13.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 195000,
+      "usd_price": 4
+     },
+     {
+      "id": 64721,
+      "uuid": "479abbb2-0b95-4958-8a5c-a479c5e73ca0",
+      "status": "published",
+      "title": "تانگ فو",
+      "subtitle": "سم هورن",
+      "footerText": "انتشارات درسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/306",
+       "web_url": "/publishers/306-انتشارات-درسا"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "64721-کتاب-تانگ-فو"
+        }
+       ],
+       "url": "/flex/book/item/64721",
+       "web_url": "/book/64721-کتاب-تانگ-فو"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 16427
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/479abbb2-0b95-4958-8a5c-a479c5e73ca0/48427ccc-e22b-4a44-a3aa-f44aa8b7983a.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 320000,
+      "usd_price": 3
+     },
+     {
+      "id": 65037,
+      "uuid": "dd25a332-b97b-48ff-918a-01a8875286e4",
+      "status": "published",
+      "title": "دوئل و چند داستان دیگر",
+      "subtitle": "آنتوان چخوف",
+      "footerText": "مجید",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/221",
+       "web_url": "/publishers/221-انتشارات-مجید"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "65037-کتاب-دوئل-چند-داستان-دیگر"
+        }
+       ],
+       "url": "/flex/book/item/65037",
+       "web_url": "/book/65037-کتاب-دوئل-چند-داستان-دیگر"
+      },
+      "rate": {
+       "score": 3.7,
+       "responses": 13001
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/dd25a332-b97b-48ff-918a-01a8875286e4/500746f3-551a-4e11-85ad-385d4389be03.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 195000,
+      "usd_price": 5
+     },
+     {
+      "id": 81977,
+      "uuid": "ef947fa1-fbd8-4b74-b5d7-babe312bf62b",
+      "status": "published",
+      "title": "والدین سمی",
+      "subtitle": "سوزان فوروارد",
+      "footerText": "انتشارات درسا",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/306",
+       "web_url": "/publishers/306-انتشارات-درسا"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "81977-کتاب-والدین-سمی"
+        }
+       ],
+       "url": "/flex/book/item/81977",
+       "web_url": "/book/81977-کتاب-والدین-سمی"
+      },
+      "rate": {
+       "score": 3.9,
+       "responses": 12406
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/ef947fa1-fbd8-4b74-b5d7-babe312bf62b/9623a0bf-e921-497a-b76c-051306124530.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 180000,
+      "usd_price": 3
+     },
+     {
+      "id": 99762,
+      "uuid": "183e4639-a831-449e-8ed8-a41907656b9b",
+      "status": "published",
+      "title": "کار عمیق",
+      "subtitle": "کال نیوپورت",
+      "footerText": "نشر نوین",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/456",
+       "web_url": "/publishers/456-انتشارات-نوین-توسعه"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "99762-کار-عمیق"
+        }
+       ],
+       "url": "/flex/book/item/99762",
+       "web_url": "/book/99762-کار-عمیق"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 7088
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/183e4639-a831-449e-8ed8-a41907656b9b/a91a0df3-5245-49fd-a19f-59ec7b0af3f7.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 70,
+       "discounted_price": 28500,
+       "discounted_usd_price": 0.9
+      },
+      "price": 95000,
+      "usd_price": 3
+     },
+     {
+      "id": 65683,
+      "uuid": "bf764407-d344-4acf-a534-ed1d64a08b16",
+      "status": "published",
+      "title": "میکروبوک به انجام رساندن کارها",
+      "subtitle": "دیوید آلن",
+      "footerText": "فیدیبو",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/156",
+       "web_url": "/publishers/156-انتشارات-فیدیبو"
+      },
+      "format": "epub",
+      "content_type": "microbook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "65683-میکروبوک-به-انجام-رساندن-کارها"
+        }
+       ],
+       "url": "/flex/book/item/65683",
+       "web_url": "/book/65683-میکروبوک-به-انجام-رساندن-کارها"
+      },
+      "rate": {
+       "score": 3.8,
+       "responses": 1926
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/bf764407-d344-4acf-a534-ed1d64a08b16/7ee1666e-2cc5-4901-ab1a-79576f5305d0.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 20000,
+      "usd_price": 4
+     },
+     {
+      "id": 66061,
+      "uuid": "06367f41-715b-46ad-8b06-f541651e6c63",
+      "status": "published",
+      "title": "درمان شوپنهاور",
+      "subtitle": "اروین یالوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "66061-کتاب-درمان-شوپنهاور"
+        }
+       ],
+       "url": "/flex/book/item/66061",
+       "web_url": "/book/66061-کتاب-درمان-شوپنهاور"
+      },
+      "rate": {
+       "score": 4.2,
+       "responses": 6210
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/06367f41-715b-46ad-8b06-f541651e6c63/8600ddac-a346-4dc2-a607-78548dd04c8f.jpeg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 105000,
+       "discounted_usd_price": 5.5
+      },
+      "price": 210000,
+      "usd_price": 11
+     },
+     {
+      "id": 64248,
+      "uuid": "cedec1d2-f11c-4140-8321-3ee924ebeef6",
+      "status": "published",
+      "title": "مامان و معنی زندگی",
+      "subtitle": "اروین یالوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "64248-کتاب-مامان-معنی-زند-گی"
+        }
+       ],
+       "url": "/flex/book/item/64248",
+       "web_url": "/book/64248-کتاب-مامان-معنی-زند-گی"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 4460
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/cedec1d2-f11c-4140-8321-3ee924ebeef6/7e7e2551-566a-460e-b839-4cb65ae03b3d.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 80000,
+       "discounted_usd_price": 4.5
+      },
+      "price": 160000,
+      "usd_price": 9
+     },
+     {
+      "id": 65688,
+      "uuid": "36cdc254-d4a0-486c-aa52-fae007298404",
+      "status": "published",
+      "title": "میکروبوک اثر مرکب",
+      "subtitle": "دارن هاردی",
+      "footerText": "فیدیبو",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/156",
+       "web_url": "/publishers/156-انتشارات-فیدیبو"
+      },
+      "format": "epub",
+      "content_type": "microbook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "65688-میکروبوک-اثر-مرکب"
+        }
+       ],
+       "url": "/flex/book/item/65688",
+       "web_url": "/book/65688-میکروبوک-اثر-مرکب"
+      },
+      "rate": {
+       "score": 4,
+       "responses": 2033
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/36cdc254-d4a0-486c-aa52-fae007298404/65db3f8b-2ec4-4a43-a8c4-5c96a56e7499.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 20000,
+      "usd_price": 4
+     },
+     {
+      "id": 5891,
+      "uuid": "bd02672f-6cd6-479c-9400-65a2c11ed936",
+      "status": "published",
+      "title": "موسیو ابراهیم",
+      "subtitle": "اریک امانوئل اشمیت",
+      "footerText": "انتشارات عطائی",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/308",
+       "web_url": "/publishers/308-انتشارات-عطائی"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "5891-کتاب-موسیو-ابراهیم"
+        }
+       ],
+       "url": "/flex/book/item/5891",
+       "web_url": "/book/5891-کتاب-موسیو-ابراهیم"
+      },
+      "rate": {
+       "score": 3.1,
+       "responses": 2377
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/bd02672f-6cd6-479c-9400-65a2c11ed936/9dc07f99-a41a-4930-9056-01f2a9dbdebf.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 10,
+       "discounted_price": 22500,
+       "discounted_usd_price": 2.25
+      },
+      "price": 25000,
+      "usd_price": 2.5
+     },
+     {
+      "id": 6928,
+      "uuid": "2436cb5c-55f5-4e40-b7cc-b7b4061ac879",
+      "status": "published",
+      "title": "دگرگونی و تحول روح",
+      "subtitle": "باربارا دی آنجلیس",
+      "footerText": "انتشارات البرز",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/166",
+       "web_url": "/publishers/166-انتشارات-البرز"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "6928-کتاب-دگرگونی-تحول-روح"
+        }
+       ],
+       "url": "/flex/book/item/6928",
+       "web_url": "/book/6928-کتاب-دگرگونی-تحول-روح"
+      },
+      "rate": {
+       "score": 3.6,
+       "responses": 3544
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/2436cb5c-55f5-4e40-b7cc-b7b4061ac879/e00be93d-1b17-40f5-87f7-69ecae57f194.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 0,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "price": 400000,
+      "usd_price": 3
+     },
+     {
+      "id": 70977,
+      "uuid": "6b827563-1172-4527-b884-e57872422354",
+      "status": "published",
+      "title": "مسئله ی اسپینوزا",
+      "subtitle": "اروین یالوم",
+      "footerText": "نشر قطره",
+      "footerTextAction": {
+       "type": "publisher",
+       "url": "/publishers/67",
+       "web_url": "/publishers/67-نشر-قطره"
+      },
+      "format": "epub",
+      "content_type": "ebook",
+      "action": {
+       "type": "book",
+       "inputs": [
+        {
+         "key": "slug",
+         "value": "70977-کتاب-مسئله-ی-اسپینوزا"
+        }
+       ],
+       "url": "/flex/book/item/70977",
+       "web_url": "/book/70977-کتاب-مسئله-ی-اسپینوزا"
+      },
+      "rate": {
+       "score": 3.6,
+       "responses": 2069
+      },
+      "cover": {
+       "image": "https://cdn.fidibo.com/phoenixpub/content/6b827563-1172-4527-b884-e57872422354/d9414d3e-0a41-475c-9ee1-25fb163e4780.jpg",
+       "background": {
+        "r": 97,
+        "g": 100,
+        "b": 107,
+        "a": 0.1
+       }
+      },
+      "badges": {
+       "purchased": 0,
+       "is_gift": 0,
+       "sample": 0,
+       "user_subscription": 0,
+       "in_user_plan": 0,
+       "inform_me": 0,
+       "subscription": 1,
+       "campaign": 1,
+       "favorite": 0,
+       "read": 0,
+       "on_the_table": 0,
+       "tts": 1
+      },
+      "campaign": {
+       "discount_amount": 50,
+       "discounted_price": 110000,
+       "discounted_usd_price": 7
+      },
+      "price": 220000,
+      "usd_price": 14
+     }
+    ],
+    "action": {
+     "type": "content_list",
+     "inputs": [
+      {
+       "key": "proposedListId",
+       "value": 15349
+      },
+      {
+       "key": "pageTitle",
+       "value": "راوی برای شما کتاب می‌خواند!"
+      },
+      {
+       "key": "order",
+       "value": "BESTSELLER"
+      }
+     ],
+     "method": "POST",
+     "url": "/flex/list/book",
+     "web_url": "/contents/list?lists=%5B15349%5D&sort=BESTSELLER&title=%D8%B1%D8%A7%D9%88%DB%8C+%D8%A8%D8%B1%D8%A7%DB%8C+%D8%B4%D9%85%D8%A7+%DA%A9%D8%AA%D8%A7%D8%A8+%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%86%D8%AF%21"
+    },
+    "action_title": "همه",
+    "order": 15
+   },
+   {
+    "component": "FAQ",
+    "title": "سؤال دارید؟ جواب اینجاست:",
+    "items": [
+     {
+      "title": "فیدی‌پلاس چیست؟",
+      "text": "فیدی‌پلاس سرویس ویژۀ کتابفروشیِ دیجیتال فیدیبو است. بدون نیاز به خرید کتاب، اثر دلخواهت را از بین ۶۵+ هزار کتاب و مجلۀ فیدی‌پلاس پیدا کن، بخوان یا بشنو.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "چطور مشترک فیدی‌پلاس بشوم؟",
+      "text": "برای عضویت و استفاده از کتاب‌های موجود در فیدی‌پلاس، فقط کافی‌ست حق‌اشتراک را برای مدت دلخواه بپردازی. در حال حاضر بسته‌های اشتراک هفتگی، ماهانه، سه‌ماهه و شش ماهه و یک ساله در فیدی‌پلاس قابل انتخاب هستند.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "گویندۀ هوشمند «راوی» چیست؟",
+      "text": "«راوی» سیستم هوشمند تبدیل گفتار به متن (TTS) در فیدیبوست. این قابلیت با کمک هوش مصنوعی این امکان رو فراهم می‌کنه که به صدای کتاب‌ها گوش کنید! در حال حاضر بخش زیادی از کتاب‌ها متنی هستند و نسخه صوتی آن‌ها تولید نشده است. گویندۀ هوشمند «راوی» این امکان را فراهم کرده تا برای کتاب‌های متنی مورد علاقه‌تان، گویندۀ صوتی داشته باشید!",
+      "textColor": "#690099"
+     },
+     {
+      "title": "چطور از «راوی» استفاده کنم؟",
+      "text": "هر کتاب متنی (EPUB) که با نشان «راوی» مشخص شده باشد، را می‌توان در کتابخوان فیدیبو با لمس همین نشانه و با کمک «راوی» شنید.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "چه کتاب‌هایی در فیدی‌پلاس موجود است؟",
+      "text": "هر کتاب یا مجله‌ای که با نشان ستاره بنفش مشخص شده باشد، در فیدی‌پلاس هم موجود است و می‌توانی آن را امانت بگیری.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "چرا باید برای استفاده از فیدی‌پلاس اشتراک بخرم؟",
+      "text": "در فیدی‌پلاس لازم نیست بهای هر کتاب یا مجله را بپردازی. با پرداخت حق‌اشتراک می‌توانی ده‌ها کتابِ موجود در فیدی‌پلاس را در مدت زمان مشخص بشنوی و بخوانی.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "چطور از فیدی‌پلاس استفاده کنم؟",
+      "text": "بعد از پرداخت حق‌اشتراک شما عضو سرویس فیدی‌پلاس خواهی بود و می‌توانی از بین کتاب‌هایی که با نشان ستاره بنفش مشخص شده‌اند، کتاب دلخواهت را انتخاب کنی، بخوانی یا بشنوی.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "در طول زمان اشتراک می‌توانم چند کتاب مطالعه کنم؟",
+      "text": "به‌ازای هر ماه اشتراک می‌توانی تا ۵۰ محتوا را بخوانی یا بشنوی. (مثال: اگر اشتراک ۳ ماهه داشته باشی امکان دریافت تا ۱۵۰ کتاب را خواهی داشت).  این تعداد شامل کتاب صوتی، کتاب متنی و مجله می‌شود.  کتاب‌های فیدی‌پلاس روی دستگاه شما ذخیره نمی‌شوند. بنابراین در طول مدت اشتراک می‌توانی هر بار یک کتاب متنی یا مجله در حالت «در حال مطالعه» داشته باشی. همچنین می‌توانی یک کتاب صوتی را در زمان‌های دسترسی به اینترنت بشنوی و بعد از پایان شنیدن، سراغ کتاب بعدی بروی. ",
+      "textColor": "#690099"
+     },
+     {
+      "title": "من اشتراک طولانی‌مدت می‌خواهم، چه کار کنم؟",
+      "text": "چه خوب، این یعنی برای مطالعه برنامه منظم داری. می‌توانی از امکان رزرو اشتراک بهره ببری. هر فرد می‌تواند یک اشتراک فعال داشته باشد ولی اگر علاوه بر بستۀ فعلی، بسته اشتراک دیگری تهیه کنی، بستۀ جدید برای شما رزرو می‌شود. در این صورت مدت اشتراک فعلی شما + مدت اشتراک رزرو خواهد شد.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "اگر اشتراکم تمام شود باز هم به کتاب‌های فیدی‌پلاس دسترسی دارم؟",
+      "text": "شنیدن یا خواندن کتاب‌های فیدی‌پلاس فقط در بازۀ زمانی اشتراک امکان‌پذیر است. برای ادامۀ مطالعه کافی‌ست اشتراکت را تمدید کنی. در فیدیبو همیشه هر کتابی در دسترس است.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "می‌توانم کتابی را که از فیدی‌پلاس گرفتم را بدون کم شدن ظرفیت کتاب‌هایم پس بدهم؟",
+      "text": "هر کتابی که از فیدی‌پلاس دریافت می‌کنی به‌عنوان یک کتابِ دریافت‌شده ثبت می‌شود. به‌عنوان مثال اگر کتاب «شازده کوچولو» را دریافت کنی و بعد پشیمان شوی و در ادامه «ناتوردشت» را دریافت کنی، هر دو کتاب به‌عنوان کتاب دریافت‌شده محاسبه می‌شوند.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "می‌توانم کتاب‌ها را بدون اینترنت بشنوم یا بخوانم؟",
+      "text": "می‌توانی آخرین کتاب متنی دریافت‌شده از فیدی‌پلاس را بدون نیاز به اینترنت بخوانی. برای شنیدن کتاب‌های صوتی در فیدی‌پلاس همواره باید به اینترنت متصل باشی.",
+      "textColor": "#690099"
+     },
+     {
+      "title": "می‌توانم اشتراک رزروم را لغو کنم؟",
+      "text": "نمی‌توان اشتراک فعال‌شده یا رزروشده را به عقب برگرداند و لغو کرد. ",
+      "textColor": "#690099"
+     }
+    ],
+    "order": 16
+   }
+  ],
+  "total": 100
+ },
+ "error": "",
+ "message": "با موفقیت انجام شد",
+ "represented_at": "2026-12-11 13:21:49.383810",
+ "version": "v1"
+}
