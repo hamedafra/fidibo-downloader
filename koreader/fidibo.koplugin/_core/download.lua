@@ -86,6 +86,12 @@ local function fetchCoverImage(item)
     local url = item.cover
     if not url or url == "" then return nil end
     local tmp = path or (Config.COVER_DIR .. "/" .. tostring(id) .. ".jpg")
+    -- The covers directory belongs to Store.ensureDirs, which the plugin's init
+    -- runs — but a download can outlive a cache clear, and io.open does not
+    -- mkdir.
+    if lfs.attributes(Config.COVER_DIR, "mode") ~= "directory" then
+        lfs.mkdir(Config.COVER_DIR)
+    end
     local r = Api.downloadTo(url, tmp, 60)
     if r.error or not r.bytes or r.bytes == 0 then
         os.remove(tmp)
