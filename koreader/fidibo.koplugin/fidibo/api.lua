@@ -519,6 +519,15 @@ function M.bookItem(id, timeout)
     return M.getJSON(M.BASE, "/flex/book/item/" .. tostring(id), nil, Config.getToken(), timeout or 30)
 end
 
+--- `GET flex/page?pageName=BOOK_OVERVIEW&bookId=<id>` — the app's own book
+--- page.  The item record above carries no description; the overview's
+--- components do, as HTML in `items[].introduction.description`.
+function M.bookOverview(id, timeout)
+    return M.getJSON(M.BASE, "/flex/page",
+        { { "pageName", "BOOK_OVERVIEW" }, { "bookId", tostring(id) } },
+        Config.getToken(), timeout or 30)
+end
+
 --------------------------------------------------------------- library
 
 --- `GET flex/user/library?offset=&limit=&sort=` (+ `filter=`).  Full rows —

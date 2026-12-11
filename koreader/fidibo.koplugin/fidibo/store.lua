@@ -145,6 +145,44 @@ function M.item(id, force)
     return rec
 end
 
+--------------------------------------------------------------- details
+
+--- The description out of a BOOK_OVERVIEW answer: the components carry it in
+--- `items[].introduction.description`, HTML with RTL paragraphs.
+local function overviewDescription(o)
+    if type(o) ~= "table" then return nil end
+    for _, comp in ipairs(o) do
+        local items = (type(comp) == "table") and comp.items
+        if type(items) == "table" then
+            for _, it in ipairs(items) do
+                local intro = (type(it) == "table") and it.introduction
+                if type(intro) == "table" and type(intro.description) == "string"
+                        and intro.description ~= "" then
+                    return intro.description
+                end
+            end
+        end
+    end
+    return nil
+end
+
+--- The book record **with its description**.  `flex/book/item` has none —
+--- the overview page keeps it — so `Store.details` asks for both and merges
+--- the HTML into the cached record: the next open costs one call, not two.
+--@return table|nil record, string|nil error
+function M.details(id, force)
+    local rec, err = M.item(id, force)
+    if type(rec) ~= "table" then return rec, err end
+    if rec.description == nil or rec.description == "" then
+        local desc = overviewDescription(Api.bookOverview(id))
+        if desc then
+            rec.description = desc
+            M.saveItem(id, rec)
+        end
+    end
+    return rec
+end
+
 --------------------------------------------------------------- categories
 
 local function lvlZeroPath() return M.CACHE_DIR .. "/lvlzero.json" end

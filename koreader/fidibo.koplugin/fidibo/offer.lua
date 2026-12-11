@@ -6,6 +6,8 @@ Fidibo has no `order/book` with three types — the whole download is one call,
 holds.  The book row's `badges` say which:
 
     in_user_plan == 1        the book is inside the active فیدیبو پلاس plan
+    user_subscription == 1   the account's plan covers this book — the badge
+                             that actually earns the پلاس button
     purchased == 1           the account bought it
     subscription == 1        it is a plan book (for accounts without one it
                              just means "readable with فیدیبو پلاس")
@@ -69,13 +71,23 @@ function M.offers(book)
     local audio = M.isAudio(book)
     local price = tonumber((book.raw or book).price) or 0
 
-    if book.in_plan or book.user_subscription then
+    -- Both vocabularies: a list row arrives flat (`List.normalize` mapped the
+    -- badges to top-level booleans), the book screen hands over the raw
+    -- `flex/book/item` record where they still live under `badges`.  And the
+    -- badge that means "your plan covers this" is `user_subscription` —
+    -- `in_user_plan` only marks the curated پلاس shelves.
+    local badges = (type(book.badges) == "table") and book.badges or {}
+    local in_plan = book.in_plan or book.user_subscription
+                    or badges.in_user_plan == 1 or badges.user_subscription == 1
+    local purchased = book.purchased or badges.purchased == 1
+
+    if in_plan then
         offers[#offers + 1] = {
             kind = "receive",
             label = audio and "شنیدن از فیدیبو پلاس" or "دریافت از فیدیبو پلاس",
             icon = "\u{F019}",
         }
-    elseif book.purchased then
+    elseif purchased then
         offers[#offers + 1] = {
             kind = "receive",
             label = audio and "دریافت صوتی" or "دریافت کتاب",

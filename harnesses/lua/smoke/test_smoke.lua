@@ -293,6 +293,12 @@ do
     local offers = item and Offer.offers(item)
     ok("offer is پلاس", offers and offers[1] and offers[1].kind == "receive"
         and offers[1].label:find("پلاس") ~= nil, offers and offers[1] and offers[1].label)
+
+    -- the book screen hands Offer.offers the *raw* record, badges nested
+    local raw_offers = rec and Offer.offers(rec)
+    ok("offer is پلاس from the raw record", raw_offers and raw_offers[1]
+        and raw_offers[1].label:find("پلاس") ~= nil,
+        raw_offers and raw_offers[1] and raw_offers[1].label)
 end
 
 do

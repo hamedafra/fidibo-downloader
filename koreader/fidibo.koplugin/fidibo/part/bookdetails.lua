@@ -230,8 +230,8 @@ function BookDetailsDialog:_sanitizeBookData(raw, item)
         subtitle = book.subtitle,
         author = author,
         publisher = publisher or item.publisher or "",
-        -- Fidibo keeps the description on the web page; the API record has
-        -- none, so the section renders its "not available" state.
+        -- Store.details merged the overview page's HTML description in; a
+        -- book without one anywhere renders the "not available" state.
         description = (type(book.description) == "string") and book.description or "",
         cover = (type(book.cover) == "table" and book.cover.image) or item.cover,
         pages = tonumber(book.pages_count) or item.pages or 0,
@@ -246,6 +246,7 @@ function BookDetailsDialog:_sanitizeBookData(raw, item)
         subscription = (book.badges and (book.badges.in_user_plan == 1
                                         or book.badges.user_subscription == 1)) or nil,
         in_plan = book.badges and book.badges.in_user_plan == 1 or nil,
+        user_subscription = book.badges and book.badges.user_subscription == 1 or nil,
         purchased = book.badges and book.badges.purchased == 1 or nil,
         share_url = book.share_url,
         impressions = book.impressions,
@@ -1100,7 +1101,7 @@ function M.open(plugin, item, ctx, force)
 
     logger.dbg("book: fetching details", tostring(item.id))
     Async.cancellable(function()
-        return Store.item(item.id, true)
+        return Store.details(item.id, true)
     end, function(o)
         M.show(plugin, item, o or {}, ctx)
     end, function(err)
