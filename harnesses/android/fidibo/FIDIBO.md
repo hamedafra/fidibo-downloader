@@ -399,3 +399,36 @@ Found while standing the plugin's own identity up on the Kindle Oasis 9
    `kindle-oasis9-koreader` → uuid `169f6a10-f54f-11f1-8a15-6f9df4a8e79a`.
    `login` retries once through a re-registration on 404, so a uuid the user
    deleted upstream heals itself.
+
+### The download CDN is eventually consistent (2026-12-16, new account)
+
+The user logged in with a second account on the device and every download
+failed: `HTTP 400` ×4, `HTTP 302`, `HTTP 404 — محتوا برای کاربر یافت نشد`.
+Traced hop by hop against the live API:
+
+1. `receive` answers `download_link` = `…/contents/dm/<uuid>.epub?token=<CryptID>`;
+   hop 1 302s to `cdn.fidibo.com/phoenixprv/content/<uuid>/<fileid>_encrypted.epub`
+   — a **presigned S3/SeaweedFS url** (`X-Amz-SignedHeaders=host`,
+   `X-Amz-Expires=3600`) that **the api caches per content for an hour**:
+   a fresh `receive` keeps handing back the same `X-Amz-Date`, query
+   cache-busters and all.
+2. Right after a book is first received — or a login rotates the session —
+   the not-yet-propagated backends answer hop 2 with a bare
+   `400 {"Code":"InvalidArgument","HostId":"…-default"}` (SeaweedFS). The
+   **same url** then downloads fine: five books were watched flip from 400
+   to 200 over half an hour with nothing but time passing. curl, urllib and
+   LuaSocket all fail and all succeed at different moments — it is the
+   backend, not the client, and the WAF in front needs the Dalvik UA
+   (no UA → 403 with a 10.8 KB HTML page).
+3. The api hop is flaky the same way right after a login: a 404
+   «محتوا برای کاربر یافت نشد» that answers 302 on the next try.
+4. Plugin fixes (0.1.1): `downloadTo` runs both hops three times (3 s,
+   12 s apart) and keeps real error sentences — the `"Code"` out of the
+   hop-2 error page, the envelope's Persian message out of a non-3xx hop 1
+   (the old fallthrough re-requested a 404 as if it were the final hop →
+   the nonsense `HTTP 302`). `ensureAuth(timeout, force)` for the caller
+   that just ate a 401 — a dead-but-un-expired token (single-session
+   invalidation!) would otherwise be returned forever.
+5. Harness lesson: the probe preferred the pushed `.fid_session` token
+   over the plugin config's, so after the UI login it 401'd **and
+   overwrote the config** with its stale file token. Config first now.
