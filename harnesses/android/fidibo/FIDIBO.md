@@ -432,3 +432,29 @@ Traced hop by hop against the live API:
 5. Harness lesson: the probe preferred the pushed `.fid_session` token
    over the plugin config's, so after the UI login it 401'd **and
    overwrote the config** with its stale file token. Config first now.
+
+### How the APK downloads (static, from the decompiled export)
+
+`ContentOpenBook._downloadAndOpenContent` (0xb46a8c): `LibraryRepository.getContentInfo`
+→ `EpubRepositoryImpl.receive` (0xb82abc, httpGet — the same receive the plugin
+uses) → `ContentOpenHelpers.handleErrorStatesOfReceive` /
+`handleWarningOfRemainingCapacity` → `DownloadServiceCustomImpl.download`
+(0x892a40) → the **`download_manager` package**
+(`DownloadManager.addToDownloadQueue` + `startExecution`) → the file lands in
+`getApplicationDocumentsDirectory` → `ContentOpenReader._openBook`.  So the
+app hands the **same** receive `download_link` to Android's system
+DownloadManager — a different HTTP stack from `HttpHelper` (which is why the
+Dart-level hooks never saw a file fetch).  No alternate URL exists: the web
+book page's only `userprofile` call is `…/quotes`; `…/download` and
+`…/download_link` 502; `is_sample=1` 422s.
+
+### The two stubborn books, closed (2026-12-16 ~20:25 UTC)
+
+آدم‌کش and زندگی in پیش‌رو 400'd for **five hours across four re-minted
+signatures and both accounts** — then flipped: آدم‌کش went 200 on every
+client (curl h2/h1.1, urllib); زندگی went 200 on curl while urllib still
+400'd **on the same second** — the per-content object replicates to the
+SeaweedFS backends at different speeds and each request lands on a random
+backend, so a partially-synced object fails in client-shaped bursts.  The
+plugin's own chain on the device downloaded both minutes later (753,549 B
+and 1,391,655 B).  Retries are the right medicine for the roulette window.
