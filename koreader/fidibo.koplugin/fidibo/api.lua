@@ -583,20 +583,22 @@ end
 --- headers, downloads fine (1.5 MB, byte-identical).  Hop one takes the
 --- headers and the `Location`; hop two streams the file.
 ---
---- Three tries, because the CDN is eventually consistent: a freshly minted
---- signature (or a freshly written object) answers `HTTP 400 InvalidArgument`
---- from the backends that do not have it yet, and the same url succeeds a
---- minute later — watched live on 2026-12-16, where five books' downloads
---- flipped from 400 to 200 over half an hour with nothing but time passing.
---- The api hop can be flaky the same way right after a login (a 404
+--- Five tries, because the CDN is eventually consistent: a book's object
+--- replicates to the SeaweedFS backends at different speeds and every request
+--- lands on a random backend, so a not-yet-synced book answers
+--- `HTTP 400 InvalidArgument` from the backends that lack it and 200 from the
+--- rest — watched live on 2026-12-16, where خاطرات یک آدم‌کش failed three
+--- attempts in a row at 20:27 and answered 24 of 24 from two clients a minute
+--- later.  The api hop can be flaky the same way right after a login (a 404
 --- «محتوا برای کاربر یافت نشد» that answers 302 on the next try), so both
 --- hops are inside the loop, and a non-3xx api answer keeps **its own
 --- Persian sentence** instead of a bare status.
 --@return table { bytes, error }
 function M.downloadTo(url, path, timeout)
     timeout = timeout or 300
+    local waits = { 3, 8, 15, 25 }
     local last = "no attempt"
-    for attempt = 1, 3 do
+    for attempt = 1, 5 do
         local r1 = M.request({
             url = url,
             method = "GET",
@@ -664,10 +666,9 @@ function M.downloadTo(url, path, timeout)
             end
         end
         logger.warn("api: download attempt", attempt, "failed —", tostring(last))
-        if attempt < 3 then
-            -- propagation is measured in minutes, not milliseconds: a short
-            -- wait, then a longer one
-            socket.sleep(attempt == 1 and 3 or 12)
+        if attempt < 5 then
+            -- the sync window is measured in minutes: short waits that grow
+            socket.sleep(waits[attempt] or 25)
         end
     end
     if last:find("InvalidArgument") then
