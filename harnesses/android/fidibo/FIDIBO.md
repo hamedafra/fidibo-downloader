@@ -439,14 +439,17 @@ Traced hop by hop against the live API:
 → `EpubRepositoryImpl.receive` (0xb82abc, httpGet — the same receive the plugin
 uses) → `ContentOpenHelpers.handleErrorStatesOfReceive` /
 `handleWarningOfRemainingCapacity` → `DownloadServiceCustomImpl.download`
-(0x892a40) → the **`download_manager` package**
-(`DownloadManager.addToDownloadQueue` + `startExecution`) → the file lands in
+(0x892a40) → the **`download_manager` package** — the app's **own**
+downloader, not Android's system DownloadManager despite the class name
+(`DownloadManager.addToDownloadQueue` + `startExecution` → `_execute` →
+`_downloadFresh` → **`DioForNative.download`** at 0x893a84 — the dart:io
+stack, with resume support) → the file lands in
 `getApplicationDocumentsDirectory` → `ContentOpenReader._openBook`.  So the
-app hands the **same** receive `download_link` to Android's system
-DownloadManager — a different HTTP stack from `HttpHelper` (which is why the
-Dart-level hooks never saw a file fetch).  No alternate URL exists: the web
-book page's only `userprofile` call is `…/quotes`; `…/download` and
-`…/download_link` 502; `is_sample=1` 422s.
+app fetches the **same** receive `download_link`, through dio — a different
+HTTP stack from `HttpHelper` (which is why the Dart-level hooks never saw a
+file fetch).  No alternate URL exists: the web book page's only
+`userprofile` call is `…/quotes`; `…/download` and `…/download_link` 502;
+`is_sample=1` 422s.
 
 ### The two stubborn books, closed (2026-12-16 ~20:25 UTC)
 
@@ -458,3 +461,32 @@ SeaweedFS backends at different speeds and each request lands on a random
 backend, so a partially-synced object fails in client-shaped bursts.  The
 plugin's own chain on the device downloaded both minutes later (753,549 B
 and 1,391,655 B).  Retries are the right medicine for the roulette window.
+
+### Cold signatures — the shape of the 400 window (2026-12-16, 20:53→21:18 UTC)
+
+The api caches the signed url per content for an hour; when that cache dies,
+the next receive mints a **fresh** signature — and the fresh one is **cold**:
+a battery on خانه‌ای at 20:53 showed 400 from **every** cell (mac curl
+full/UA-only, Kindle curl full/UA-only, the plugin's LuaSocket chain) while
+the same object under the **previous** signature (same fileid!) had answered
+200×40+ from both ends six minutes earlier.
+
+Polling the cold signature every 75 s (20:54→21:18):
+
+| UTC | UA-only | with Authorization |
+|---|---|---|
+| 20:54–21:06 | 400 | 400 |
+| **21:08** | **200** (intermittently) | 400 |
+| 21:18:52 | 200 | **200** — warm after 25 m 48 s |
+
+**The `Authorization` header on hop2 is the difference**: it sends the CDN
+request down the gateway's authenticated path, which warms ~10-15 min later
+than the unauthenticated one.  The signed url *is* the credential — carrying
+the api's Bearer token on the CDN hop only buys the slower route.  **Fix:**
+hop2 sends `headers_for(nil)` (no Authorization), hop1 keeps everything.
+Retries stay at four/30 s — a safety net for the roulette inside the window,
+not the fix for it.
+
+This is also (almost certainly) why the app wins: it receives the link when
+the book page opens — the warm-up starts before the tap — and its own fetch
+runs through dio, not LuaSocket carrying the full api header set.
