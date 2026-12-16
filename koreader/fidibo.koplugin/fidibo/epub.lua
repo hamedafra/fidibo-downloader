@@ -246,14 +246,17 @@ end
 
 --------------------------------------------------------------- the image
 
---- JPEG or PNG, from the magic.  Fidibo serves JPEGs; a png would still be
---- stored under its own name rather than mislabelled.
+--- JPEG, PNG or WebP, from the magic.  Fidibo mostly serves JPEGs — but some
+--- covers come as WebP (اتاق قرمز on 2026-12-16), and KOReader's MuPDF renders
+--- those fine, so they are stored under their own name rather than rejected.
 function M.imageType(data)
     local head = (data or ""):sub(1, 8)
     if head:sub(1, 3) == "\xff\xd8\xff" then
         return "image/jpeg", "jpeg"
     elseif head == "\x89PNG\r\n\x1a\n" then
         return "image/png", "png"
+    elseif head:sub(1, 4) == "RIFF" and head:sub(5, 8) == "WEBP" then
+        return "image/webp", "webp"
     end
     return nil
 end
