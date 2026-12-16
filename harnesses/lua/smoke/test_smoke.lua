@@ -299,6 +299,16 @@ do
     ok("offer is پلاس from the raw record", raw_offers and raw_offers[1]
         and raw_offers[1].label:find("پلاس") ~= nil,
         raw_offers and raw_offers[1] and raw_offers[1].label)
+
+    -- مرشد و مارگاریتا (2026-12-16): subscription 1, user_subscription 0 —
+    -- and receive still hands it over, so the label must not be «خرید»
+    local only_sub = { subscription = true }
+    local raw_only_sub = { badges = { subscription = 1 } }
+    local o1, o2 = Offer.offers(only_sub), Offer.offers(raw_only_sub)
+    ok("subscription-only earns پلاس", o1[1] and o1[1].label:find("پلاس") ~= nil,
+        o1[1] and o1[1].label)
+    ok("raw subscription-only earns پلاس", o2[1] and o2[1].label:find("پلاس") ~= nil,
+        o2[1] and o2[1].label)
 end
 
 do

@@ -6,11 +6,12 @@ Fidibo has no `order/book` with three types — the whole download is one call,
 holds.  The book row's `badges` say which:
 
     in_user_plan == 1        the book is inside the active فیدیبو پلاس plan
-    user_subscription == 1   the account's plan covers this book — the badge
-                             that actually earns the پلاس button
+    user_subscription == 1   the account's plan covers this book
+    subscription == 1        it is a plan book — the three badges do not
+                             always agree (مرشد و مارگاریتا: subscription 1,
+                             user_subscription 0, and receive still works),
+                             so any of them earns the پلاس button
     purchased == 1           the account bought it
-    subscription == 1        it is a plan book (for accounts without one it
-                             just means "readable with فیدیبو پلاس")
 
 So the offer list is short:
 
@@ -74,11 +75,16 @@ function M.offers(book)
     -- Both vocabularies: a list row arrives flat (`List.normalize` mapped the
     -- badges to top-level booleans), the book screen hands over the raw
     -- `flex/book/item` record where they still live under `badges`.  And the
-    -- badge that means "your plan covers this" is `user_subscription` —
-    -- `in_user_plan` only marks the curated پلاس shelves.
+    -- badges do not agree with each other: `user_subscription` ("your plan
+    -- covers this") is 1 for most plan books — but مرشد و مارگاریتا carried
+    -- `subscription: 1` and no `user_subscription`, and `receive` handed it
+    -- over just the same («محتوا با موفقیت به کتابخانه کاربر اضافه شد»).
+    -- Any plan badge earns the پلاس label; a non-plan account that taps it
+    -- gets the server's own error sentence, which beats any guess here.
     local badges = (type(book.badges) == "table") and book.badges or {}
-    local in_plan = book.in_plan or book.user_subscription
+    local in_plan = book.in_plan or book.user_subscription or book.subscription
                     or badges.in_user_plan == 1 or badges.user_subscription == 1
+                    or badges.subscription == 1
     local purchased = book.purchased or badges.purchased == 1
 
     if in_plan then
