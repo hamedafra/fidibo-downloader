@@ -132,11 +132,14 @@ local function fetchAndDecrypt(item, target, opts)
         return { error = "uuid کتاب پیدا نشد — یک بار «بروزرسانی» بزنید" }
     end
 
-    -- 1. receive.  A 401 here means the token aged out; ensureAuth in the
-    -- parent normally catches it first, but a slow download can outlive it.
+    -- 1. receive.  A 401 here means the token aged out (or another login on
+    -- the same device uuid killed it — single-session semantics); ensureAuth
+    -- in the parent normally catches it first, but a slow download can
+    -- outlive it.  `force`: the server just rejected this very token, so its
+    -- expiry claim is worthless.
     local recv, err, resp = Api.receive(uuid, opts.sample, 120)
     if not recv and Api.isUnauthorized(resp) then
-        local token, aerr = Api.ensureAuth(60)
+        local token, aerr = Api.ensureAuth(60, true)
         if not token then return { error = tostring(aerr), auth_expired = true } end
         recv, err, resp = Api.receive(uuid, opts.sample, 120)
     end

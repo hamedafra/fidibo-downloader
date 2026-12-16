@@ -361,18 +361,20 @@ end
 
 --------------------------------------------------------------- 3. login state
 
--- The token the plugin itself stored (its own config.lua), or one pushed to
--- /mnt/us/koreader/.fid_session for a probe run before the first UI login.
+-- The token the plugin itself stored (its own config.lua) — first, because
+-- that is the live session; a UI login rotates it, and the file pushed to
+-- /mnt/us/koreader/.fid_session for pre-login probe runs goes stale then.
+-- The file is only the fallback for a device that never logged in.
 local function session_token()
     local Config = require("fidibo.config")
     Config.load()
+    if Config.getToken() then return Config.getToken(), "plugin config" end
     local f = io.open("/mnt/us/koreader/.fid_session", "r")
     if f then
         local t = f:read("a"):gsub("%s+$", "")
         f:close()
         if #t > 100 then return t, "file" end
     end
-    if Config.getToken() then return Config.getToken(), "plugin config" end
     return nil
 end
 

@@ -249,6 +249,7 @@ function M.install(opts)
     local base_time = os.time()
     package.loaded["socket"] = {
         gettime = function() return base_time + (os.clock() % 1000) / 1000 end,
+        sleep = function(s) os.execute("sleep " .. tostring(s or 0)) end,
     }
 
     package.loaded["ltn12"] = {

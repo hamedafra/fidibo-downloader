@@ -429,9 +429,14 @@ end
 --- expiry, else a refresh, else a full re-login on the stored credentials.
 --- Call it in the parent — the screens do, before forking — because a refresh
 --- inside a child would only update the config file, not the parent's memory.
+---
+--- `force` is for the caller that just ate a **401**: the expiry claim means
+--- nothing then, and a token that is dead-but-unexpired (another login on the
+--- same device uuid invalidates it well before its `exp`) would otherwise be
+--- returned as-is, forever.
 --@return string|nil token, string|nil error
-function M.ensureAuth(timeout)
-    if M.tokenFresh() then return Config.getToken() end
+function M.ensureAuth(timeout, force)
+    if not force and M.tokenFresh() then return Config.getToken() end
     logger.dbg("api: token stale — refreshing")
     local info = M.refresh(timeout)
     if info then
@@ -560,65 +565,115 @@ end
 
 --------------------------------------------------------------- download
 
+--- The server's own sentence out of an error envelope, when there is one.
+local function envelope_message(body)
+    if not body or body == "" then return nil end
+    local ok, o = pcall(JSON.decode, body)
+    if ok and type(o) == "table" then
+        local msg = M.message(o)
+        if msg and msg ~= "خطای ناشناخته" then return msg end
+    end
+    return nil
+end
+
 --- Stream a URL into `path`.  The download_link 302s to a signed CDN url, and
 --- the redirect is followed **by hand**: LuaSocket's own `redirect = true`
 --- re-issues it in a way the CDN gateway answers with a bare `HTTP 400` —
 --- found on the device, where the same request done hop by hop, with the same
 --- headers, downloads fine (1.5 MB, byte-identical).  Hop one takes the
 --- headers and the `Location`; hop two streams the file.
+---
+--- Three tries, because the CDN is eventually consistent: a freshly minted
+--- signature (or a freshly written object) answers `HTTP 400 InvalidArgument`
+--- from the backends that do not have it yet, and the same url succeeds a
+--- minute later — watched live on 2026-12-16, where five books' downloads
+--- flipped from 400 to 200 over half an hour with nothing but time passing.
+--- The api hop can be flaky the same way right after a login (a 404
+--- «محتوا برای کاربر یافت نشد» that answers 302 on the next try), so both
+--- hops are inside the loop, and a non-3xx api answer keeps **its own
+--- Persian sentence** instead of a bare status.
 --@return table { bytes, error }
 function M.downloadTo(url, path, timeout)
     timeout = timeout or 300
-    local r1 = M.request({
-        url = url,
-        method = "GET",
-        headers = headers_for(Config.getToken()),
-        redirect = false,
-        timeout = timeout,
-    })
-    if r1.error then return { error = r1.error, bytes = 0 } end
-
-    local status = r1.status
-    if type(status) == "number" and status >= 300 and status < 400 then
-        local loc
-        for k, v in pairs(r1.headers or {}) do
-            if type(k) == "string" and k:lower() == "location" then loc = v end
+    local last = "no attempt"
+    for attempt = 1, 3 do
+        local r1 = M.request({
+            url = url,
+            method = "GET",
+            headers = headers_for(Config.getToken()),
+            redirect = false,
+            timeout = timeout,
+        })
+        if r1.error then
+            last = r1.error
+        else
+            local status = r1.status
+            local loc
+            if type(status) == "number" and status >= 300 and status < 400 then
+                for k, v in pairs(r1.headers or {}) do
+                    if type(k) == "string" and k:lower() == "location" then loc = v end
+                end
+            end
+            if loc then
+                local f, ferr = io.open(path, "wb")
+                if not f then
+                    last = "cannot open " .. path .. ": " .. tostring(ferr)
+                else
+                    local bytes = 0
+                    local sink = function(chunk)
+                        if chunk and chunk ~= "" then
+                            bytes = bytes + #chunk
+                            f:write(chunk)
+                        end
+                        return 1
+                    end
+                    local r = M.request({
+                        url = loc,
+                        method = "GET",
+                        headers = headers_for(Config.getToken()),
+                        sink = sink,
+                        redirect = false,
+                        timeout = timeout,
+                    })
+                    f:close()
+                    if r.error then
+                        last = r.error
+                        os.remove(path)
+                    elseif type(r.status) == "number" and r.status >= 200 and r.status < 300 then
+                        return { bytes = bytes, status = r.status }
+                    else
+                        -- the failure body is small; its first bytes carry the
+                        -- reason ("Code":"InvalidArgument" or the Persian message)
+                        local head = ""
+                        local g = io.open(path, "rb")
+                        if g then head = g:read(200) or ""; g:close() end
+                        os.remove(path)
+                        last = ("HTTP %s"):format(tostring(r.status))
+                        local code = head:match('"Code":"([^"]+)"')
+                            or head:match('"error":"([^"]+)"')
+                            or head:match('"message":"([^"]+)"')
+                        if code then last = last .. " — " .. code end
+                    end
+                end
+            elseif type(status) == "number" and status >= 400 then
+                last = ("HTTP %s"):format(tostring(status))
+                local msg = envelope_message(r1.body)
+                if msg then last = last .. " — " .. msg end
+            else
+                last = "HTTP " .. tostring(status) .. " without Location"
+            end
         end
-        if not loc then
-            return { error = "HTTP " .. tostring(status) .. " without Location",
-                     bytes = 0, status = status }
+        logger.warn("api: download attempt", attempt, "failed —", tostring(last))
+        if attempt < 3 then
+            -- propagation is measured in minutes, not milliseconds: a short
+            -- wait, then a longer one
+            socket.sleep(attempt == 1 and 3 or 12)
         end
-        url = loc
     end
-
-    local f, err = io.open(path, "wb")
-    if not f then return { error = "cannot open " .. path .. ": " .. tostring(err) } end
-    local bytes = 0
-    local sink = function(chunk)
-        if chunk and chunk ~= "" then
-            bytes = bytes + #chunk
-            f:write(chunk)
-        end
-        return 1
+    if last:find("InvalidArgument") then
+        last = last .. " — CDN هنوز فایل را آماده نکرده؛ چند دقیقه بعد دوباره بزنید"
     end
-    local r = M.request({
-        url = url,
-        method = "GET",
-        headers = headers_for(Config.getToken()),
-        sink = sink,
-        redirect = false,
-        timeout = timeout,
-    })
-    f:close()
-    if r.error then
-        os.remove(path)
-        return { error = r.error, bytes = bytes }
-    end
-    if type(r.status) ~= "number" or r.status < 200 or r.status >= 300 then
-        os.remove(path)
-        return { error = "HTTP " .. tostring(r.status), bytes = bytes, status = r.status }
-    end
-    return { bytes = bytes, status = r.status }
+    return { error = last, bytes = 0 }
 end
 
 return M
