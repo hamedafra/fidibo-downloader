@@ -491,14 +491,18 @@ This is also (almost certainly) why the app wins: it receives the link when
 the book page opens — the warm-up starts before the tap — and its own fetch
 runs through dio, not LuaSocket carrying the full api header set.
 
-**The plugin's answer (0.1.1)** — two layers:
+**The plugin's answer (0.1.1)**: **`fetchAndDecrypt` prepares the link
+before fetching it** — receive → hop1 → `Api.probeCDN` (one byte, the
+download's own shape) every 20 s until the CDN answers 200/206, up to
+45 min, the cancellable child keeping the log honest.  A warm signature
+passes in one probe; a cold one **waits inside the download** instead of
+failing it, so one tap always lands.  (A details-open early receive was
+tried first — the app-parity reasoning — and removed: a «آماده‌سازی لینک
+دانلود…» toast over the description every time a book opened, while the
+tap already handles the cold window.  Opening a book opens it.)
 
-- `Api.warmup` — the book-details dialog fires it when a book opens (the
-  app's parity point): receive → hop1 → a **one-byte probe of hop2**
-  (`Range: bytes=0-0`, no Authorization; the CDN answers **206**).  Per
-  uuid, once per 45 min per process.
-- **`fetchAndDecrypt` prepares the link before fetching it**: hop1 →
-  `Api.probeCDN` every 20 s until the CDN answers 200/206 — up to 45 min,
-  the child stays cancellable, the log honest.  A warm signature passes in
-  one probe; a cold one now **waits inside the download** instead of
-  failing it, so one tap always lands.
+One more race the night left behind: the **first** receive of a fresh
+content answers fine, but its link's hop1 can be a bare **404** for a
+moment (the download link resource materialises asynchronously); the next
+receive — the app does two, page-open and tap — mints a working one.  The
+plugin never notices: the tap's own receive is always the second.

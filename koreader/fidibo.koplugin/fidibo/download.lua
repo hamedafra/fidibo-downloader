@@ -311,7 +311,9 @@ function M.run(plugin, item, opts)
             os.remove(tmp)
             M.errorMessage("لغو شد.")
         end,
-        "در حال دریافت کتاب…"
+        -- honest during both phases: the link preparation can outlast the
+        -- fetch itself (a cold signature warms in 15-45 min)
+        "آماده‌سازی و دریافت کتاب…"
     )
 end
 
