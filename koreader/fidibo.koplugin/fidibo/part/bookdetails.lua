@@ -1109,6 +1109,32 @@ function M.open(plugin, item, ctx, force)
     end, nil, "در حال دریافت مشخصات…")
 end
 
+--- uuids whose download link was received (and therefore whose CDN
+--- signature started warming) within the last 45 minutes, this process only.
+local warmed_at = {}
+
+--- **The early receive — app parity.**  Opening a book's details mints its
+--- signed url the way the Fidibo app does when its book page opens, so the
+--- download tap finds a signature that has been warming while the reader
+--- looked at the description — instead of one minutes old and cold
+--- (`400 InvalidArgument` until it warms; `Api.warmup`).  Silent otherwise:
+--- the result only lands in the log, and a book opened again within 45
+--- minutes does not re-fire.
+function M.warmLink(dialog)
+    local book = dialog and (dialog.api_book or dialog.item) or {}
+    local uuid = book.uuid
+    if type(uuid) ~= "string" or uuid == "" then return end
+    local now = os.time()
+    if (warmed_at[uuid] or 0) > now - 2700 then return end
+    warmed_at[uuid] = now
+    Async.run(function()
+        return { Api.warmup(uuid) }
+    end, function(res)
+        local ok, note = (res or {})[1], (res or {})[2]
+        logger.dbg("book: warmup", uuid, ok and "ok" or "no", tostring(note))
+    end, nil, "آماده‌سازی لینک دانلود…")
+end
+
 --- Paint it.  Cover fetching stays asynchronous inside `_buildCoverComponent`
 --- so opening the dialog never blocks the UI loop.
 function M.show(plugin, item, details, ctx)
@@ -1120,6 +1146,7 @@ function M.show(plugin, item, details, ctx)
     }
     UIManager:show(dialog)
     logger.dbg("book: opened", tostring(item.id))
+    M.warmLink(dialog)
     return dialog
 end
 

@@ -423,6 +423,12 @@ else
 
             section("live — the whole chain")
 
+            -- the early receive: a one-byte probe of the chain, hop2 without
+            -- Authorization.  The probe may answer 400 — a cold signature is
+            -- the expected first answer; what matters is that it ran.
+            local wok, wnote = Api.warmup("1721ff2d-b4a8-43ca-82f2-397ad110c82e", 20)
+            ok("warmup ran", wok == true, tostring(wnote))
+
             local recv, rerr = Api.receive("1721ff2d-b4a8-43ca-82f2-397ad110c82e", nil, 120)
             local r0 = recv and recv[1]
             ok("receive", r0 and r0.download_password ~= nil,

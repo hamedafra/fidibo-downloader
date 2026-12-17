@@ -563,6 +563,62 @@ function M.receive(uuid, sample, timeout)
         query, Config.getToken(), timeout or 60)
 end
 
+--- **The early receive — app parity.**  The api caches the signed url per
+--- content for an hour, and a freshly minted one is **cold**: every client
+--- answers `400 InvalidArgument` from the CDN until it warms (~15-45 min —
+--- see the watch in downloadTo).  The Fidibo app receives the link when the
+--- book page opens, so the tap on download usually finds a warm url; the
+--- plugin used to receive it at the tap itself and eat the cold window.
+--- `warmup` does what the app's early receive does, plus a one-byte probe of
+--- hop2 (Range 0-0, no Authorization — the same shape the download uses).
+--- It never fails the caller: a cold 400 from the probe **is** the expected
+--- first answer; the point is that the clock started.  `receive` is
+--- idempotent («محتوا با موفقیت به کتابخانه کاربر اضافه شد»), so calling it
+--- for any opened book is harmless.
+--@return boolean ok, string note (for the log)
+function M.warmup(contentUUID, timeout)
+    timeout = timeout or 8
+    local recv, rerr = M.receive(contentUUID, nil, timeout)
+    if not recv then
+        return false, ("receive: %s"):format(tostring(rerr))
+    end
+    local r0 = (type(recv) == "table" and recv[1]) or recv
+    local link = r0 and r0.download_link
+    if not link then
+        return false, "receive: no download_link"
+    end
+    local r1 = M.request({
+        url = link, method = "GET",
+        headers = headers_for(Config.getToken()),
+        redirect = false, timeout = timeout,
+    })
+    local loc
+    if type(r1.status) == "number" and r1.status >= 300 and r1.status < 400 then
+        for k, v in pairs(r1.headers or {}) do
+            if type(k) == "string" and k:lower() == "location" then loc = v end
+        end
+    end
+    if not loc then
+        return false, ("hop1: %s"):format(tostring(r1.error or r1.status))
+    end
+    -- The probe: a byte of hop2, no Authorization, sink that stops at 64 KB
+    -- in case the gateway ignores the Range.
+    local got = 0
+    local r2 = M.request({
+        url = loc, method = "GET",
+        headers = headers_for(nil, { ["Range"] = "bytes=0-0" }),
+        sink = function(chunk)
+            if chunk and chunk ~= "" then got = got + #chunk end
+            return (got < 65536) and 1 or 0
+        end,
+        redirect = false, timeout = timeout,
+    })
+    if r2.error then
+        return true, ("probe: %s"):format(tostring(r2.error))
+    end
+    return true, ("probe hop2: %s"):format(tostring(r2.status))
+end
+
 --------------------------------------------------------------- download
 
 --- The server's own sentence out of an error envelope, when there is one.
