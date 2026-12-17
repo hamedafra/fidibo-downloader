@@ -353,6 +353,49 @@ do
     ok("item cache round trip", got and got.uuid == rec.uuid)
 end
 
+section("store — the pixel sanity guard")
+
+do
+    -- a 5143×7200 cover (148 MB decoded) crashed the reader twice on
+    -- 2026-12-17 inside ImageWidget's 8 MiB cache: lru.lua:122,
+    -- "not enough storage for cache"
+    local function be32(n)
+        return string.char(math.floor(n / 16777216) % 256, math.floor(n / 65536) % 256,
+                           math.floor(n / 256) % 256, n % 256)
+    end
+    local function sof_jpeg(w, h)
+        return "\255\216\255\224\0\16JFIF\0\1\1\0\0\1\0\1\0\0"
+            .. "\255\192\0\17\8"
+            .. string.char(math.floor(h / 256), h % 256, math.floor(w / 256), w % 256)
+            .. "\3\0\1\0\1\0\1\0"
+    end
+    local function png(w, h)
+        return "\137PNG\r\n\032\n" .. "\0\0\0\13IHDR" .. be32(w) .. be32(h) .. "\8\2\0\0\0"
+    end
+    local function wf(p, s)
+        local f = io.open(p, "wb"); f:write(s); f:close()
+    end
+    local dir = Store.CACHE_DIR
+    local big, small, pngf = dir .. "/dims_big.jpg", dir .. "/dims_small.jpg", dir .. "/dims_png.png"
+    wf(big, sof_jpeg(5143, 7200)); wf(small, sof_jpeg(574, 900)); wf(pngf, png(600, 800))
+    local bw, bh = Store.coverPixels(big)
+    ok("coverPixels jpeg", bw == 5143 and bh == 7200, tostring(bw) .. "x" .. tostring(bh))
+    ok("coverTooBig jpeg", Store.coverTooBig(big) == true)
+    local sw, sh = Store.coverPixels(small)
+    ok("coverPixels small jpeg", sw == 574 and sh == 900, tostring(sw) .. "x" .. tostring(sh))
+    ok("coverTooBig small", Store.coverTooBig(small) == false)
+    local pw, ph = Store.coverPixels(pngf)
+    ok("coverPixels png", pw == 600 and ph == 800, tostring(pw) .. "x" .. tostring(ph))
+
+    -- and the guard where it matters: the cached-cover read
+    local cbig, csmall = Store.coverPath(999001), Store.coverPath(999002)
+    wf(cbig, sof_jpeg(5143, 7200)); wf(csmall, sof_jpeg(574, 900))
+    ok("getCachedCover rejects the giant", Store.getCachedCover(999001) == nil,
+       tostring(Store.getCachedCover(999001)))
+    ok("getCachedCover keeps the normal one", Store.getCachedCover(999002) == csmall)
+    for _, p in ipairs({ big, small, pngf, cbig, csmall }) do os.remove(p) end
+end
+
 --------------------------------------------------------------- live checks
 
 if only_local then

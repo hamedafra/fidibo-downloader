@@ -50,15 +50,84 @@ end
 
 --------------------------------------------------------------- covers
 
+--- **Pixel sanity.**  ImageWidget decodes covers into an **8 MiB** LRU cache
+--- (frontend/ffi/lru.lua), and an image bigger than the whole cache kills the
+--- reader on the spot: `makeFreeSpace` evicts everything and still does not
+--- fit, so the `assert(oldest, "not enough storage for cache")` at lru.lua:122
+--- fires inside a paint handler and takes KOReader down with it.  A **5143 ×
+--- 7200** cover (148 MB decoded) did exactly that, twice on 2026-12-17, in
+--- the تاریخ ایران category.  The rows paint ~120 px; anything over 1.5 Mpx
+--- (≈6 MB decoded — three quarters of the cache on its own) becomes the
+--- letter tile instead, and never reaches the disk in the first place.
+local MAX_COVER_PIXELS = 1500000
+
+local dims_cache = {}
+
+--- Width and height straight out of a jpeg or png header — markers only, no
+--- decoding.  nil when the shape is unknown (webp, truncated): the caller
+--- lets those through rather than hide a cover over a format it cannot read.
+--@return number|nil w, number|nil h
+function M.coverPixels(path)
+    local seen = dims_cache[path]
+    if seen then return seen[1], seen[2] end
+    local f = io.open(path, "rb")
+    if not f then return nil end
+    local head = f:read(131072) or ""
+    f:close()
+    local function be16(s, o) return s:byte(o) * 256 + s:byte(o + 1) end
+    local function be32(s, o)
+        return s:byte(o) * 16777216 + s:byte(o + 1) * 65536
+             + s:byte(o + 2) * 256 + s:byte(o + 3)
+    end
+    local w, h
+    if head:sub(1, 8) == "\137PNG\r\n\032\n" and #head >= 24 then
+        w, h = be32(head, 17), be32(head, 21)
+    elseif head:sub(1, 2) == "\255\216" then
+        -- walk the markers to the first frame header (SOF0..SOF3)
+        local i = 3
+        while i + 9 <= #head do
+            if head:byte(i) ~= 255 then
+                i = i + 1
+            else
+                local m = head:byte(i + 1)
+                if m == 255 then
+                    i = i + 1                       -- a fill byte
+                elseif m == 0 or m == 1 or (m >= 0xD0 and m <= 0xD9) then
+                    i = i + 2                       -- stands alone
+                else
+                    if m >= 0xC0 and m <= 0xC3 then
+                        -- the frame header is precision, height, width
+                        w, h = be16(head, i + 7), be16(head, i + 5)
+                        break
+                    end
+                    i = i + 2 + be16(head, i + 2)   -- skip the segment
+                end
+            end
+        end
+    end
+    if w and h and w > 0 and h > 0 then dims_cache[path] = { w, h } end
+    return w, h
+end
+
+--- Over the cache's knee?  Unknown shapes pass — better one odd cover than
+--- hiding every webp.
+function M.coverTooBig(path)
+    local w, h = M.coverPixels(path)
+    if not (w and h) then return false end
+    return w * h > MAX_COVER_PIXELS
+end
+
 function M.coverPath(id)
     return ("%s/%s.jpg"):format(M.COVER_DIR, tostring(id))
 end
 
---- The cached cover, or nil.  A zero-byte file is treated as a miss.
+--- The cached cover, or nil.  A zero-byte file is treated as a miss, and so
+--- is one too big to survive ImageWidget's cache (the row paints its letter).
 function M.getCachedCover(id)
     local path = M.coverPath(id)
     local attr = lfs.attributes(path)
-    if attr and attr.mode == "file" and attr.size and attr.size > 0 then
+    if attr and attr.mode == "file" and attr.size and attr.size > 0
+            and not M.coverTooBig(path) then
         return path
     end
     return nil
@@ -69,11 +138,23 @@ function M.fetchCover(id, url)
     if not url then return nil end
     mkdir(M.COVER_DIR)
     local path = M.coverPath(id)
+    -- A cover once measured over the limit never comes back: the row paints
+    -- its letter, and without this marker every menu open would re-download
+    -- the megabyte the guard then throws away.
+    local skip = path .. ".skip"
+    if lfs.attributes(skip, "mode") == "file" then return nil end
     local tmp = path .. ".part"
     local r = Api.downloadTo(url, tmp, 30)
     if r.error or not r.bytes or r.bytes == 0 then
         logger.warn("store: cover fetch failed", tostring(id), tostring(r.error))
         os.remove(tmp)
+        return nil
+    end
+    if M.coverTooBig(tmp) then
+        logger.dbg("store: cover skipped — bigger than the image cache can hold")
+        os.remove(tmp)
+        local g = io.open(skip, "wb")
+        if g then g:close() end
         return nil
     end
     os.rename(tmp, path)
