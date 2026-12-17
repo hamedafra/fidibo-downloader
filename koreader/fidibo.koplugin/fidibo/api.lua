@@ -587,39 +587,51 @@ function M.warmup(contentUUID, timeout)
     if not link then
         return false, "receive: no download_link"
     end
-    local r1 = M.request({
+    local loc, lerr = M.cdnLocation(link, timeout)
+    if not loc then return false, tostring(lerr) end
+    local st, perr = M.probeCDN(loc, timeout)
+    if perr then return true, ("probe: %s"):format(tostring(perr)) end
+    return true, ("probe hop2: %s"):format(tostring(st))
+end
+
+--------------------------------------------------------------- download
+
+--- **hop1**: the receive link 302s to the signed CDN url — the Location is
+--- the url both the warm-up probe and the download itself use.
+--@return string|nil loc, string|nil err
+function M.cdnLocation(link, timeout)
+    local r = M.request({
         url = link, method = "GET",
         headers = headers_for(Config.getToken()),
-        redirect = false, timeout = timeout,
+        redirect = false, timeout = timeout or 60,
     })
-    local loc
-    if type(r1.status) == "number" and r1.status >= 300 and r1.status < 400 then
-        for k, v in pairs(r1.headers or {}) do
-            if type(k) == "string" and k:lower() == "location" then loc = v end
+    if r.error then return nil, r.error end
+    if type(r.status) == "number" and r.status >= 300 and r.status < 400 then
+        for k, v in pairs(r.headers or {}) do
+            if type(k) == "string" and k:lower() == "location" then return v end
         end
+        return nil, ("hop1: HTTP %s without Location"):format(tostring(r.status))
     end
-    if not loc then
-        return false, ("hop1: %s"):format(tostring(r1.error or r1.status))
-    end
-    -- The probe: a byte of hop2, no Authorization, sink that stops at 64 KB
-    -- in case the gateway ignores the Range.
+    return nil, ("hop1: HTTP %s"):format(tostring(r.status))
+end
+
+--- **hop2 probe**: one byte of the CDN url — `Range: bytes=0-0`, no
+--- Authorization, the same shape the download hop takes.  `200`/`206` =
+--- the signature is warm; `400` = cold, and it warms on its own clock.
+--@return number|nil status, string|nil err
+function M.probeCDN(loc, timeout)
     local got = 0
-    local r2 = M.request({
+    local r = M.request({
         url = loc, method = "GET",
         headers = headers_for(nil, { ["Range"] = "bytes=0-0" }),
         sink = function(chunk)
             if chunk and chunk ~= "" then got = got + #chunk end
             return (got < 65536) and 1 or 0
         end,
-        redirect = false, timeout = timeout,
+        redirect = false, timeout = timeout or 30,
     })
-    if r2.error then
-        return true, ("probe: %s"):format(tostring(r2.error))
-    end
-    return true, ("probe hop2: %s"):format(tostring(r2.status))
+    return r.status, r.error
 end
-
---------------------------------------------------------------- download
 
 --- The server's own sentence out of an error envelope, when there is one.
 local function envelope_message(body)

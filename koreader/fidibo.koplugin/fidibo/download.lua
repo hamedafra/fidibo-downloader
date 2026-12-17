@@ -173,6 +173,38 @@ local function fetchAndDecrypt(item, target, opts)
     if r0.content_type == "audiobook" then ext = "epub" end -- audio not handled yet
     local tmp = target .. M.TEMP_SUFFIX
 
+    -- 2.5. **Prepare the link before fetching it.**  The api caches the
+    -- signed url for an hour and a freshly minted one is **cold**: every
+    -- client answers `400 InvalidArgument` from the CDN until it warms —
+    -- 15-45 minutes, watched live on 2026-12-16.  The app hides this
+    -- because its book page receives the link minutes before the download
+    -- tap; the plugin receives at the tap itself.  So: probe hop2 (one
+    -- byte, the download's own shape) until the CDN accepts it.  A warm
+    -- signature passes in one probe; a cold one keeps this child alive —
+    -- cancellable — with the log honest about the wait.  45 minutes is
+    -- the observed worst; past that the message tells the truth.
+    if not opts.no_warmup then
+        local t0 = os.time()
+        local loc, lerr = Api.cdnLocation(link, 60)
+        if not loc then
+            logger.warn("download: hop1 before the fetch —", tostring(lerr))
+        else
+            while true do
+                local st, perr = Api.probeCDN(loc, 30)
+                if st == 200 or st == 206 then
+                    logger.dbg("download: link ready after", os.time() - t0, "s")
+                    break
+                end
+                local spent = os.time() - t0
+                if spent > 2700 then
+                    return { error = "CDN بعد از ۴۵ دقیقه لینک را آماده نکرد — دوباره بزنید" }
+                end
+                logger.dbg("download: warming —", tostring(st or perr), spent, "s")
+                os.execute("sleep 20")
+            end
+        end
+    end
+
     logger.dbg("download: fetching", link:sub(1, 90))
     local r = Api.downloadTo(link, tmp, 600)
     if r.error then

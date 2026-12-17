@@ -435,6 +435,15 @@ else
                (r0 and r0.state or rerr))
 
             if r0 and r0.download_password then
+                -- the link preparation: hop1 → Location, then the one-byte
+                -- probe — warm answers 200/206, cold answers 400
+                local loc, lerr = Api.cdnLocation(r0.download_link, 60)
+                ok("cdnLocation", loc ~= nil, tostring(lerr))
+                if loc then
+                    local st, perr = Api.probeCDN(loc, 30)
+                    ok("probeCDN answered", st ~= nil, tostring(st or perr))
+                end
+
                 os.execute("mkdir -p /tmp/fid_smoke_out")
                 local target = "/tmp/fid_smoke_out/azadaran.epub"
                 os.remove(target)
@@ -447,7 +456,10 @@ else
                          .. "1721ff2d-b4a8-43ca-82f2-397ad110c82e/"
                          .. "add5b345-b228-48cf-872f-d8f37de377bd.jpg",
                 }
-                local res = Download._fetchAndDecrypt(item, target, {})
+                -- no_warmup: the readiness loop is tested by cdnLocation /
+                -- probeCDN above; here the suite must not sit through a cold
+                -- window if this book's signature happens to be one
+                local res = Download._fetchAndDecrypt(item, target, { no_warmup = true })
                 ok("fetchAndDecrypt", res and res.path ~= nil,
                    res and (res.error or tostring(res.sections)))
                 if res and res.path then

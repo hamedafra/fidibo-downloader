@@ -491,10 +491,14 @@ This is also (almost certainly) why the app wins: it receives the link when
 the book page opens — the warm-up starts before the tap — and its own fetch
 runs through dio, not LuaSocket carrying the full api header set.
 
-**The plugin's answer (0.1.1):** `Api.warmup` — the book-details dialog
-fires it when a book opens (the app's parity point: the app receives when
-its book page opens): receive → hop1 → a **one-byte probe of hop2**
-(`Range: bytes=0-0`, no Authorization; the CDN answers **206**).  Per uuid,
-once per 45 min per process.  A cold 400 from the probe is the expected
-first answer — the point is that the clock started while the reader looks
-at the description.
+**The plugin's answer (0.1.1)** — two layers:
+
+- `Api.warmup` — the book-details dialog fires it when a book opens (the
+  app's parity point): receive → hop1 → a **one-byte probe of hop2**
+  (`Range: bytes=0-0`, no Authorization; the CDN answers **206**).  Per
+  uuid, once per 45 min per process.
+- **`fetchAndDecrypt` prepares the link before fetching it**: hop1 →
+  `Api.probeCDN` every 20 s until the CDN answers 200/206 — up to 45 min,
+  the child stays cancellable, the log honest.  A warm signature passes in
+  one probe; a cold one now **waits inside the download** instead of
+  failing it, so one tap always lands.
