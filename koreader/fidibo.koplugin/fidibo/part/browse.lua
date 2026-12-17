@@ -205,11 +205,15 @@ end
 
 --- The «دسته‌بندی‌ها» submenu: the five doors, each opening its tree.
 ---
---- First open, no cache: fetched **in place**, the way Taaghche's does it —
---- the doors list is 2 KB, one request, and the menu is built with the tree
---- already in hand.  The «دریافت دسته‌بندی‌ها» row below is only the fallback
---- for when that fetch fails, exactly like طاقچه's.  Each door's own tree
---- stays lazy (60 KB apiece, one is ever needed) and is cached 24 h.
+--- Everything is fetched **in place**, the way Taaghche's does it: the doors
+--- list is 2 KB, and each door's tree is 0.3-60 KB from a fast endpoint —
+--- the whole menu is built with every tree already in hand, so a tap on
+--- «کتاب الکترونیکی» **opens the tree**, not a «دریافت شد، دوباره منو را باز
+--- کنید» apology.  (The lazy version made the reader reopen the menu after
+--- every door; the trees are cached 24 h, so the blocking fetches only
+--- happen once a day per door, and usually for none at all.)  The
+--- «دریافت دسته‌بندی‌ها» row below is only the fallback for when the doors
+--- fetch itself fails — offline, or a dead endpoint.
 function M.categoryMenu(plugin, touch_menu)
     local doors = Store.getLvlZero(false)
     if not doors then
@@ -230,9 +234,12 @@ function M.categoryMenu(plugin, touch_menu)
                             local o, err = Store.lvlZero(true)
                             if not o then return { error = err } end
                             return o
-                        end, function(o)
-                            UI.info(("دسته‌بندی‌ها دریافت شد (%s). دوباره منو را باز کنید.")
-                                :format(UI.faDigits(#o)), 4)
+                        end, function()
+                            -- in place: the doors are cached now, and the
+                            -- menu rebuilds itself with them — no reopening
+                            if touch_menu and touch_menu.updateItems then
+                                touch_menu:updateItems()
+                            end
                         end, function(err)
                             UI.err("دریافت دسته‌بندی‌ها ناموفق: " .. tostring(err))
                         end, nil, "در حال دریافت دسته‌بندی‌ها…")
@@ -240,6 +247,18 @@ function M.categoryMenu(plugin, touch_menu)
                 end,
             },
         }
+    end
+
+    -- Trees whose cache is stale or missing are fetched **here**, in place:
+    -- `Store.cats` saves what it gets and falls back to its own stale copy
+    -- on a failure, so a dead endpoint degrades to the fetch-row below
+    -- rather than an error.
+    if NetworkMgr:isConnected() then
+        for _, door in ipairs(doors) do
+            if type(door.slug) == "string" and #sortCats(Store.getCats(door.slug, false)) == 0 then
+                Store.cats(door.slug, true)
+            end
+        end
     end
 
     local rows = {}
