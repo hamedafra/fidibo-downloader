@@ -55,16 +55,12 @@ end
 
 --------------------------------------------------------------- covers
 
---- **Pixel sanity.**  ImageWidget decodes covers into an **8 MiB** LRU cache
---- (frontend/ffi/lru.lua), and an image bigger than the whole cache kills the
---- reader on the spot: `makeFreeSpace` evicts everything and still does not
---- fit, so the `assert(oldest, "not enough storage for cache")` at lru.lua:122
---- fires inside a paint handler and takes KOReader down with it.  A **5143 ×
---- 7200** cover (148 MB decoded) did exactly that, twice on 2026-12-17, in
---- the تاریخ ایران category.  The rows paint ~120 px; anything over 1.5 Mpx
---- (≈6 MB decoded — three quarters of the cache on its own) becomes the
---- letter tile instead, and never reaches the disk in the first place.
-local MAX_COVER_PIXELS = 1500000
+--- **Pixel sanity.**  Thumbnails and book-details covers now decode directly at
+--- their display size (`scale_factor = nil` via `Store.fitSize`), so normal
+--- high-res covers (1339×1875, even 5143×7200) only put ~30–150 KB in KOReader's
+--- 8 MiB ImageCache instead of the full decoded bitmap.  Keep a generous bomb
+--- ceiling (40 Mpx) only against corrupted/malicious decompression bombs.
+local MAX_COVER_PIXELS = 40000000
 
 local dims_cache = {}
 
@@ -141,12 +137,24 @@ function M.coverPixels(path)
     return w, h
 end
 
---- Over the cache's knee?  Unknown shapes pass — better one odd cover than
---- hiding every webp.
+--- Over the bomb ceiling?  Unknown shapes pass.
 function M.coverTooBig(path)
     local w, h = M.coverPixels(path)
     if not (w and h) then return false end
     return w * h > MAX_COVER_PIXELS
+end
+
+--- Aspect-ratio-preserving target dimensions inside (max_w, max_h).
+--- Passing these to ImageWidget with `scale_factor = nil` makes KOReader decode
+--- and cache the cover directly at thumbnail size instead of full resolution.
+function M.fitSize(path, max_w, max_h)
+    local w, h = M.coverPixels(path)
+    if not (w and h and w > 0 and h > 0) then
+        return max_w, max_h
+    end
+    local scale = math.min(max_w / w, max_h / h)
+    return math.max(1, math.floor(w * scale + 0.5)),
+           math.max(1, math.floor(h * scale + 0.5))
 end
 
 function M.coverPath(id)
@@ -176,7 +184,7 @@ function M.fetchCover(id, url)
     local skip = path .. ".skip"
     if lfs.attributes(skip, "mode") == "file" then return nil end
     local tmp = path .. ".part"
-    local r = Api.downloadTo(url, tmp, 30)
+    local r = Api.downloadCover(url, tmp, 20)
     if r.error or not r.bytes or r.bytes == 0 then
         logger.warn("store: cover fetch failed", tostring(id), tostring(r.error))
         os.remove(tmp)

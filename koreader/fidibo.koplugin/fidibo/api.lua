@@ -804,4 +804,59 @@ function M.downloadTo(url, path, timeout, warmed_loc)
     return { error = last, bytes = 0 }
 end
 
+--- Stream a public CDN cover image straight into `path` with only a bare
+--- `User-Agent`.  `cdn.fidibo.com` fronts Ceph RGW (S3), which answers
+--- `HTTP 400 InvalidArgument` on cold cache misses if `Authorization: Bearer`
+--- is sent; skipping auth/app headers fixes cold covers and avoids the 26 s
+--- retry stall inside `downloadTo` that starved the rest of the page batch.
+--@return table { bytes, status, error }
+function M.downloadCover(url, path, timeout)
+    timeout = timeout or 20
+    local last = "no attempt"
+    for attempt = 1, 2 do
+        local f, ferr = io.open(path, "wb")
+        if not f then
+            return { error = "cannot open " .. path .. ": " .. tostring(ferr), bytes = 0 }
+        end
+        local bytes = 0
+        local sink = function(chunk)
+            if chunk and chunk ~= "" then
+                bytes = bytes + #chunk
+                f:write(chunk)
+            end
+            return 1
+        end
+        local r = M.request({
+            url = url,
+            method = "GET",
+            headers = { ["User-Agent"] = M.APP_HEADERS["User-Agent"] },
+            sink = sink,
+            redirect = true,
+            timeout = timeout,
+        })
+        f:close()
+        if r.error then
+            last = tostring(r.error)
+            os.remove(path)
+        elseif type(r.status) == "number" and r.status >= 200 and r.status < 300 then
+            if bytes > 0 then
+                return { bytes = bytes, status = r.status }
+            end
+            os.remove(path)
+            last = "HTTP " .. tostring(r.status) .. " empty body"
+        else
+            os.remove(path)
+            last = "HTTP " .. tostring(r.status)
+            -- 4xx on a cover URL is terminal; don't stall the rest of the batch
+            if type(r.status) == "number" and r.status >= 400 and r.status < 500 then
+                break
+            end
+        end
+        if attempt < 2 then
+            socket.sleep(1)
+        end
+    end
+    return { error = last, bytes = 0 }
+end
+
 return M

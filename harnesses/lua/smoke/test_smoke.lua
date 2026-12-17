@@ -353,12 +353,13 @@ do
     ok("item cache round trip", got and got.uuid == rec.uuid)
 end
 
-section("store — the pixel sanity guard")
+section("store — the pixel sanity guard & fitSize")
 
 do
-    -- a 5143×7200 cover (148 MB decoded) crashed the reader twice on
-    -- 2026-12-17 inside ImageWidget's 8 MiB cache: lru.lua:122,
-    -- "not enough storage for cache"
+    -- ImageWidget is now given Store.fitSize() + scale_factor = nil so KOReader
+    -- scales directly to thumbnail size in TurboJPEG/RenderImage instead of
+    -- caching full-resolution bitmaps in its 8 MiB ImageCache.
+    -- coverTooBig now only blocks decompression bombs (> 40 Mpx).
     local function be32(n)
         return string.char(math.floor(n / 16777216) % 256, math.floor(n / 65536) % 256,
                            math.floor(n / 256) % 256, n % 256)
@@ -383,34 +384,58 @@ do
         local f = io.open(p, "wb"); f:write(s); f:close()
     end
     local dir = Store.CACHE_DIR
-    local big, small, pngf, webpf = dir .. "/dims_big.jpg", dir .. "/dims_small.jpg",
-                                    dir .. "/dims_png.png", dir .. "/dims_webp.webp"
-    wf(big, sof_jpeg(5143, 7200)); wf(small, sof_jpeg(574, 900))
-    wf(pngf, png(2000, 1000)); wf(webpf, webp_vp8x(2000, 1000))
-    local bw, bh = Store.coverPixels(big)
-    ok("coverPixels jpeg", bw == 5143 and bh == 7200, tostring(bw) .. "x" .. tostring(bh))
-    ok("coverTooBig jpeg", Store.coverTooBig(big) == true)
-    local sw, sh = Store.coverPixels(small)
-    ok("coverPixels small jpeg", sw == 574 and sh == 900, tostring(sw) .. "x" .. tostring(sh))
-    ok("coverTooBig small", Store.coverTooBig(small) == false)
+    local bomb, hires, normal, pngf, webpf =
+        dir .. "/dims_bomb.jpg", dir .. "/dims_hires.jpg", dir .. "/dims_normal.jpg",
+        dir .. "/dims_png.png", dir .. "/dims_webp.webp"
+    wf(bomb, sof_jpeg(8000, 6000))      -- 48 Mpx -> bomb
+    wf(hires, sof_jpeg(5143, 7200))     -- 37 Mpx -> allowed (scaled down by fitSize)
+    wf(normal, sof_jpeg(1339, 1875))    -- 2.5 Mpx -> real Fidibo cover (book 200804)
+    wf(pngf, png(2000, 1000))
+    wf(webpf, webp_vp8x(2000, 1000))
+
+    local bw, bh = Store.coverPixels(bomb)
+    ok("coverPixels bomb jpeg", bw == 8000 and bh == 6000, tostring(bw) .. "x" .. tostring(bh))
+    ok("coverTooBig bomb jpeg", Store.coverTooBig(bomb) == true)
+
+    local hw, hh = Store.coverPixels(hires)
+    ok("coverPixels hi-res jpeg", hw == 5143 and hh == 7200, tostring(hw) .. "x" .. tostring(hh))
+    ok("coverTooBig allows 5143x7200", Store.coverTooBig(hires) == false)
+
+    local nw, nh = Store.coverPixels(normal)
+    ok("coverPixels 1339x1875 jpeg", nw == 1339 and nh == 1875, tostring(nw) .. "x" .. tostring(nh))
+    ok("coverTooBig allows 1339x1875", Store.coverTooBig(normal) == false)
+
     local pw, ph = Store.coverPixels(pngf)
     ok("coverPixels real png", pw == 2000 and ph == 1000, tostring(pw) .. "x" .. tostring(ph))
-    ok("coverTooBig real png", Store.coverTooBig(pngf) == true)
+    ok("coverTooBig allows 2000x1000 png", Store.coverTooBig(pngf) == false)
+
     local ww, wh = Store.coverPixels(webpf)
     ok("coverPixels webp VP8X", ww == 2000 and wh == 1000, tostring(ww) .. "x" .. tostring(wh))
-    ok("coverTooBig webp", Store.coverTooBig(webpf) == true)
+    ok("coverTooBig allows 2000x1000 webp", Store.coverTooBig(webpf) == false)
+
     local wmime, wext = Epub.imageType(webp_vp8x(600, 900))
     ok("Epub.imageType detects real webp", wmime == "image/webp" and wext == "webp", tostring(wmime))
     local ew, eh = Epub.imageSize(webp_vp8x(600, 900))
     ok("Epub.imageSize reads webp VP8X", ew == 600 and eh == 900, tostring(ew) .. "x" .. tostring(eh))
 
+    -- fitSize preserves aspect ratio inside thumbnail bounds
+    local fw1, fh1 = Store.fitSize(normal, 120, 180)
+    ok("fitSize portrait", fw1 == 120 and fh1 == 168, tostring(fw1) .. "x" .. tostring(fh1))
+    local fw2, fh2 = Store.fitSize(pngf, 120, 180)
+    ok("fitSize landscape", fw2 == 120 and fh2 == 60, tostring(fw2) .. "x" .. tostring(fh2))
+    local fw3, fh3 = Store.fitSize(dir .. "/nonexistent.jpg", 120, 180)
+    ok("fitSize missing fallback", fw3 == 120 and fh3 == 180, tostring(fw3) .. "x" .. tostring(fh3))
+
+    -- downloadCover entry point exists
+    ok("Api.downloadCover defined", type(Api.downloadCover) == "function")
+
     -- and the guard where it matters: the cached-cover read
-    local cbig, csmall = Store.coverPath(999001), Store.coverPath(999002)
-    wf(cbig, sof_jpeg(5143, 7200)); wf(csmall, sof_jpeg(574, 900))
-    ok("getCachedCover rejects the giant", Store.getCachedCover(999001) == nil,
+    local cbomb, cnorm = Store.coverPath(999001), Store.coverPath(999002)
+    wf(cbomb, sof_jpeg(8000, 6000)); wf(cnorm, sof_jpeg(1339, 1875))
+    ok("getCachedCover rejects decompression bomb", Store.getCachedCover(999001) == nil,
        tostring(Store.getCachedCover(999001)))
-    ok("getCachedCover keeps the normal one", Store.getCachedCover(999002) == csmall)
-    for _, p in ipairs({ big, small, pngf, webpf, cbig, csmall }) do os.remove(p) end
+    ok("getCachedCover keeps 1339x1875 cover", Store.getCachedCover(999002) == cnorm)
+    for _, p in ipairs({ bomb, hires, normal, pngf, webpf, cbomb, cnorm }) do os.remove(p) end
 end
 
 section("regressions — crypto, jwt, search, config")
