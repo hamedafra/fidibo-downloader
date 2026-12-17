@@ -435,6 +435,7 @@ else
                (r0 and r0.state or rerr))
 
             if r0 and r0.download_password then
+                os.execute("mkdir -p /tmp/fid_smoke_out")
                 -- the link preparation: hop1 → Location, then the one-byte
                 -- probe — warm answers 200/206, cold answers 400
                 local loc, lerr = Api.cdnLocation(r0.download_link, 60)
@@ -444,7 +445,22 @@ else
                     ok("probeCDN answered", st ~= nil, tostring(st or perr))
                 end
 
-                os.execute("mkdir -p /tmp/fid_smoke_out")
+                -- a direct url (a cover) has no 302: the body answers on
+                -- hop1 and must land in the file
+                local ctarget = "/tmp/fid_smoke_out/cover_direct.jpg"
+                os.remove(ctarget)
+                local cover_url = "https://cdn.fidibo.com/phoenixpub/content/"
+                    .. "1721ff2d-b4a8-43ca-82f2-397ad110c82e/"
+                    .. "add5b345-b228-48cf-872f-d8f37de377bd.jpg"
+                local cres = Api.downloadTo(cover_url, ctarget, 60)
+                ok("downloadTo direct url", (cres.bytes or 0) > 1000, tostring(cres.error or cres.bytes))
+                if cres.bytes and cres.bytes > 0 then
+                    local cf = io.open(ctarget, "rb")
+                    local head = cf and cf:read(3) or ""
+                    if cf then cf:close() end
+                    ok("direct url is a jpeg", head:byte(1) == 255, head:byte(1))
+                end
+
                 local target = "/tmp/fid_smoke_out/azadaran.epub"
                 os.remove(target)
                 local item = {

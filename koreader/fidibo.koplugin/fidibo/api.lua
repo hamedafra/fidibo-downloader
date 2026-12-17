@@ -735,6 +735,26 @@ function M.downloadTo(url, path, timeout)
                         if code then last = last .. " — " .. code end
                     end
                 end
+            elseif type(status) == "number" and status >= 200 and status < 300 then
+                -- **A direct url answers here.**  Covers are plain cdn urls —
+                -- no dm link, no 302 — and hop1 already buffered the body.
+                -- (It used to work by accident: the old fallthrough re-issued
+                -- the request with redirects on.  Breaking it silently cost a
+                -- night of «چرا عکس کتاب‌ها رو نمیاره».)
+                local f, ferr = io.open(path, "wb")
+                if not f then
+                    last = "cannot open " .. path .. ": " .. tostring(ferr)
+                else
+                    local body = r1.body or ""
+                    f:write(body)
+                    f:close()
+                    if #body == 0 then
+                        os.remove(path)
+                        last = "HTTP 200 with an empty body"
+                    else
+                        return { bytes = #body, status = status }
+                    end
+                end
             elseif type(status) == "number" and status >= 400 then
                 last = ("HTTP %s"):format(tostring(status))
                 local msg = envelope_message(r1.body)
