@@ -254,7 +254,7 @@ function M.categoryInfo(slug, force)
     end
     -- the slug carries its level zero: "ebooks:story" style keys keep the
     -- pair together in one cache file.
-    local lvl, leaf = slug:match("^([^:]+):(.+)$")
+    local lvl, leaf = slug:match("^([^:]+):(.*)$")
     if not (lvl and leaf) then return nil, "slug needs a lvl:leaf form" end
     local o, err = Api.categoryInfo(lvl, leaf)
     if not o then return nil, err end

@@ -412,6 +412,18 @@ else
             end
             ok("categoryInfo: categoryId", cat_id ~= nil, cat_id)
 
+            -- a level-2 node resolves through its long_slug (the bare
+            -- segment 404s), and a door's root through flex/<lvl> itself
+            local function catIdOf(slug)
+                local rec = Api.categoryInfo("ebooks", slug)
+                for _, i in ipairs(((type(rec) == "table" and rec.action) or {}).inputs or {}) do
+                    if i.key == "categoryId" then return i.value end
+                end
+            end
+            local child_cid, root_cid = catIdOf("myth-iran"), catIdOf(nil)
+            ok("categoryInfo: long_slug child", tostring(child_cid) == "108", tostring(child_cid))
+            ok("categoryInfo: root", tostring(root_cid) == "1", tostring(root_cid))
+
             if cat_id then
                 local rows, berr, total = Api.listBook({
                     categoryId = tostring(cat_id), order = "BESTSELLER", page = 1,

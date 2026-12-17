@@ -119,7 +119,17 @@ end
 --- then page `flex/list/book`.
 function M.fetchCategoryBooks(plugin, lvl, cat, page_no, on_page, on_error)
     Async.cancellable(function()
-        local key = lvl .. ":" .. cat.slug
+        -- **long_slug, not slug — and the root is its own endpoint.**  A
+        -- level-2 node's bare slug is its last segment — «اساطیر ایران» is
+        -- `iran`, and `flex/ebooks/categories/iran` 404s on it («categoryId
+        -- پیدا نشد»); the resolvable path is the long one (`myth-iran` — it
+        -- answers with `categoryId: 108`), which the node's own `action.url`
+        -- already spells.  And the **root** («همۀ کتاب الکترونیکی», level 0)
+        -- has no categories path at all — `flex/ebooks` itself answers with
+        -- `categoryId: 1`.  Top-level categories have slug == long_slug, so
+        -- the fallback changes nothing for them.
+        local slug = cat.long_slug or cat.slug
+        local key = (cat.level == 0 or slug == lvl) and (lvl .. ":") or (lvl .. ":" .. slug)
         local info = Store.categoryInfo(key)
         if not info then info = Store.categoryInfo(key, true) end
         local category_id

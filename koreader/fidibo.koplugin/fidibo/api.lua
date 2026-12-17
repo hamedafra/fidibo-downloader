@@ -482,9 +482,19 @@ end
 
 --- A single category by slug under a level zero — carries the `categoryId`
 --- that `flex/list/book` wants, and its own children.
+--- A category's own record — its `action.inputs` carry the `categoryId`
+--- `listBook` wants.  Two shapes: a door's **root** answers on
+--- `flex/<lvl>` itself (`categoryId: 1`), and everything below answers on
+--- `flex/<lvl>/categories/<long_slug>` — the long one, because a level-2
+--- node's bare slug is only its last segment (`iran` 404s, `myth-iran`
+--- answers with `categoryId: 108`).  `slug` nil/empty is the root, which
+--- answers on `flex/lvl-zero/<lvl>` itself — the node's own `action.url`
+--- says so: `/lvl-zero/ebooks`, `categoryId: 1`.
 function M.categoryInfo(lvl_slug, slug, timeout)
-    return M.getJSON(M.BASE, "/flex/" .. lvl_slug .. "/categories/" .. slug,
-                     nil, Config.getToken(), timeout or 30)
+    local path = (slug and slug ~= "")
+        and ("/flex/" .. lvl_slug .. "/categories/" .. slug)
+        or ("/flex/lvl-zero/" .. lvl_slug)
+    return M.getJSON(M.BASE, path, nil, Config.getToken(), timeout or 30)
 end
 
 --- `POST flex/list/book` — the flat book list behind every category, order and
