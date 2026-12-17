@@ -262,7 +262,7 @@ function BookDetailsDialog:_generateMetaLines()
 
     local pub_parts = {}
     if book.publisher ~= "" then pub_parts[#pub_parts + 1] = book.publisher end
-    if book.year and tostring(book.year) ~= "0" then
+    if book.year and tostring(book.year) ~= "" and tostring(book.year) ~= "0" then
         pub_parts[#pub_parts + 1] = tostring(book.year)
     end
     if #pub_parts > 0 then meta_lines[#meta_lines + 1] = table.concat(pub_parts, " · ") end
@@ -489,6 +489,7 @@ function BookDetailsDialog:onOfferClick(offer)
         author = self.book.author,
         cover = self.book.cover,
         audio = self.book.audio,
+        format = (self.api_book and self.api_book.format) or (self.item and self.item.format),
         raw = self.book.raw or (self.item and self.item.raw),
     }
     Download.run(self.plugin, dl_item, {})
@@ -842,7 +843,13 @@ function BookDetailsDialog:_buildAuthorLine()
     local clickable = makeClickable(group, function()
         UIManager:close(self)
         local Search = require("fidibo.part.search")
-        Search.run(self.plugin, self.full_author)
+        -- Search the primary author's clean name rather than a ` · `-joined multi-author string.
+        local raw_authors = (self.api_book and self.api_book.authors) or (self.item and self.item.authors)
+        local primary = (type(raw_authors) == "table" and raw_authors[1]
+            and (raw_authors[1].full_name or raw_authors[1].name))
+            or self.full_author:match("^([^·]+)") or self.full_author
+        primary = primary:gsub("^%s+", ""):gsub("%s+$", "")
+        Search.run(self.plugin, primary ~= "" and primary or self.full_author)
         return true
     end)
     table.insert(self._key_focus_rows, clickable)
@@ -1063,7 +1070,7 @@ end
 --- nil when the record carried no ISBN, which is common enough that an
 --- «ISBN: N/A» row would be noise on a screen this crowded.
 function BookDetailsDialog:_buildIsbnLine()
-    if not self.book.isbn then return nil end
+    if not self.book.isbn or self.book.isbn == "" then return nil end
     local can_copy = Device:hasClipboard()
     -- U+25B8 is this dialog's own mark for "tapping this does something"; the
     -- author line uses it too.  Omitted without a clipboard, where the tap would
@@ -1094,19 +1101,23 @@ function M.open(plugin, item, ctx, force)
     ctx = ctx or {}
     if not force then
         local cached = Store.getItem(item.id)
-        if cached then
+        if cached and ((cached.description and cached.description ~= "") or cached._overview_fetched) then
             return M.show(plugin, item, cached, ctx)
         end
     end
 
     logger.dbg("book: fetching details", tostring(item.id))
-    Async.cancellable(function()
-        return Store.details(item.id, true)
-    end, function(o)
-        M.show(plugin, item, o or {}, ctx)
-    end, function(err)
-        UI.err("دریافت مشخصات ناموفق: " .. tostring(err))
-    end, nil, "در حال دریافت مشخصات…")
+    plugin:whenOnline(function()
+        Async.cancellable(function()
+            local o, err = Store.details(item.id, force == true)
+            if not o then return { error = err or "دریافت مشخصات ناموفق بود" } end
+            return o
+        end, function(o)
+            M.show(plugin, item, o or {}, ctx)
+        end, function(err)
+            UI.err("دریافت مشخصات ناموفق: " .. tostring(err))
+        end, nil, "در حال دریافت مشخصات…")
+    end)
 end
 
 --- Paint it.  Cover fetching stays asynchronous inside `_buildCoverComponent`

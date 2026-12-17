@@ -114,19 +114,17 @@ function M.cancellable(task, on_success, on_error, on_cancel, opts)
         if fn then fn(...) end
     end
 
-    local function deliverResult(ok, res)
-        -- **A task that returns `{error = "…"}` has failed, whatever the child
-        -- said.**  Every endpoint wrapper here returns that shape instead of
-        -- raising, so without this check a failed login is delivered to
-        -- `on_success` as `info = {error = "…"}` — `info.session` is nil, the
-        -- session is stored as nil, "logged in" is announced, and the caller's
-        -- resume runs straight back into the login.  Pass the full `res` table
-        -- as the second arg so callers can still inspect structured fields
-        -- (`payment_url`, `auth_expired`).
+    local function deliverResult(ok, res, err2)
+        -- **A task that returns `{error = "…"}` or `(nil, "…")` has failed.**
+        -- Pass the full `res` table as the second arg so callers can inspect
+        -- structured fields (`payment_url`, `auth_expired`).
         if ok then
             if type(res) == "table" and res.error then
                 logger.err("async: task reported an error —", tostring(res.error))
                 deliver(on_error, res.error, res)
+            elseif res == nil and err2 ~= nil then
+                logger.err("async: task returned error —", tostring(err2))
+                deliver(on_error, tostring(err2))
             else
                 deliver(on_success, res)
             end
@@ -141,8 +139,8 @@ function M.cancellable(task, on_success, on_error, on_cancel, opts)
         -- plain data and the pcall lives in here: an error in the child kills the
         -- child, and the parent would only see an empty pipe.
         local child = function()
-            local ok, res = pcall(task)
-            return { ok = ok, res = res }
+            local ok, res, err2 = pcall(task)
+            return { ok = ok, res = res, err = err2 }
         end
 
         -- `completed = false` means "dismissed" *or* "the fork never started".
@@ -164,8 +162,8 @@ function M.cancellable(task, on_success, on_error, on_cancel, opts)
                 -- and accept the block, rather than losing the request.
                 logger.warn("async: fork failed — running in-process")
                 UIManager:forceRePaint()
-                local ok, res = pcall(task)
-                deliverResult(ok, res)
+                local ok, res, err2 = pcall(task)
+                deliverResult(ok, res, err2)
             end
             return
         end
@@ -177,7 +175,7 @@ function M.cancellable(task, on_success, on_error, on_cancel, opts)
             return
         end
 
-        deliverResult(envelope.ok, envelope.res)
+        deliverResult(envelope.ok, envelope.res, envelope.err)
     end)
 end
 

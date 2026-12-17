@@ -13,8 +13,6 @@ box and the settings.
 @module fidibo.part.menu
 ]]
 
-local Size = require("ui/size")
-
 local Config = require("fidibo.config")
 local Store = require("fidibo.store")
 local Backend = require("fidibo.crypto.backend")
@@ -98,13 +96,14 @@ local function settingsMenu(plugin, touch_menu)
 
     rows[#rows + 1] = {
         text = "پوشه‌ی دانلودها",
-        help_text = Config.get("download_dir"),
+        help_text_func = function() return Config.get("download_dir") end,
         keep_menu_open = false,
         callback = function()
             pickDir("انتخاب پوشه‌ی دانلودها",
                     Config.get("download_dir") or Config.DEFAULT_DOWNLOAD_DIR,
                     function(path)
                         Config.set("download_dir", path)
+                        if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
                         UI.info("پوشه‌ی دانلودها:\n" .. path, 6)
                     end)
         end,
@@ -147,7 +146,9 @@ local function settingsMenu(plugin, touch_menu)
 
     rows[#rows + 1] = {
         text = "ثبت لاگ",
-        help_text = Config.get("verbose_log") and "روشن — هر درخواست" or "فقط خطاها",
+        help_text_func = function()
+            return Config.get("verbose_log") and "روشن — هر درخواست" or "فقط خطاها"
+        end,
         checked_func = function() return Config.get("verbose_log") end,
         callback = function()
             local v = not Config.get("verbose_log")
@@ -165,7 +166,7 @@ local function settingsMenu(plugin, touch_menu)
 
     rows[#rows + 1] = {
         text = "شناسه‌ی دستگاه",
-        help_text = Config.deviceUUID() or "(هنوز ثبت نشده)",
+        help_text_func = function() return Config.deviceUUID() or "(هنوز ثبت نشده)" end,
         callback = function()
             UI.info("شناسه‌ی دستگاه در فیدیبو:\n" .. (Config.deviceUUID() or "—")
                 .. "\n\nشماره‌ی سری این نصب:\n" .. Config.deviceSerial()

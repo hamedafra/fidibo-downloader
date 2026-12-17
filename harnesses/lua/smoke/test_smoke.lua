@@ -370,14 +370,23 @@ do
             .. "\3\0\1\0\1\0\1\0"
     end
     local function png(w, h)
-        return "\137PNG\r\n\032\n" .. "\0\0\0\13IHDR" .. be32(w) .. be32(h) .. "\8\2\0\0\0"
+        return "\137PNG\r\n\026\n" .. "\0\0\0\13IHDR" .. be32(w) .. be32(h) .. "\8\2\0\0\0"
+    end
+    local function webp_vp8x(w, h)
+        local function le24(n)
+            return string.char(n % 256, math.floor(n / 256) % 256, math.floor(n / 65536) % 256)
+        end
+        return "RIFF\030\000\000\000WEBPVP8X\010\000\000\000\000\000\000\000"
+            .. le24(w - 1) .. le24(h - 1)
     end
     local function wf(p, s)
         local f = io.open(p, "wb"); f:write(s); f:close()
     end
     local dir = Store.CACHE_DIR
-    local big, small, pngf = dir .. "/dims_big.jpg", dir .. "/dims_small.jpg", dir .. "/dims_png.png"
-    wf(big, sof_jpeg(5143, 7200)); wf(small, sof_jpeg(574, 900)); wf(pngf, png(600, 800))
+    local big, small, pngf, webpf = dir .. "/dims_big.jpg", dir .. "/dims_small.jpg",
+                                    dir .. "/dims_png.png", dir .. "/dims_webp.webp"
+    wf(big, sof_jpeg(5143, 7200)); wf(small, sof_jpeg(574, 900))
+    wf(pngf, png(2000, 1000)); wf(webpf, webp_vp8x(2000, 1000))
     local bw, bh = Store.coverPixels(big)
     ok("coverPixels jpeg", bw == 5143 and bh == 7200, tostring(bw) .. "x" .. tostring(bh))
     ok("coverTooBig jpeg", Store.coverTooBig(big) == true)
@@ -385,7 +394,15 @@ do
     ok("coverPixels small jpeg", sw == 574 and sh == 900, tostring(sw) .. "x" .. tostring(sh))
     ok("coverTooBig small", Store.coverTooBig(small) == false)
     local pw, ph = Store.coverPixels(pngf)
-    ok("coverPixels png", pw == 600 and ph == 800, tostring(pw) .. "x" .. tostring(ph))
+    ok("coverPixels real png", pw == 2000 and ph == 1000, tostring(pw) .. "x" .. tostring(ph))
+    ok("coverTooBig real png", Store.coverTooBig(pngf) == true)
+    local ww, wh = Store.coverPixels(webpf)
+    ok("coverPixels webp VP8X", ww == 2000 and wh == 1000, tostring(ww) .. "x" .. tostring(wh))
+    ok("coverTooBig webp", Store.coverTooBig(webpf) == true)
+    local wmime, wext = Epub.imageType(webp_vp8x(600, 900))
+    ok("Epub.imageType detects real webp", wmime == "image/webp" and wext == "webp", tostring(wmime))
+    local ew, eh = Epub.imageSize(webp_vp8x(600, 900))
+    ok("Epub.imageSize reads webp VP8X", ew == 600 and eh == 900, tostring(ew) .. "x" .. tostring(eh))
 
     -- and the guard where it matters: the cached-cover read
     local cbig, csmall = Store.coverPath(999001), Store.coverPath(999002)
@@ -393,7 +410,52 @@ do
     ok("getCachedCover rejects the giant", Store.getCachedCover(999001) == nil,
        tostring(Store.getCachedCover(999001)))
     ok("getCachedCover keeps the normal one", Store.getCachedCover(999002) == csmall)
-    for _, p in ipairs({ big, small, pngf, cbig, csmall }) do os.remove(p) end
+    for _, p in ipairs({ big, small, pngf, webpf, cbig, csmall }) do os.remove(p) end
+end
+
+section("regressions — crypto, jwt, search, config")
+
+do
+    -- malformed JWT must not crash tokenExpiry
+    ok("tokenExpiry(malformed) returns nil", Api.tokenExpiry("aaa.bm90LWpzb24.sig") == nil)
+
+    -- crypto edge cases return nil, err instead of raising
+    local p1, e1 = fd.decryptSection("short", "1234567890123456")
+    ok("decryptSection rejects <16 bytes", p1 == nil and e1 ~= nil)
+    local p2, e2 = fd.decryptSection(string.rep("A", 16), "shortkey")
+    ok("decryptSection rejects bad key length", p2 == nil and e2 ~= nil)
+
+    -- decryptArchive preserves already-plaintext XHTML sections untouched
+    local plain_html = "<?xml version=\"1.0\"?><html xmlns=\"http://www.w3.org/1999/xhtml\"><body>سلام</body></html>"
+    local arch = {
+        order = { "OEBPS/Text/cover.xhtml" },
+        files = { ["OEBPS/Text/cover.xhtml"] = plain_html },
+    }
+    local cnt, aerr = fd.decryptArchive(arch, "12345678")
+    ok("decryptArchive preserves plaintext XHTML", cnt == 1 and aerr == nil and arch.files["OEBPS/Text/cover.xhtml"] == plain_html)
+
+    -- List.fromSearch skips PERSONS/PUBLISHERS and strips <b> from subtitle/footerText
+    local mixed = {
+        { component = "PERSONS", items = { { id = 999, name = "نویسنده" } } },
+        { component = "CONTENT_LIST", items = {
+            { id = 1, title = "<b>تست</b>", subtitle = "<b>نویسنده</b>", footerText = "<b>ناشر</b>", content_type = "ebook" },
+        } },
+    }
+    local sp = List.fromSearch(mixed)
+    ok("fromSearch skips non-book components", #sp.items == 1 and sp.items[1].id == 1, #sp.items)
+    ok("fromSearch strips <b> from author/publisher",
+       sp.items[1] and sp.items[1].author == "نویسنده" and sp.items[1].publisher == "ناشر")
+
+    -- ORDER_LIST is deterministic and covers Api.ORDER
+    ok("Api.ORDER_LIST deterministic", type(Api.ORDER_LIST) == "table" and #Api.ORDER_LIST == 6)
+
+    -- Config.load reloads when config.lua changes on disk (child -> parent sync)
+    Config.set("token", "parent-token")
+    local raw = readfile(Config.CONFIG_FILE, "r")
+    local updated = raw:gsub("parent%-token", "child-refreshed-token")
+    local f = io.open(Config.CONFIG_FILE, "w"); f:write(updated); f:close()
+    ok("Config.load syncs child token update", Config.getToken() == "child-refreshed-token", Config.getToken())
+    Config.clearSession()
 end
 
 --------------------------------------------------------------- live checks

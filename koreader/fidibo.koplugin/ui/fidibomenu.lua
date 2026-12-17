@@ -89,16 +89,6 @@ local LEADING_PUNCTUATION = {
     ["—"] = true, ["–"] = true, [" "] = true, ["،"] = true, [","] = true, ["°"] = true,
 }
 
---- The first UTF-8 character of a string.
-local function first_char(s)
-    if type(s) ~= "string" or s == "" then return nil end
-    local b = s:byte(1)
-    local n = 1
-    if b >= 0xF0 then n = 4 elseif b >= 0xE0 then n = 3 elseif b >= 0xC0 then n = 2 end
-    if #s < n then return nil end
-    return s:sub(1, n)
-end
-
 --- The letter a placeholder shows: the title's first real character.
 local function coverLetter(item)
     local title = item.book_row and item.book_row.title
@@ -116,7 +106,7 @@ end
 local function buildCoverUI(item, cover_w, cover_h)
     if not (item and item.book_id) then return nil end
 
-    local path = item._is_cover_loaded or Store.getCachedCover(item.book_id)
+    local path = Store.getCachedCover(item.book_id)
     if path then
         item.state = CenterContainer:new{
             dimen = Geom:new{ w = cover_w, h = cover_h },

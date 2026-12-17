@@ -131,6 +131,25 @@ function M.imageSize(data)
             end
         end
     end
+    -- WebP: RIFF + 4-byte size + "WEBP" + VP8X/VP8 /VP8L
+    if n >= 30 and data:sub(1, 4) == "RIFF" and data:sub(9, 12) == "WEBP" then
+        local chunk = data:sub(13, 16)
+        if chunk == "VP8X" then
+            local w = data:byte(25) + data:byte(26) * 256 + data:byte(27) * 65536 + 1
+            local h = data:byte(28) + data:byte(29) * 256 + data:byte(30) * 65536 + 1
+            if w > 0 and h > 0 then return w, h end
+        elseif chunk == "VP8 " and data:sub(24, 26) == "\157\001\042" then
+            local w = (data:byte(27) + data:byte(28) * 256) % 16384
+            local h = (data:byte(29) + data:byte(30) * 256) % 16384
+            if w > 0 and h > 0 then return w, h end
+        elseif chunk == "VP8L" and data:byte(21) == 0x2F then
+            local b0, b1, b2, b3 = data:byte(22, 25)
+            local bits = b0 + b1 * 256 + b2 * 65536 + b3 * 16777216
+            local w = (bits % 16384) + 1
+            local h = (math.floor(bits / 16384) % 16384) + 1
+            if w > 0 and h > 0 then return w, h end
+        end
+    end
     return nil
 end
 
@@ -250,12 +269,12 @@ end
 --- covers come as WebP (اتاق قرمز on 2026-12-16), and KOReader's MuPDF renders
 --- those fine, so they are stored under their own name rather than rejected.
 function M.imageType(data)
-    local head = (data or ""):sub(1, 8)
+    local head = (data or ""):sub(1, 12)
     if head:sub(1, 3) == "\xff\xd8\xff" then
         return "image/jpeg", "jpeg"
-    elseif head == "\x89PNG\r\n\x1a\n" then
+    elseif head:sub(1, 8) == "\x89PNG\r\n\x1a\n" then
         return "image/png", "png"
-    elseif head:sub(1, 4) == "RIFF" and head:sub(5, 8) == "WEBP" then
+    elseif head:sub(1, 4) == "RIFF" and head:sub(9, 12) == "WEBP" then
         return "image/webp", "webp"
     end
     return nil
@@ -340,7 +359,7 @@ end
 function M.addCover(epub_path, image, title)
     local media_type = M.imageType(image)
     if not media_type then
-        return nil, "not a jpeg or a png"
+        return nil, "not a jpeg, png or webp"
     end
 
     local archive, rerr = M.read(epub_path)

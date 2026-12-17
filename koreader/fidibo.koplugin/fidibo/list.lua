@@ -71,20 +71,28 @@ function M.normalize(raw, kind)
 
     local author = M.authors(raw.authors)
     if author == "" and type(raw.subtitle) == "string" and raw.subtitle ~= "" then
-        -- search rows put the author's name in `subtitle`
-        author = raw.subtitle
+        -- search rows put the author's name in `subtitle` (may contain <b> tags)
+        author = M.stripTags(raw.subtitle)
     end
+
+    local publisher = raw.footerText
+        or (type(raw.publishers) == "table" and raw.publishers[1] and raw.publishers[1].name)
+    if type(publisher) == "string" then
+        publisher = M.stripTags(publisher)
+    end
+
+    local ctype = type(raw.content_type) == "string" and raw.content_type:lower() or ""
+    local fmt = type(raw.format) == "string" and raw.format:lower() or ""
 
     local item = {
         id = id,
         uuid = raw.uuid or raw.content_type_uuid,
         kind = kind or "search",
         title = M.stripTags(raw.title) or ("کتاب " .. tostring(id)),
-        subtitle = raw.subtitle,
+        subtitle = M.stripTags(raw.subtitle),
         author = author,
         authors = raw.authors,
-        publisher = raw.footerText
-            or (type(raw.publishers) == "table" and raw.publishers[1] and raw.publishers[1].name),
+        publisher = publisher,
         cover = cover,
         price = num_or_nil(raw.price),
         rating = num_or_nil(rate.score),
@@ -92,7 +100,7 @@ function M.normalize(raw, kind)
         pages = num_or_nil(raw.pages_count),
         publish_date = raw.publish_date,
         format = raw.format,
-        audio = (raw.content_type == "audiobook") or (raw.format == "mp3"),
+        audio = (ctype == "audiobook") or (ctype == "podcast") or (fmt == "mp3"),
         -- badges: the whole book's offer state in one table
         in_plan = badges.in_user_plan == 1,
         purchased = badges.purchased == 1,
@@ -121,12 +129,16 @@ end
 
 --------------------------------------------------------------- envelopes
 
---- A search answer: components, the books inside the CONTENT_LIST ones.
+--- A search answer: components, keeping only content/book lists (skipping
+--- PERSONS, PUBLISHERS, etc.).
 function M.fromSearch(o)
     local comps = (type(o) == "table" and o) or {}
     local items = {}
     for _, comp in ipairs(comps) do
-        if type(comp) == "table" and comp.items then
+        local is_book_comp = type(comp) == "table" and type(comp.items) == "table"
+            and (comp.component == nil or comp.component == "CONTENT_LIST"
+                 or comp.component == "HL_BOOKS_FULL")
+        if is_book_comp then
             for _, raw in ipairs(comp.items) do
                 local it = M.normalize(raw, "search")
                 if it then items[#items + 1] = it end

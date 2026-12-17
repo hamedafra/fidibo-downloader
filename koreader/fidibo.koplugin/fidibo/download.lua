@@ -52,9 +52,15 @@ local M = {}
 M.TEMP_SUFFIX = ".downloading"
 
 local function mkdir(path)
+    if not path or path == "" then return false, "empty path" end
     if lfs.attributes(path, "mode") == "directory" then return true end
+    local parent = path:match("^(.*)/[^/]+$")
+    if parent and parent ~= "" and lfs.attributes(parent, "mode") ~= "directory" then
+        local pok, perr = mkdir(parent)
+        if not pok then return false, perr end
+    end
     local ok, err = lfs.mkdir(path)
-    if not ok and err ~= "File exists" then
+    if not ok and lfs.attributes(path, "mode") ~= "directory" then
         return false, err
     end
     return true
@@ -69,35 +75,14 @@ function M.filename(item, ext)
     return util.getSafeFilename(proposed:gsub("%s*%- %s*$", ""), nil, 240 - #M.TEMP_SUFFIX)
 end
 
---- The cover for an epub, from the cache or from the network.  Runs in the
---- child, so a blocking fetch here is the right thing and not a stall.
+--- The cover for an epub, from the cache or from the network.  Uses `Store.cover`
+--- so the pixel-sanity guard and `.skip` marker apply identically here.
 local function fetchCoverImage(item)
     local id = item.id
     if not id then return nil end
-    local path = Store.getCachedCover(id)
-    if path then
-        local f = io.open(path, "rb")
-        if f then
-            local data = f:read("a")
-            f:close()
-            return data
-        end
-    end
-    local url = item.cover
-    if not url or url == "" then return nil end
-    local tmp = path or (Config.COVER_DIR .. "/" .. tostring(id) .. ".jpg")
-    -- The covers directory belongs to Store.ensureDirs, which the plugin's init
-    -- runs — but a download can outlive a cache clear, and io.open does not
-    -- mkdir.
-    if lfs.attributes(Config.COVER_DIR, "mode") ~= "directory" then
-        lfs.mkdir(Config.COVER_DIR)
-    end
-    local r = Api.downloadTo(url, tmp, 60)
-    if r.error or not r.bytes or r.bytes == 0 then
-        os.remove(tmp)
-        return nil
-    end
-    local f = io.open(tmp, "rb")
+    local path = Store.cover(id, item.cover)
+    if not path then return nil end
+    local f = io.open(path, "rb")
     if not f then return nil end
     local data = f:read("a")
     f:close()
@@ -165,12 +150,14 @@ local function fetchAndDecrypt(item, target, opts)
     logger.dbg("download: serverPass", serverPass)
 
     -- 3. the encrypted container
+    if r0.content_type == "audiobook" or r0.content_type == "podcast" then
+        return { error = "کتاب‌های صوتی و پادکست در KOReader پشتیبانی نمی‌شوند." }
+    end
     local link = r0.download_link
     if not link or link == "" then
         return { error = "receive دانلودی نداشت" }
     end
     local ext = "epub"
-    if r0.content_type == "audiobook" then ext = "epub" end -- audio not handled yet
     local tmp = target .. M.TEMP_SUFFIX
 
     -- 2.5. **Prepare the link before fetching it.**  The api caches the
@@ -183,6 +170,7 @@ local function fetchAndDecrypt(item, target, opts)
     -- signature passes in one probe; a cold one keeps this child alive —
     -- cancellable — with the log honest about the wait.  45 minutes is
     -- the observed worst; past that the message tells the truth.
+    local warmed_loc
     if not opts.no_warmup then
         local t0 = os.time()
         local loc, lerr = Api.cdnLocation(link, 60)
@@ -192,6 +180,7 @@ local function fetchAndDecrypt(item, target, opts)
             while true do
                 local st, perr = Api.probeCDN(loc, 30)
                 if st == 200 or st == 206 then
+                    warmed_loc = loc
                     logger.dbg("download: link ready after", os.time() - t0, "s")
                     break
                 end
@@ -206,11 +195,29 @@ local function fetchAndDecrypt(item, target, opts)
     end
 
     logger.dbg("download: fetching", link:sub(1, 90))
-    local r = Api.downloadTo(link, tmp, 600)
+    local r = Api.downloadTo(link, tmp, 600, warmed_loc)
     if r.error then
         return { error = "دانلود: " .. tostring(r.error) }
     end
     logger.dbg("download: container", r.bytes, "bytes")
+
+    -- Detect plaintext PDF before assuming EPUB zip
+    local head_f = io.open(tmp, "rb")
+    local magic = head_f and (head_f:read(5) or "") or ""
+    if head_f then head_f:close() end
+    if magic == "%PDF-" then
+        ext = "pdf"
+        if target:match("%.[^/%.]+$") ~= ".pdf" then
+            target = target:gsub("%.[^/%.]+$", ".pdf")
+        end
+        local moved, merr = os.rename(tmp, target)
+        if not moved then
+            os.remove(tmp)
+            return { error = "خطا در ذخیره‌ی فایل: " .. tostring(merr) }
+        end
+        return { path = target, bytes = r.bytes, ext = ext, sections = 0,
+                 cover = "pdf", capacity = r0.remaining_capacity }
+    end
 
     -- 4. the zip: decrypt every Text section in place.  An error page with a
     -- 200 fails right here: Epub.read finds no files in it.
@@ -232,6 +239,7 @@ local function fetchAndDecrypt(item, target, opts)
     local wok, werr = Epub.write(staged, archive)
     if not wok then
         os.remove(tmp)
+        os.remove(staged)
         return { error = "نوشتن فایل: " .. tostring(werr) }
     end
     os.remove(tmp)
@@ -259,6 +267,11 @@ end
 function M.run(plugin, item, opts)
     opts = opts or {}
 
+    if item and item.audio then
+        M.errorMessage("کتاب‌های صوتی و پادکست در KOReader پشتیبانی نمی‌شوند.")
+        return
+    end
+
     local dir = Config.get("download_dir") or Config.DEFAULT_DOWNLOAD_DIR
     if lfs.attributes(dir, "mode") ~= "directory" then
         local ok, err = mkdir(dir)
@@ -268,8 +281,12 @@ function M.run(plugin, item, opts)
         end
     end
 
-    local ext = item.audio and "epub" or "epub"
+    local fmt = type(item.format) == "string" and item.format:lower() or ""
+    local ext = (fmt == "pdf") and "pdf" or "epub"
     local filename = M.filename(item, ext)
+    if opts.sample then
+        filename = filename:gsub("%." .. ext .. "$", "") .. " (نمونه)." .. ext
+    end
     local target = dir .. "/" .. filename
     local tmp = target .. M.TEMP_SUFFIX
 

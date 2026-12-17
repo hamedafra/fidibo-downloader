@@ -50,11 +50,13 @@ M.SCRUB = {
     "\u{2066}", "\u{2067}", "\u{2068}", "\u{2069}",
 }
 
-local scrub_pattern
-do
-    local parts = {}
-    for _, ch in ipairs(M.SCRUB) do parts[#parts + 1] = ch end
-    scrub_pattern = "[" .. table.concat(parts) .. "]"
+local function scrubUtf8(s)
+    -- Strip each 3-byte UTF-8 sequence literally; Lua's `[...]` class is
+    -- byte-level and would strip individual UTF-8 lead/continuation bytes.
+    for _, ch in ipairs(M.SCRUB) do
+        s = s:gsub(ch, "")
+    end
+    return s
 end
 
 function M.hex(s)
@@ -78,7 +80,8 @@ function M.unwrap(blob_b64)
     if #raw == 0 or #raw % 16 ~= 0 then
         return nil, ("blob decodes to %d bytes (not a multiple of 16)"):format(#raw)
     end
-    local dec, err = aes.ecb_decrypt(M.MASTER_KEY, raw)
+    local ok, dec, err = pcall(aes.ecb_decrypt, M.MASTER_KEY, raw)
+    if not ok then return nil, tostring(dec) end
     if not dec then return nil, err or "ECB decrypt failed" end
     local unpadded = aes.pkcs7_unpad(dec)
     -- A zero-padded variant has been seen in the wild; same fallback as the
@@ -99,17 +102,37 @@ function M.decryptSection(ciphertext, key)
     if type(ciphertext) ~= "string" or #ciphertext == 0 then
         return nil, "empty section"
     end
+    if type(key) ~= "string" or #key ~= 16 then
+        return nil, ("section key must be 16 bytes, got %s"):format(
+            tostring(type(key) == "string" and #key or type(key)))
+    end
     -- The app truncates to whole blocks before decrypting.
     local n = #ciphertext - (#ciphertext % 16)
-    local pt, err = aes.cbc_decrypt(key, M.IV, ciphertext:sub(1, n))
+    if n == 0 then
+        return nil, "section shorter than 16 bytes"
+    end
+    local cok, pt, err = pcall(aes.cbc_decrypt, key, M.IV, ciphertext:sub(1, n))
+    if not cok then return nil, tostring(pt) end
     if not pt then return nil, err or "CBC decrypt failed" end
     pt = pt:gsub("%z+$", "")
-    local text = pt:gsub(scrub_pattern, "")
+    local text = scrubUtf8(pt)
     text = (text:gsub("^%s+", "")):gsub("%s+$", "")
-    if #text % 2 ~= 0 then return nil, "hex string has odd length" end
+    if #text == 0 or #text % 2 ~= 0 or text:find("[^%x]") then
+        return nil, "decrypted text is not valid hex"
+    end
     local ok, out = pcall(unhex, text)
     if not ok or not out or #out == 0 then return nil, "hex decode failed" end
     return out
+end
+
+--- True when a section is already plaintext XML/HTML and needs no decryption.
+local function isPlaintextSection(s)
+    if type(s) ~= "string" or #s == 0 then return false end
+    -- Strip optional UTF-8 BOM before sniffing
+    if s:sub(1, 3) == "\xEF\xBB\xBF" then s = s:sub(4) end
+    return s:match("^%s*<%?xml") ~= nil
+        or s:match("^%s*<![Dd][Oo][Cc][Tt][Yy][Pp][Ee]") ~= nil
+        or s:match("^%s*<[Hh][Tt][Mm][Ll]") ~= nil
 end
 
 --- Decrypt every encrypted text section of an archive table
@@ -119,18 +142,32 @@ end
 --@param serverPass string
 --@return number decrypted, string|nil first_error
 function M.decryptArchive(archive, serverPass)
+    if type(serverPass) ~= "string" then
+        return 0, "serverPass must be a string"
+    end
     local key = M.sectionKey(serverPass)
-    local done, first_err = 0, nil
+    if #key ~= 16 then
+        return 0, ("section key must be 16 bytes, got %d"):format(#key)
+    end
+    local done, plain_count, first_err = 0, 0, nil
     for _, name in ipairs(archive.order) do
         if M.isEncodedPath(name) then
-            local plain, err = M.decryptSection(archive.files[name], key)
-            if plain then
-                archive.files[name] = plain
-                done = done + 1
-            elseif not first_err then
-                first_err = ("%s: %s"):format(name, tostring(err))
+            local content = archive.files[name]
+            if isPlaintextSection(content) then
+                plain_count = plain_count + 1
+            else
+                local plain, err = M.decryptSection(content, key)
+                if plain then
+                    archive.files[name] = plain
+                    done = done + 1
+                elseif not first_err then
+                    first_err = ("%s: %s"):format(name, tostring(err))
+                end
             end
         end
+    end
+    if done == 0 and plain_count > 0 then
+        return plain_count, nil
     end
     return done, first_err
 end

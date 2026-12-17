@@ -139,10 +139,14 @@ function Fidibo:onOpenBook(item, ctx, force)
 end
 
 --- Anything that needs a session checks here first.  With credentials on file it
---- re-logins silently; without, it asks.
+--- re-logins silently and falls back to the login dialog if that fails (e.g.
+--- password changed on fidibo.com); without credentials, it asks right away.
 function Fidibo:onNeedLogin(resume)
     if Config.hasCredentials() then
-        LoginPart.login(self, Config.get("contact"), Config.get("password"), resume)
+        LoginPart.login(self, Config.get("contact"), Config.get("password"), resume, function()
+            Config.set("password", nil)
+            self:loginDialog(resume)
+        end)
     else
         self:loginDialog(resume)
     end

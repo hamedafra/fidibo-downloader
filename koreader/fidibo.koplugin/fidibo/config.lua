@@ -56,13 +56,39 @@ local defaults = {
     cover_in_epub = true,
 }
 
+local function mkdir_p(dir)
+    if not dir or dir == "" then return false end
+    if lfs.attributes(dir, "mode") == "directory" then return true end
+    local parent = dir:match("^(.*)/[^/]+$")
+    if parent and parent ~= "" and lfs.attributes(parent, "mode") ~= "directory" then
+        mkdir_p(parent)
+    end
+    local ok, err = lfs.mkdir(dir)
+    if not ok and lfs.attributes(dir, "mode") ~= "directory" then
+        return false, err
+    end
+    return true
+end
+
 local data = nil
+local loaded_mtime = nil
+local loaded_size = nil
 
 --- 16 random hex characters.  Not cryptographic and does not need to be: it
 --- only has to name this install on Fidibo's side, stably, until the user
 --- removes the device from their account.
 local function newSerial()
-    math.randomseed(os.time() % 2147483647)
+    local f = io.open("/dev/urandom", "rb")
+    if f then
+        local raw = f:read(8)
+        f:close()
+        if raw and #raw == 8 then
+            return "koreader-" .. (raw:gsub(".", function(c) return string.format("%02x", c:byte()) end))
+        end
+    end
+    local entropy = (os.time() % 2147483647) + math.floor((os.clock() or 0) * 1000000)
+    local addr = tonumber(tostring({}):match("0x(%x+)"), 16) or 0
+    math.randomseed((entropy + addr) % 2147483647)
     local h = {}
     for i = 1, 16 do h[i] = string.format("%x", math.random(0, 15)) end
     return "koreader-" .. table.concat(h)
@@ -115,8 +141,22 @@ local function serialize(t, indent)
     return table.concat(out, "\n")
 end
 
+function M.reload()
+    data = nil
+    loaded_mtime = nil
+    loaded_size = nil
+    return M.load()
+end
+
 function M.load()
-    if data then return data end
+    local attr = lfs.attributes(M.CONFIG_FILE)
+    if data then
+        -- A forked child (download/library auth refresh or device registration)
+        -- may have updated config.lua on disk; sync back automatically.
+        if not attr or (attr.modification == loaded_mtime and attr.size == loaded_size) then
+            return data
+        end
+    end
     data = {}
     for k, v in pairs(defaults) do data[k] = v end
     local f = io.open(M.CONFIG_FILE, "r")
@@ -132,38 +172,49 @@ function M.load()
                 logger.warn("config: could not parse", tostring(loaded))
             end
         end
+        if attr then
+            loaded_mtime = attr.modification
+            loaded_size = attr.size
+        end
+    else
+        loaded_mtime = nil
+        loaded_size = nil
     end
     logger.setVerbose(data.verbose_log)
     return data
 end
 
---- Write the file.  Two things are defended against, both of which took KOReader
---- down with it on a real device:
----
----   * `os.mkdir` does not exist.  KOReader extends `os` with `rename` and
----     `remove` but *not* `mkdir`; the only mkdir is `lfs.mkdir`.
----   * a settings write is never worth a crash.  The whole body is a pcall and
----     reports false, because every caller here is a UI callback and the value is
----     already in memory — the worst case is that it does not survive a restart.
+--- Write the file atomically (write temp, then rename) so a crash or SIGKILL
+--- mid-save can never truncate config.lua to 0 bytes.
 function M.save()
     M.load()
-    if lfs.attributes(M.DATA_DIR, "mode") ~= "directory" then
-        local ok, err = lfs.mkdir(M.DATA_DIR)
-        if not ok then
-            logger.warn("config: mkdir failed", M.DATA_DIR, tostring(err))
-        end
+    local dir_ok, dir_err = mkdir_p(M.DATA_DIR)
+    if not dir_ok then
+        logger.warn("config: mkdir failed", M.DATA_DIR, tostring(dir_err))
     end
 
+    local tmp = M.CONFIG_FILE .. ".tmp"
     local ok, err = pcall(function()
-        local f = io.open(M.CONFIG_FILE, "w")
-        if not f then error("cannot open " .. M.CONFIG_FILE) end
+        local f = io.open(tmp, "w")
+        if not f then error("cannot open " .. tmp) end
         f:write("-- Fidibo plugin settings.  Written by fidibo/config.lua.\n")
         f:write("return {\n", serialize(data), "\n}\n")
         f:close()
+        local moved, merr = os.rename(tmp, M.CONFIG_FILE)
+        if not moved then
+            os.remove(tmp)
+            error("rename failed: " .. tostring(merr))
+        end
     end)
     if not ok then
+        os.remove(tmp)
         logger.err("config: save failed —", tostring(err))
         return false
+    end
+    local attr = lfs.attributes(M.CONFIG_FILE)
+    if attr then
+        loaded_mtime = attr.modification
+        loaded_size = attr.size
     end
     return true
 end

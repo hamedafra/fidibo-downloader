@@ -101,18 +101,19 @@ end
 
 --- Sign in, then hand the session back.
 --@param on_success function(info)|nil
-function M.login(plugin, phone, password, on_success)
+--@param on_fail function(err)|nil
+function M.login(plugin, phone, password, on_success, on_fail)
     -- Before the network gate: the credentials are known-good the moment they
     -- are typed, so they are saved whether or not this attempt goes anywhere.
     Config.setCredentials(phone, password)
 
     plugin:whenOnline(function()
-        M.attempt(plugin, phone, password, on_success)
+        M.attempt(plugin, phone, password, on_success, on_fail)
     end)
 end
 
 --- The request.  Never gates: `whenOnline` has already run.
-function M.attempt(plugin, phone, password, on_success)
+function M.attempt(plugin, phone, password, on_success, on_fail)
     Async.cancellable(function()
         local info, err = Api.login(phone, password, 40)
         if not info then return { error = err } end
@@ -125,13 +126,15 @@ function M.attempt(plugin, phone, password, on_success)
     end, function(err)
         logger.err("login:", tostring(err))
         UI.err("ورود ناموفق: " .. tostring(err))
+        if on_fail then on_fail(err) end
     end, nil, "در حال ورود…")
 end
 
---- Sign out.  The phone stays; only the session goes.  The device uuid does
---- **not** go — it is this install's identity, and a new login on the same
---- uuid simply mints a fresh session.
+--- Sign out.  The phone stays prefilled for next login; both the session and
+--- saved password are cleared so `onNeedLogin` does not silently sign back in.
+--- The device uuid does **not** go — it is this install's identity.
 function M.logout()
+    Config.set("password", nil)
     Config.clearSession()
     UI.info("خارج شدید.", 2)
 end

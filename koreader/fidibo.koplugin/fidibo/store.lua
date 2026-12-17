@@ -33,9 +33,14 @@ M.ITEM_TTL = 7 * 24 * 3600
 M.CATEGORIES_TTL = 24 * 3600
 
 local function mkdir(path)
+    if not path or path == "" then return false end
     if lfs.attributes(path, "mode") == "directory" then return true end
+    local parent = path:match("^(.*)/[^/]+$")
+    if parent and parent ~= "" and lfs.attributes(parent, "mode") ~= "directory" then
+        mkdir(parent)
+    end
     local ok, err = lfs.mkdir(path)
-    if not ok and err ~= "File exists" then
+    if not ok and lfs.attributes(path, "mode") ~= "directory" then
         logger.warn("store: mkdir", path, tostring(err))
         return false
     end
@@ -63,13 +68,16 @@ local MAX_COVER_PIXELS = 1500000
 
 local dims_cache = {}
 
---- Width and height straight out of a jpeg or png header — markers only, no
---- decoding.  nil when the shape is unknown (webp, truncated): the caller
---- lets those through rather than hide a cover over a format it cannot read.
+--- Width and height straight out of a JPEG, PNG or WebP header — markers only,
+--- no decoding.  nil when the shape is unknown or truncated.
 --@return number|nil w, number|nil h
 function M.coverPixels(path)
+    local attr = lfs.attributes(path)
+    if not attr or attr.mode ~= "file" then return nil end
     local seen = dims_cache[path]
-    if seen then return seen[1], seen[2] end
+    if seen and seen.mtime == attr.modification and seen.size == attr.size then
+        return seen[1], seen[2]
+    end
     local f = io.open(path, "rb")
     if not f then return nil end
     local head = f:read(131072) or ""
@@ -79,33 +87,57 @@ function M.coverPixels(path)
         return s:byte(o) * 16777216 + s:byte(o + 1) * 65536
              + s:byte(o + 2) * 256 + s:byte(o + 3)
     end
+    local function le16(s, o) return s:byte(o) + s:byte(o + 1) * 256 end
+    local function le24(s, o) return s:byte(o) + s:byte(o + 1) * 256 + s:byte(o + 2) * 65536 end
     local w, h
-    if head:sub(1, 8) == "\137PNG\r\n\032\n" and #head >= 24 then
+    -- PNG: \x89PNG\r\n\x1a\n (decimal 026, NOT octal 032!) + IHDR
+    if #head >= 24 and head:sub(1, 8) == "\137PNG\r\n\026\n" and head:sub(13, 16) == "IHDR" then
         w, h = be32(head, 17), be32(head, 21)
-    elseif head:sub(1, 2) == "\255\216" then
-        -- walk the markers to the first frame header (SOF0..SOF3)
-        local i = 3
-        while i + 9 <= #head do
-            if head:byte(i) ~= 255 then
-                i = i + 1
+    elseif #head >= 4 and head:sub(1, 2) == "\255\216" then
+        -- JPEG: walk segments until any Start-Of-Frame marker (stop at EOI/SOS)
+        local i, n = 3, #head
+        while i + 1 <= n do
+            while i <= n and head:byte(i) ~= 0xFF do i = i + 1 end
+            while i <= n and head:byte(i) == 0xFF do i = i + 1 end
+            if i > n then break end
+            local m = head:byte(i)
+            i = i + 1
+            if m == 0xD9 or m == 0xDA then break end
+            if m == 0x01 or (m >= 0xD0 and m <= 0xD8) then
+                -- standalone marker, no payload
             else
-                local m = head:byte(i + 1)
-                if m == 255 then
-                    i = i + 1                       -- a fill byte
-                elseif m == 0 or m == 1 or (m >= 0xD0 and m <= 0xD9) then
-                    i = i + 2                       -- stands alone
-                else
-                    if m >= 0xC0 and m <= 0xC3 then
-                        -- the frame header is precision, height, width
-                        w, h = be16(head, i + 7), be16(head, i + 5)
-                        break
-                    end
-                    i = i + 2 + be16(head, i + 2)   -- skip the segment
+                if i + 1 > n then break end
+                local seg_len = be16(head, i)
+                if seg_len < 2 then break end
+                local is_sof = (m >= 0xC0 and m <= 0xCF)
+                    and m ~= 0xC4 and m ~= 0xC8 and m ~= 0xCC
+                if is_sof and seg_len >= 7 and i + 6 <= n then
+                    h = be16(head, i + 3)
+                    w = be16(head, i + 5)
+                    break
                 end
+                if i + seg_len - 1 > n then break end
+                i = i + seg_len
             end
         end
+    elseif #head >= 30 and head:sub(1, 4) == "RIFF" and head:sub(9, 12) == "WEBP" then
+        local chunk = head:sub(13, 16)
+        if chunk == "VP8X" and #head >= 30 then
+            w = le24(head, 25) + 1
+            h = le24(head, 28) + 1
+        elseif chunk == "VP8 " and #head >= 30 and head:sub(24, 26) == "\157\001\042" then
+            w = le16(head, 27) % 16384
+            h = le16(head, 29) % 16384
+        elseif chunk == "VP8L" and #head >= 25 and head:byte(21) == 0x2F then
+            local b0, b1, b2, b3 = head:byte(22, 25)
+            local bits = b0 + b1 * 256 + b2 * 65536 + b3 * 16777216
+            w = (bits % 16384) + 1
+            h = (math.floor(bits / 16384) % 16384) + 1
+        end
     end
-    if w and h and w > 0 and h > 0 then dims_cache[path] = { w, h } end
+    if w and h and w > 0 and h > 0 then
+        dims_cache[path] = { w, h, mtime = attr.modification, size = attr.size }
+    end
     return w, h
 end
 
@@ -150,7 +182,9 @@ function M.fetchCover(id, url)
         os.remove(tmp)
         return nil
     end
-    if M.coverTooBig(tmp) then
+    local too_big = M.coverTooBig(tmp)
+    dims_cache[tmp] = nil
+    if too_big then
         logger.dbg("store: cover skipped — bigger than the image cache can hold")
         os.remove(tmp)
         local g = io.open(skip, "wb")
@@ -254,10 +288,12 @@ end
 function M.details(id, force)
     local rec, err = M.item(id, force)
     if type(rec) ~= "table" then return rec, err end
-    if rec.description == nil or rec.description == "" then
-        local desc = overviewDescription(Api.bookOverview(id))
-        if desc then
-            rec.description = desc
+    if (rec.description == nil or rec.description == "") and (force or not rec._overview_fetched) then
+        local overview = Api.bookOverview(id)
+        if overview then
+            local desc = overviewDescription(overview)
+            if desc then rec.description = desc end
+            rec._overview_fetched = true
             M.saveItem(id, rec)
         end
     end
@@ -351,7 +387,10 @@ function M.saveCategoryInfo(slug, tbl) return writeCache(catPath(slug), tbl) end
 function M.clearAll(what)
     local removed, bytes = 0, 0
     local dirs = {}
-    if not what or what == "cover" then dirs[#dirs + 1] = M.COVER_DIR end
+    if not what or what == "cover" then
+        dirs[#dirs + 1] = M.COVER_DIR
+        dims_cache = {}
+    end
     if not what or what == "cache" then dirs[#dirs + 1] = M.CACHE_DIR end
     for _, dir in ipairs(dirs) do
         if lfs.attributes(dir, "mode") == "directory" then

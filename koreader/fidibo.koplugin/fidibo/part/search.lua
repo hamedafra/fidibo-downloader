@@ -77,18 +77,19 @@ end
 --------------------------------------------------------------- fetching
 
 --- Fetch one page and show it.
-function M.run(plugin, term, offset)
+function M.run(plugin, term, page_no)
     term = term or state.term
     if not term then return M.dialog(plugin) end
     state.term = term
+    page_no = tonumber(page_no) or 1
 
     plugin:whenOnline(function()
-        M.fetchPage(plugin, term, offset, function(page)
+        M.fetchPage(plugin, term, page_no, function(page)
             ListScreen.show(page, {
                 plugin = plugin,
                 title = ("«%s»"):format(term),
-                fetch = function(next_offset, on_page, on_error)
-                    M.fetchPage(plugin, term, next_offset, on_page, on_error)
+                fetch = function(next_page, on_page, on_error)
+                    M.fetchPage(plugin, term, next_page, on_page, on_error)
                 end,
                 empty_text = ("چیزی برای «%s» پیدا نشد."):format(term),
             })
@@ -96,19 +97,21 @@ function M.run(plugin, term, offset)
     end)
 end
 
---- One request, one page.  Split out of `M.run` so the list screen can call it
---- for a later page without reopening a screen.
-function M.fetchPage(plugin, term, offset, on_page, on_error)
+--- One request, one page (1-based).  Search is public — no login required.
+function M.fetchPage(plugin, term, page_no, on_page, on_error)
+    page_no = tonumber(page_no) or 1
     Async.cancellable(function()
-        local token, aerr = Api.ensureAuth(40)
-        if not token then return { error = tostring(aerr) } end
-        return Api.search(term, offset, 40)
-    end, function(o)
-        local page = List.fromSearch(o)
-        -- The API pages 15 at a time; a full page says there is more.
-        page.hasMore = #page.items >= 15
-        page.nextOffset = page.hasMore and ((offset or 0) + #page.items) or nil
-        logger.dbg("search:", #page.items, "items for", term)
+        local res, err, total = Api.search(term, page_no, 40)
+        if not res then return { error = err or "خطا در جستجو" } end
+        return { res = res, total = total }
+    end, function(envelope)
+        local page = List.fromSearch(envelope and envelope.res)
+        local total = envelope and envelope.total
+        -- Fidibo's search returns 10 items per page and paginates with `page=2, 3…`.
+        local count = #page.items
+        page.hasMore = count >= 10 and (total == nil or (page_no * count) < total)
+        page.nextOffset = page.hasMore and (page_no + 1) or nil
+        logger.dbg("search:", count, "items for", term, "page", page_no)
         on_page(page)
     end, on_error or function(err)
         UI.err("جستجو ناموفق: " .. tostring(err))

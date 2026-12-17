@@ -30,7 +30,10 @@ local UI = require("fidibo.ui")
 local M = {}
 
 function M.isAudio(book)
-    return book and (book.content_type == "audiobook" or book.format == "mp3")
+    if type(book) ~= "table" then return false end
+    local ct = type(book.content_type) == "string" and book.content_type:lower() or ""
+    local fm = type(book.format) == "string" and book.format:lower() or ""
+    return ct == "audiobook" or ct == "podcast" or fm == "mp3"
 end
 
 function M.format(book)

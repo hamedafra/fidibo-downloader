@@ -65,15 +65,18 @@ M.APP_HEADERS = {
 }
 
 --- The order values `flex/list/book` accepts, seen in the app's own list
---- actions.  The labels are the site's.
-M.ORDER = {
-    BESTSELLER     = "پرفروش‌ترین‌ها",
-    NEWEST         = "جدیدترین‌ها",
-    RECENT         = "تازه‌ها",
-    POPULAR        = "محبوب‌ترین‌ها",
-    WEEK_BESTSELLER = "پرفروش‌های هفته",
-    RECENT_PUBLISH = "انتشار اخیر",
+--- actions.  `ORDER_LIST` gives a deterministic menu order.
+M.ORDER_LIST = {
+    { id = "BESTSELLER",      label = "پرفروش‌ترین‌ها" },
+    { id = "WEEK_BESTSELLER", label = "پرفروش‌های هفته" },
+    { id = "NEWEST",          label = "جدیدترین‌ها" },
+    { id = "RECENT",          label = "تازه‌ها" },
+    { id = "RECENT_PUBLISH",  label = "انتشار اخیر" },
+    { id = "POPULAR",         label = "محبوب‌ترین‌ها" },
 }
+
+M.ORDER = {}
+for _, o in ipairs(M.ORDER_LIST) do M.ORDER[o.id] = o.label end
 
 --- «کتاب‌های من» tabs — `flex/user/library?filter=…`.
 M.LIB_TABS = {
@@ -297,9 +300,9 @@ function M.tokenExpiry(token)
     local pad = #payload % 4
     if pad == 2 then payload = payload .. "==" elseif pad == 3 then payload = payload .. "=" end
     local ok, json_text = pcall(b64.decode, payload:gsub("-", "+"):gsub("_", "/"))
-    if not ok then return nil end
-    local claims = JSON.decode(json_text)
-    if type(claims) == "table" then return tonumber(claims.exp) end
+    if not ok or type(json_text) ~= "string" then return nil end
+    local jok, claims = pcall(JSON.decode, json_text)
+    if jok and type(claims) == "table" then return tonumber(claims.exp) end
     return nil
 end
 
@@ -456,15 +459,26 @@ end
 
 --------------------------------------------------------------- search
 
---- `GET flex/search/list/content?order=RELEVANT&query=…`.  The answer is a list
---- of components; the books live in the `CONTENT_LIST` ones.
-function M.search(term, offset, timeout)
+--- `GET flex/search/list/content?order=RELEVANT&query=…&page=…`.  Public endpoint
+--- (no auth required); returns 10 items per page.  The third return is the
+--- envelope's `total`, so pagination knows when there are more pages.
+function M.search(term, page, timeout)
     local query = {
         { "order", "RELEVANT" },
         { "query", M.urlencode(term) },
     }
-    if offset then query[#query + 1] = { "offset", tostring(offset) } end
-    return M.getJSON(M.BASE, "/flex/search/list/content", query, Config.getToken(), timeout or 30)
+    local p = tonumber(page)
+    if p and p > 1 then query[#query + 1] = { "page", tostring(p) } end
+    local res, err, r = M.getJSON(M.BASE, "/flex/search/list/content", query, Config.getToken(), timeout or 30)
+    if not res then return nil, err, nil end
+    local total
+    if r and r.body then
+        local ok, dec = pcall(JSON.decode, r.body)
+        if ok and type(dec) == "table" and type(dec.data) == "table" then
+            total = tonumber(dec.data.total)
+        end
+    end
+    return res, nil, total
 end
 
 --------------------------------------------------------------- categories
@@ -674,25 +688,30 @@ end
 --- after a login (a 404 «محتوا برای کاربر یافت نشد» that answers 302 on the
 --- next try), so both hops are inside the loop, and a non-3xx api answer
 --- keeps **its own Persian sentence** instead of a bare status.
+--@param warmed_loc string|nil pre-resolved CDN Location from warmup (used on attempt 1)
 --@return table { bytes, error }
-function M.downloadTo(url, path, timeout)
+function M.downloadTo(url, path, timeout, warmed_loc)
     timeout = timeout or 300
     local waits = { 3, 8, 15 }
     local last = "no attempt"
     for attempt = 1, 4 do
-        local r1 = M.request({
-            url = url,
-            method = "GET",
-            headers = headers_for(Config.getToken()),
-            redirect = false,
-            timeout = timeout,
-        })
-        if r1.error then
+        local loc, r1
+        if attempt == 1 and warmed_loc and warmed_loc ~= "" then
+            loc = warmed_loc
+        else
+            r1 = M.request({
+                url = url,
+                method = "GET",
+                headers = headers_for(Config.getToken()),
+                redirect = false,
+                timeout = timeout,
+            })
+        end
+        if r1 and r1.error then
             last = r1.error
         else
-            local status = r1.status
-            local loc
-            if type(status) == "number" and status >= 300 and status < 400 then
+            local status = r1 and r1.status
+            if not loc and type(status) == "number" and status >= 300 and status < 400 then
                 for k, v in pairs(r1.headers or {}) do
                     if type(k) == "string" and k:lower() == "location" then loc = v end
                 end

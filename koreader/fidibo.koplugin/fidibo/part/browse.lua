@@ -51,7 +51,9 @@ function M.runPlus(plugin, offset)
     state.active = { kind = "plus" }
     plugin:whenOnline(function()
         Async.cancellable(function()
-            return Api.fidiplusPage(60)
+            local comps, err = Api.fidiplusPage(60)
+            if not comps then return { error = err or "دریافت فیدیبو پلاس ناموفق" } end
+            return comps
         end, function(comps)
             local page = List.fromPage(comps)
             logger.dbg("plus:", #page.items, "items in", #page.boxes, "boxes")
@@ -130,8 +132,7 @@ function M.fetchCategoryBooks(plugin, lvl, cat, page_no, on_page, on_error)
         -- the fallback changes nothing for them.
         local slug = cat.long_slug or cat.slug
         local key = (cat.level == 0 or slug == lvl) and (lvl .. ":") or (lvl .. ":" .. slug)
-        local info = Store.categoryInfo(key)
-        if not info then info = Store.categoryInfo(key, true) end
+        local info, ierr = Store.categoryInfo(key)
         local category_id
         local act = type(info) == "table" and info.action or nil
         for _, inp in ipairs((type(act) == "table" and act.inputs) or {}) do
@@ -140,7 +141,7 @@ function M.fetchCategoryBooks(plugin, lvl, cat, page_no, on_page, on_error)
             end
         end
         if not category_id then
-            return { error = ("categoryId برای «%s» پیدا نشد"):format(cat.title or cat.slug) }
+            return { error = ierr or ("categoryId برای «%s» پیدا نشد"):format(cat.title or cat.slug) }
         end
         local rows, err, total = Api.listBook({
             categoryId = tostring(category_id),
@@ -159,6 +160,23 @@ end
 
 --------------------------------------------------------------- category menu
 
+--- Open a category's book list behind the online gate.
+local function openCategory(plugin, lvl, cat)
+    state.active = { kind = "category", lvl = lvl, cat = cat }
+    plugin:whenOnline(function()
+        M.fetchCategoryBooks(plugin, lvl, cat, 1, function(page)
+            ListScreen.show(page, {
+                plugin = plugin,
+                title = cat.title,
+                fetch = function(next_page, on_p, on_e)
+                    M.fetchCategoryBooks(plugin, lvl, cat, next_page, on_p, on_e)
+                end,
+                empty_text = ("«%s» خالی است."):format(cat.title),
+            })
+        end)
+    end)
+end
+
 --- One row for a category node: leaves run the list, parents get «همه‌ی …»
 --- over their children.
 local function catRow(plugin, lvl, cat)
@@ -167,19 +185,7 @@ local function catRow(plugin, lvl, cat)
         return {
             text = cat.title,
             keep_menu_open = false,
-            callback = function()
-                state.active = { kind = "category", lvl = lvl, cat = cat }
-                M.fetchCategoryBooks(plugin, lvl, cat, 1, function(page)
-                    ListScreen.show(page, {
-                        plugin = plugin,
-                        title = cat.title,
-                        fetch = function(next_page, on_p, on_e)
-                            M.fetchCategoryBooks(plugin, lvl, cat, next_page, on_p, on_e)
-                        end,
-                        empty_text = ("«%s» خالی است."):format(cat.title),
-                    })
-                end)
-            end,
+            callback = function() openCategory(plugin, lvl, cat) end,
         }
     end
 
@@ -188,19 +194,7 @@ local function catRow(plugin, lvl, cat)
             text = "همه‌ی " .. cat.title,
             keep_menu_open = false,
             separator = true,
-            callback = function()
-                state.active = { kind = "category", lvl = lvl, cat = cat }
-                M.fetchCategoryBooks(plugin, lvl, cat, 1, function(page)
-                    ListScreen.show(page, {
-                        plugin = plugin,
-                        title = cat.title,
-                        fetch = function(next_page, on_p, on_e)
-                            M.fetchCategoryBooks(plugin, lvl, cat, next_page, on_p, on_e)
-                        end,
-                        empty_text = ("«%s» خالی است."):format(cat.title),
-                    })
-                end)
-            end,
+            callback = function() openCategory(plugin, lvl, cat) end,
         },
     }
     for _, child in ipairs(children) do
@@ -275,7 +269,9 @@ function M.categoryMenu(plugin, touch_menu)
     for _, door in ipairs(doors) do
         local slug = door.slug
         local title = door.title or slug
-        local cached = Store.getCats(slug, false)
+        -- Allow stale cache here so offline browsing and failed refreshes still
+        -- keep the last-known category tree usable.
+        local cached = Store.getCats(slug, true)
         local cats = sortCats(cached)
         if #cats > 0 then
             local sub = {}
@@ -332,49 +328,30 @@ end
 
 --------------------------------------------------------------- order menu
 
---- Browse sorting, applied to whichever category list is active.
+--- Browse sorting, applied deterministically to whichever category list is active.
 function M.orderMenu(plugin, touch_menu)
+    local function apply(order_id, label)
+        Config.set("browse_order", order_id)
+        if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
+        local a = state.active
+        if a and a.kind == "category" then
+            openCategory(plugin, a.lvl, a.cat)
+        else
+            UI.info("ترتیب دسته‌ها: " .. label, 2)
+        end
+    end
+
     local rows = {}
     rows[#rows + 1] = {
         text = "پیش‌فرض",
         checked_func = function() return currentOrder() == nil end,
-        callback = function()
-            Config.set("browse_order", nil)
-            if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
-            local a = state.active
-            if a and a.kind == "category" then
-                M.fetchCategoryBooks(plugin, a.lvl, a.cat, 1, function(page)
-                    ListScreen.show(page, {
-                        plugin = plugin,
-                        title = a.cat.title,
-                        fetch = function(next_page, on_p, on_e)
-                            M.fetchCategoryBooks(plugin, a.lvl, a.cat, next_page, on_p, on_e)
-                        end,
-                    })
-                end)
-            end
-        end,
+        callback = function() apply(nil, "پیش‌فرض") end,
     }
-    for id, label in pairs(Api.ORDER) do
+    for _, entry in ipairs(Api.ORDER_LIST) do
         rows[#rows + 1] = {
-            text = label,
-            checked_func = function() return currentOrder() == id end,
-            callback = function()
-                Config.set("browse_order", id)
-                if touch_menu and touch_menu.updateItems then touch_menu:updateItems() end
-                local a = state.active
-                if a and a.kind == "category" then
-                    M.fetchCategoryBooks(plugin, a.lvl, a.cat, 1, function(page)
-                        ListScreen.show(page, {
-                            plugin = plugin,
-                            title = a.cat.title,
-                            fetch = function(next_page, on_p, on_e)
-                                M.fetchCategoryBooks(plugin, a.lvl, a.cat, next_page, on_p, on_e)
-                            end,
-                        })
-                    end)
-                end
-            end,
+            text = entry.label,
+            checked_func = function() return currentOrder() == entry.id end,
+            callback = function() apply(entry.id, entry.label) end,
         }
     end
     return rows
